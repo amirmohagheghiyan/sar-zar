@@ -1,0 +1,11 @@
+{
+  "command": "wp plugin check sar-zar --format=json --include-experimental",
+  "ran": true,
+  "date": "2026-11-28T11:48:56.651Z",
+  "errors": 0,
+  "warnings": 0,
+  "findings": [],
+  "summary": [
+    "Success: Checks complete. No errors found."
+  ]
+}

@@ -83,6 +83,12 @@ function freePort() {
 	}
 }
 
+// Removes terminal colour codes (ESC [ … m) from CLI output.
+const ANSI = new RegExp( String.fromCharCode( 27 ) + '\\[[0-9;]*m', 'g' );
+function stripAnsi( line ) {
+	return line.replace( ANSI, '' );
+}
+
 function sleep( ms ) {
 	return new Promise( ( r ) => setTimeout( r, ms ) );
 }
@@ -283,7 +289,7 @@ async function run() {
 		writeFileSync( join( OUT, `admin-${ tab }.html` ), html );
 		const text = visibleText( html );
 		const english = strings.filter( ( s ) => text.includes( s ) );
-		check( `admin tab "${ tab }" is fully Persian`, res.ok && 0 === english.length && /سارزر/.test( html ), english.slice( 0, 5 ).join( ' | ' ) || res.status );
+		check( `admin tab "${ tab }" is fully Persian`, res.ok && 0 === english.length && /زرینا/.test( html ), english.slice( 0, 5 ).join( ' | ' ) || res.status );
 		if ( html.includes( TOKEN ) ) {
 			leaks.push( tab );
 		}
@@ -296,7 +302,7 @@ async function run() {
 	check( 'feed edit page is fully Persian', 0 === strings.filter( ( s ) => visibleText( feedEdit ).includes( s ) ).length, strings.filter( ( s ) => visibleText( feedEdit ).includes( s ) ).slice( 0, 5 ).join( ' | ' ) );
 	const plugins = await ( await http( '/wp-admin/plugins.php' ) ).text();
 	writeFileSync( join( OUT, 'plugins.html' ), plugins );
-	check( 'Plugins screen shows the Persian name and description', plugins.includes( 'سارزر – قیمت لحظه‌ای طلا با MCP برای ووکامرس' ) && plugins.includes( 'ساردیناوب' ) && plugins.includes( 'هاب MCP کافه‌بازار' ), '' );
+	check( 'Plugins screen shows the Persian name and description', plugins.includes( 'زرینا – قیمت لحظه‌ای طلا با MCP برای ووکامرس' ) && plugins.includes( 'ساردیناوب' ) && plugins.includes( 'هاب MCP کافه‌بازار' ), '' );
 	check( 'Plugins screen action links translated', /page=sar-zar[^"]*"[^>]*>تنظیمات</.test( plugins ) && />راهنما</.test( plugins ), '' );
 	check( 'Plugins screen row meta translated', />مستندات</.test( plugins ) && />گیت‌هاب</.test( plugins ), '' );
 	const health = await ( await http( '/wp-admin/site-health.php' ) ).text();
@@ -351,17 +357,44 @@ async function cliChecks() {
 	}
 	const pc = wp( [ 'plugin', 'check', 'sar-zar', '--format=json', '--include-experimental' ] );
 	writeFileSync( join( OUT, 'plugin-check.txt' ), pc );
+	// Output format: "FILE: <path>" followed by a JSON array of findings for that file.
 	const items = [];
-	for ( const m of pc.matchAll( /^\[\{.*\}\]$/gm ) ) {
-		try {
-			items.push( ...JSON.parse( m[ 0 ] ) );
-		} catch ( e ) {
-			// Ignore non-JSON lines.
+	let file = '';
+	for ( const line of pc.split( /\r?\n/ ) ) {
+		const f = line.match( /^FILE: (.+)$/ );
+		if ( f ) {
+			file = f[ 1 ].trim();
+		} else if ( /^\[.*\]$/.test( line.trim() ) ) {
+			try {
+				for ( const item of JSON.parse( line.trim() ) ) {
+					items.push( { file, ...item } );
+				}
+			} catch ( e ) {
+				// Not JSON.
+			}
 		}
 	}
 	const errors = items.filter( ( i ) => 'ERROR' === i.type );
 	const warnings = items.filter( ( i ) => 'WARNING' === i.type );
-	const ran = /Checks complete|FILE:/.test( pc );
+	const ran = /Checks complete|No errors found|FILE:/.test( pc );
+	const resultsDir = join( E2E, 'results' );
+	mkdirSync( resultsDir, { recursive: true } );
+	writeFileSync(
+		join( resultsDir, 'plugin-check.json' ),
+		JSON.stringify(
+			{
+				command: 'wp plugin check sar-zar --format=json --include-experimental',
+				ran,
+				date: new Date().toISOString(),
+				errors: errors.length,
+				warnings: warnings.length,
+				findings: items,
+				summary: pc.split( /\r?\n/ ).map( stripAnsi ).filter( ( l ) => /^(Success|Error|Warning):/.test( l ) ),
+			},
+			null,
+			2
+		) + '\n'
+	);
 	check( 'Plugin Check ran', ran, pc.slice( -600 ) );
 	check( 'Plugin Check: 0 errors', ran && 0 === errors.length, JSON.stringify( errors.slice( 0, 5 ) ) );
 	check( 'Plugin Check: 0 warnings', ran && 0 === warnings.length, JSON.stringify( warnings.slice( 0, 5 ) ) );
