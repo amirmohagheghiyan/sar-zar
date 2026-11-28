@@ -132,10 +132,10 @@ class Sar_Admin_Pages {
 	/**
 	 * Select control.
 	 *
-	 * @param string               $id      Id.
-	 * @param string               $name    Name.
-	 * @param array<string,string> $options Options.
-	 * @param string               $value   Selected.
+	 * @param string                   $id      Id.
+	 * @param string                   $name    Name.
+	 * @param array<int|string,string> $options Options.
+	 * @param string                   $value   Selected.
 	 * @return string
 	 */
 	private function select( $id, $name, array $options, $value ) {
@@ -352,6 +352,11 @@ class Sar_Admin_Pages {
 		echo '<pre class="sar-code" dir="ltr">* * * * * wp cron event run --due-now --path=' . esc_html( untrailingslashit( ABSPATH ) ) . "\n"
 			. '* * * * * curl -s ' . esc_html( site_url( 'wp-cron.php?doing_wp_cron' ) ) . ' &gt; /dev/null</pre>';
 		echo '<p class="description">' . esc_html__( 'With a real cron job you can add define( \'DISABLE_WP_CRON\', true ); to wp-config.php and turn off on-demand refresh on the Prices tab.', 'sar-zar' ) . '</p>';
+		if ( Sar_Snapshot::has_failed() ) {
+			echo '<p>' . $this->chip( 'warn', __( 'The static price file cannot be written; live prices use the REST API (slower). Make wp-content/uploads writable.', 'sar-zar' ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- chip() escapes.
+		} elseif ( Sar_Snapshot::url() ) {
+			echo '<p class="description">' . esc_html__( 'Live prices are served from:', 'sar-zar' ) . ' <code dir="ltr">' . esc_html( Sar_Snapshot::url() ) . '</code></p>';
+		}
 		echo '</section>';
 	}
 
@@ -1016,6 +1021,32 @@ class Sar_Admin_Pages {
 		);
 		$this->row( 'sar-d-live', __( 'Live updates', 'sar-zar' ), $this->checkbox( 'sar-d-live', 'settings[live_updates]', ! empty( $s['live_updates'] ), __( 'Refresh prices in the browser without reloading the page', 'sar-zar' ) ), __( 'Loads a tiny script (under 5 KB) only on pages that show prices. Can be changed per shortcode with live="0" or live="1".', 'sar-zar' ) );
 		$this->row( 'sar-d-loader', __( 'Loading placeholder', 'sar-zar' ), $this->checkbox( 'sar-d-loader', 'settings[loader]', ! empty( $s['loader'] ), __( 'Show an animated placeholder until the live price arrives', 'sar-zar' ) ) );
+		$this->row(
+			'sar-d-source',
+			__( 'Data source for live updates', 'sar-zar' ),
+			$this->select(
+				'sar-d-source',
+				'settings[live_source]',
+				array(
+					'static' => __( 'Static file (recommended)', 'sar-zar' ),
+					'rest'   => __( 'REST API', 'sar-zar' ),
+				),
+				$s['live_source']
+			),
+			__( 'The static file (uploads/sar-zar/prices.json) is rewritten after every fetch and is served without starting WordPress, so visitors cost almost nothing. The REST API is used automatically when the file is missing or outdated.', 'sar-zar' )
+		);
+		$browser = (int) $s['browser_interval'];
+		$options = array(
+			'0'   => __( 'Same as the feed interval', 'sar-zar' ),
+			'60'  => __( 'Every minute', 'sar-zar' ),
+			'120' => __( 'Every 2 minutes', 'sar-zar' ),
+			'300' => __( 'Every 5 minutes', 'sar-zar' ),
+		);
+		if ( ! isset( $options[ (string) $browser ] ) ) {
+			/* translators: %s: duration, e.g. "90 seconds". */
+			$options[ (string) $browser ] = sprintf( __( 'Custom: %s', 'sar-zar' ), Sar_Format::duration( $browser ) );
+		}
+		$this->row( 'sar-d-poll', __( 'Refresh interval in the visitor\'s browser', 'sar-zar' ), $this->select( 'sar-d-poll', 'settings[browser_interval]', $options, (string) $browser ), __( 'Independent from how often the server fetches prices. Pages poll only while visible, back off after errors and stop after 30 minutes without activity.', 'sar-zar' ) );
 		$this->row( 'sar-d-highlight', __( 'Highlight changes', 'sar-zar' ), $this->checkbox( 'sar-d-highlight', 'settings[highlight]', ! empty( $s['highlight'] ), __( 'Briefly highlight a price when it changes', 'sar-zar' ) ) );
 		echo '</tbody></table>';
 		submit_button( __( 'Save settings', 'sar-zar' ) );
@@ -1147,6 +1178,12 @@ class Sar_Admin_Pages {
 			echo '<tr><td><code dir="ltr" id="sar-code-' . (int) $i . '">' . esc_html( $item[0] ) . '</code> <button type="button" class="button button-small" data-sar-copy="sar-code-' . (int) $i . '">' . esc_html__( 'Copy', 'sar-zar' ) . '</button></td><td>' . esc_html( $item[1] ) . '</td></tr>';
 		}
 		echo '</tbody></table>';
+		echo '<h2>' . esc_html__( 'Performance and cache plugins', 'sar-zar' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Prices on the front end are always filled by JavaScript, so cached HTML pages stay correct. Live updates read a static file (uploads/sar-zar/prices.json) that is rewritten after every fetch and does not start WordPress.', 'sar-zar' ) . '</p><ul class="ul-disc">';
+		echo '<li>' . esc_html__( 'Exclude /wp-json/sar-zar/ from page and REST caching, or give it a lifetime of 60 seconds or less.', 'sar-zar' ) . '</li>';
+		echo '<li>' . esc_html__( 'If your cache plugin delays JavaScript until user interaction (WP Rocket, LiteSpeed, FlyingPress, Perfmatters …), exclude "sar-zar-live". Sar-Zar already marks its script with data-no-defer, data-no-optimize, data-cfasync="false" and nowprocket.', 'sar-zar' ) . '</li>';
+		echo '<li>' . esc_html__( 'After a WooCommerce recalculation, Sar-Zar purges the cached product pages in LiteSpeed Cache, WP Rocket, W3 Total Cache and WP Super Cache.', 'sar-zar' ) . '</li>';
+		echo '<li>' . esc_html__( 'Use a real cron job (see the Dashboard) so prices are fetched on time even without visitors.', 'sar-zar' ) . '</li></ul>';
 		echo '<h2>' . esc_html__( 'Feed keys on this site', 'sar-zar' ) . '</h2><ul class="ul-disc">';
 		foreach ( $this->plugin->feeds()->all() as $key => $feed ) {
 			echo '<li><code>' . esc_html( $key ) . '</code> – ' . esc_html( $this->plugin->feeds()->label( $key ) ) . '</li>';

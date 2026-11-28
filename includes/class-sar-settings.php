@@ -35,6 +35,8 @@ class Sar_Settings {
 			'live_updates'       => 1,
 			'loader'             => 1,
 			'highlight'          => 1,
+			'live_source'        => 'static',
+			'browser_interval'   => 0,
 			'ondemand_refresh'   => 1,
 			'max_age'            => 1800,
 			'weekend_max_age'    => 259200,
@@ -103,10 +105,13 @@ class Sar_Settings {
 		$d   = self::defaults();
 		$out = array();
 
-		$out['digits']    = self::choice( $raw, 'digits', array( 'auto', 'fa', 'en' ), $d['digits'] );
-		$out['separator'] = self::choice( $raw, 'separator', array( 'auto', 'comma', 'arabic', 'dot', 'space', 'none' ), $d['separator'] );
-		$out['calendar']  = self::choice( $raw, 'calendar', array( 'auto', 'jalali', 'gregorian' ), $d['calendar'] );
-		$out['unit']      = self::choice( $raw, 'unit', array( 'toman', 'rial' ), $d['unit'] );
+		$out['digits']           = self::choice( $raw, 'digits', array( 'auto', 'fa', 'en' ), $d['digits'] );
+		$out['separator']        = self::choice( $raw, 'separator', array( 'auto', 'comma', 'arabic', 'dot', 'space', 'none' ), $d['separator'] );
+		$out['calendar']         = self::choice( $raw, 'calendar', array( 'auto', 'jalali', 'gregorian' ), $d['calendar'] );
+		$out['unit']             = self::choice( $raw, 'unit', array( 'toman', 'rial' ), $d['unit'] );
+		$out['live_source']      = self::choice( $raw, 'live_source', array( 'static', 'rest' ), $d['live_source'] );
+		$browser                 = self::int_range( $raw, 'browser_interval', 0, DAY_IN_SECONDS, 0 );
+		$out['browser_interval'] = 0 === $browser ? 0 : max( Sar_Feeds::MIN_INTERVAL, $browser );
 
 		foreach ( array( 'live_updates', 'loader', 'highlight', 'ondemand_refresh', 'remove_data' ) as $flag ) {
 			$out[ $flag ] = empty( $raw[ $flag ] ) ? 0 : 1;
