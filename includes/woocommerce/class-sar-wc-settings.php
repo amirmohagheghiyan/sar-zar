@@ -53,7 +53,9 @@ class Sar_Wc_Settings {
 			'extras_meta'        => '',
 			'rounding_step'      => 10000,
 			'rounding_dir'       => 'up',
-			'threshold_pct'      => 0.2,
+			'threshold_pct'      => 0.5,
+			'min_gap_minutes'    => 10,
+			'quiet_hours'        => '',
 			'batch_size'         => 50,
 			'price_lock_minutes' => 0,
 			'currency'           => 'auto',
@@ -159,7 +161,10 @@ class Sar_Wc_Settings {
 		$out['default_profit']     = self::float_range( $raw, 'default_profit', 0, 1000, 0 );
 		$out['tax_pct']            = self::float_range( $raw, 'tax_pct', 0, 100, 9 );
 		$out['rounding_step']      = self::float_range( $raw, 'rounding_step', 0, 1e12, 10000 );
-		$out['threshold_pct']      = self::float_range( $raw, 'threshold_pct', 0, 100, 0.2 );
+		$out['threshold_pct']      = self::float_range( $raw, 'threshold_pct', 0, 100, 0.5 );
+		$out['min_gap_minutes']    = (int) self::float_range( $raw, 'min_gap_minutes', 0, 1440, 10 );
+		$quiet                     = isset( $raw['quiet_hours'] ) ? sanitize_text_field( (string) $raw['quiet_hours'] ) : '';
+		$out['quiet_hours']        = null === Sar_Wc_Recalc::parse_quiet_hours( $quiet ) ? '' : Sar_Format::to_latin_digits( $quiet );
 		$out['batch_size']         = (int) self::float_range( $raw, 'batch_size', 5, 500, 50 );
 		$out['price_lock_minutes'] = (int) self::float_range( $raw, 'price_lock_minutes', 0, 1440, 0 );
 
@@ -342,6 +347,8 @@ class Sar_Wc_Settings {
 			sprintf( __( 'Detected: %s', 'sar-zar' ), class_exists( 'Sar_Wc_Pricing' ) ? Sar_Wc_Pricing::unit_label( Sar_Wc_Pricing::store_unit( true ) ) : '' )
 		);
 		$p->field_row( 'sar-w-threshold', __( 'Update threshold (%)', 'sar-zar' ), $p->field_input( 'sar-w-threshold', 'wc[threshold_pct]', $s['threshold_pct'], 'number', 'min="0" step="0.01" class="small-text"' ), __( 'Stored mode: products are rewritten only when the rate moved more than this since the last update.', 'sar-zar' ) );
+		$p->field_row( 'sar-w-gap', __( 'Minimum gap between recalculations (minutes)', 'sar-zar' ), $p->field_input( 'sar-w-gap', 'wc[min_gap_minutes]', $s['min_gap_minutes'], 'number', 'min="0" max="1440" class="small-text"' ), __( 'A new rate inside this gap is applied when the gap ends, so products are not rewritten many times an hour.', 'sar-zar' ) );
+		$p->field_row( 'sar-w-quiet', __( 'Quiet hours', 'sar-zar' ), $p->field_input( 'sar-w-quiet', 'wc[quiet_hours]', $s['quiet_hours'], 'text', 'class="regular-text code" dir="ltr" placeholder="01:00-07:00"' ), __( 'Optional, site time. Recalculations that would start in this window wait until it ends.', 'sar-zar' ) );
 		$p->field_row( 'sar-w-batch', __( 'Batch size', 'sar-zar' ), $p->field_input( 'sar-w-batch', 'wc[batch_size]', $s['batch_size'], 'number', 'min="5" max="500" class="small-text"' ) );
 		$p->field_row( 'sar-w-lock', __( 'Cart price lock (minutes)', 'sar-zar' ), $p->field_input( 'sar-w-lock', 'wc[price_lock_minutes]', $s['price_lock_minutes'], 'number', 'min="0" max="1440" class="small-text"' ), __( 'Keep the price of an item for this many minutes after it is added to the cart. 0 = off.', 'sar-zar' ) );
 		echo '</tbody></table>';

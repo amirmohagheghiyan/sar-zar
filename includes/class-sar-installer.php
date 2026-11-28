@@ -31,6 +31,7 @@ class Sar_Installer {
 	 */
 	public static function deactivate() {
 		Sar_Cron::clear();
+		wp_clear_scheduled_hook( 'sar_zar_wc_recalc_deferred' );
 		if ( function_exists( 'as_unschedule_all_actions' ) ) {
 			as_unschedule_all_actions( 'sar_zar_wc_recalc_batch', array(), 'sar-zar' );
 		}
@@ -42,10 +43,27 @@ class Sar_Installer {
 	 * @return void
 	 */
 	public static function maybe_upgrade() {
-		if ( get_option( 'sar_zar_db_version' ) !== SAR_ZAR_DB_VERSION ) {
+		$from = (string) get_option( 'sar_zar_db_version', '' );
+		if ( SAR_ZAR_DB_VERSION !== $from ) {
 			self::create_table();
 			self::seed();
+			if ( '' !== $from && version_compare( $from, '2', '<' ) ) {
+				self::migrate_to_2();
+			}
 			update_option( 'sar_zar_db_version', SAR_ZAR_DB_VERSION, false );
+		}
+	}
+
+	/**
+	 * 1.1.0: the old 0.2 % recalculation threshold (the previous default) becomes 0.5 %.
+	 *
+	 * @return void
+	 */
+	private static function migrate_to_2() {
+		$wc = get_option( Sar_Wc_Settings::OPTION, null );
+		if ( is_array( $wc ) && isset( $wc['threshold_pct'] ) && abs( (float) $wc['threshold_pct'] - 0.2 ) < 0.0001 ) {
+			$wc['threshold_pct'] = 0.5;
+			update_option( Sar_Wc_Settings::OPTION, $wc, false );
 		}
 	}
 

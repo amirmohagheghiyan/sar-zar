@@ -25,7 +25,7 @@ define( 'SAR_ZAR_FILE', __FILE__ );
 define( 'SAR_ZAR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SAR_ZAR_URL', plugin_dir_url( __FILE__ ) );
 define( 'SAR_ZAR_BASENAME', plugin_basename( __FILE__ ) );
-define( 'SAR_ZAR_DB_VERSION', '1' );
+define( 'SAR_ZAR_DB_VERSION', '2' );
 
 require_once SAR_ZAR_DIR . 'includes/class-sar-autoloader.php';
 Sar_Autoloader::register();

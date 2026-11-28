@@ -16,6 +16,7 @@ class Sar_Wc_Recalc {
 	const STATUS_OPTION = 'sar_zar_wc_recalc';
 	const RATE_OPTION   = 'sar_zar_wc_last_rate';
 	const GROUP         = 'sar-zar';
+	const DEFERRED      = 'sar_zar_wc_recalc_deferred';
 
 	/**
 	 * Singleton.
@@ -44,6 +45,64 @@ class Sar_Wc_Recalc {
 	public function register() {
 		add_action( self::HOOK, array( $this, 'handle_batch' ), 10, 1 );
 		add_action( 'sar_zar/price_updated', array( $this, 'on_price_updated' ), 20, 3 );
+		add_action( self::DEFERRED, array( $this, 'run_deferred' ) );
+	}
+
+	/**
+	 * Parses quiet hours such as "01:00-07:00" (may wrap past midnight).
+	 *
+	 * @param string $text Text.
+	 * @return int[]|null array( start minute, end minute ) or null when empty/invalid.
+	 */
+	public static function parse_quiet_hours( $text ) {
+		$text = trim( Sar_Format::to_latin_digits( (string) $text ) );
+		if ( ! preg_match( '/^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})$/', $text, $m ) ) {
+			return null;
+		}
+		$start = (int) $m[1] * 60 + (int) $m[2];
+		$end   = (int) $m[3] * 60 + (int) $m[4];
+		if ( $start > 1439 || $end > 1440 || $start === $end ) {
+			return null;
+		}
+		return array( $start, $end );
+	}
+
+	/**
+	 * Earliest time a recalculation may start, honouring the minimum gap and quiet hours.
+	 *
+	 * @param int          $now         Now.
+	 * @param int          $last_start  Start time of the previous run (0 = never).
+	 * @param int          $gap_minutes Minimum gap in minutes.
+	 * @param string       $quiet       Quiet hours ("HH:MM-HH:MM" or empty).
+	 * @param DateTimeZone $tz          Site timezone.
+	 * @return int Timestamp (equal to $now when allowed right away).
+	 */
+	public static function next_allowed_time( $now, $last_start, $gap_minutes, $quiet, DateTimeZone $tz ) {
+		$at = max( (int) $now, (int) $last_start > 0 ? (int) $last_start + max( 0, (int) $gap_minutes ) * MINUTE_IN_SECONDS : 0 );
+		$q  = self::parse_quiet_hours( $quiet );
+		if ( null === $q ) {
+			return $at;
+		}
+		$local               = ( new DateTimeImmutable( '@' . $at ) )->setTimezone( $tz );
+		$minute              = (int) $local->format( 'G' ) * 60 + (int) $local->format( 'i' );
+		list( $start, $end ) = $q;
+		$inside              = $start < $end ? ( $minute >= $start && $minute < $end ) : ( $minute >= $start || $minute < $end );
+		if ( ! $inside ) {
+			return $at;
+		}
+		$wait = ( $end - $minute + 1440 ) % 1440;
+		return $at + $wait * MINUTE_IN_SECONDS - (int) $local->format( 's' );
+	}
+
+	/**
+	 * Deferred recalculation (after the minimum gap or quiet hours).
+	 *
+	 * @return void
+	 */
+	public function run_deferred() {
+		if ( Sar_Wc_Settings::get( 'enabled' ) && 'stored' === Sar_Wc_Settings::get( 'mode' ) ) {
+			$this->start( 'rate' );
+		}
 	}
 
 	/**
@@ -92,11 +151,12 @@ class Sar_Wc_Recalc {
 		if ( 'done' === $status['state'] ) {
 			return Sar_Format::to_persian_digits_if(
 				sprintf(
-					/* translators: 1: updated products, 2: skipped products, 3: date. */
-					__( 'Last run: %1$d products updated, %2$d skipped (%3$s).', 'sar-zar' ),
+					/* translators: 1: updated products, 2: skipped products, 3: date, 4: duration. */
+					__( 'Last run: %1$d products updated, %2$d skipped (%3$s, took %4$s).', 'sar-zar' ),
 					(int) $status['updated'],
 					count( (array) $status['skipped'] ),
-					Sar_Format::date( (int) $status['finished'], 'relative' )
+					Sar_Format::date( (int) $status['finished'], 'datetime' ),
+					Sar_Format::duration( max( 0, (int) $status['finished'] - (int) $status['started'] ) )
 				)
 			);
 		}
@@ -125,6 +185,14 @@ class Sar_Wc_Recalc {
 		$prev  = isset( $last[ $key ] ) ? (float) $last[ $key ] : 0.0;
 		$limit = (float) Sar_Wc_Settings::get( 'threshold_pct' );
 		if ( $prev > 0 && abs( (float) $new_value - $prev ) / $prev * 100 < $limit ) {
+			return;
+		}
+		$status = $this->status();
+		$at     = self::next_allowed_time( time(), (int) $status['started'], (int) Sar_Wc_Settings::get( 'min_gap_minutes' ), (string) Sar_Wc_Settings::get( 'quiet_hours' ), Sar_Format::timezone() );
+		if ( $at > time() ) {
+			if ( ! wp_next_scheduled( self::DEFERRED ) ) {
+				wp_schedule_single_event( $at, self::DEFERRED );
+			}
 			return;
 		}
 		$this->start( 'rate' );
@@ -231,6 +299,7 @@ class Sar_Wc_Recalc {
 		$pricing = Sar_Wc_Pricing::instance();
 		$pricing->flush();
 
+		$changed = array();
 		foreach ( $ids as $id ) {
 			$product = wc_get_product( $id );
 			if ( ! $product ) {
@@ -239,12 +308,15 @@ class Sar_Wc_Recalc {
 			$result = $this->apply( $product );
 			if ( $result['updated'] > 0 ) {
 				$status['updated'] += $result['updated'];
+				$changed[]          = $id;
 			}
 			if ( $result['skipped'] && count( $status['skipped'] ) < 200 ) {
 				$status['skipped'][] = $id;
 			}
 			++$status['done'];
 		}
+
+		Sar_Cache_Purge::purge_posts( $changed );
 
 		if ( count( $ids ) < $size ) {
 			$status['state']    = 'done';
@@ -312,10 +384,11 @@ class Sar_Wc_Recalc {
 		if ( (string) $product->get_regular_price( 'edit' ) === $new ) {
 			return false;
 		}
-		$product->set_regular_price( $new );
+		$props = array( 'regular_price' => $new );
 		if ( ! $product->is_on_sale( 'edit' ) ) {
-			$product->set_price( $new );
+			$props['price'] = $new;
 		}
+		$product->set_props( $props );
 		$product->update_meta_data( '_sar_zar_last_rate', $breakdown['rate'] );
 		$product->update_meta_data( '_sar_zar_last_update', (string) time() );
 		$product->save();
