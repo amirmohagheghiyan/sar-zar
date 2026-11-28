@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T10:30:42+00:00\n"
+"POT-Creation-Date: 2026-11-28T11:41:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sar-zar\n"
@@ -39,11 +39,11 @@ msgstr ""
 msgid "https://sardinaweb.com/"
 msgstr ""
 
-#: includes/admin/class-sar-admin-actions.php:76
+#: includes/admin/class-sar-admin-actions.php:75
 msgid "Unknown action."
 msgstr ""
 
-#: includes/admin/class-sar-admin-actions.php:80
+#: includes/admin/class-sar-admin-actions.php:79
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
@@ -106,727 +106,724 @@ msgid "The file is not a valid Sar-Zar export."
 msgstr ""
 
 #: includes/admin/class-sar-admin-pages.php:85
-msgid "Settings imported from the Navasan plugin. Please review the WooCommerce tab."
-msgstr ""
-
-#: includes/admin/class-sar-admin-pages.php:86
-msgid "No Navasan plugin settings were found on this site."
-msgstr ""
-
-#: includes/admin/class-sar-admin-pages.php:87
 msgid "Log cleared."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:203
+#: includes/admin/class-sar-admin-pages.php:201
 msgid "Refresh all prices now"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:205
-#: includes/admin/class-sar-admin-pages.php:1091
+#: includes/admin/class-sar-admin-pages.php:203
+#: includes/admin/class-sar-admin-pages.php:1093
 msgid "Pause fetching"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:211
+#: includes/admin/class-sar-admin-pages.php:209
 msgid "Current prices"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:213
+#: includes/admin/class-sar-admin-pages.php:211
 msgid "No price feed is defined yet."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:213
+#: includes/admin/class-sar-admin-pages.php:211
 msgid "Add a price feed"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:235
+#: includes/admin/class-sar-admin-pages.php:233
 msgid "Welcome to Sar-Zar"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:236
+#: includes/admin/class-sar-admin-pages.php:234
 msgid "Sar-Zar reads live gold, coin and currency prices from MCP servers. Two sources are ready: Cafe Bazaar MCP Hub (TGJU data, needs a free token) as the main source and Arzbin (no token) as the fallback."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:237
+#: includes/admin/class-sar-admin-pages.php:235
 msgid "Nothing is sent to any server until you start fetching."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:239
+#: includes/admin/class-sar-admin-pages.php:237
 msgid "Cafe Bazaar MCP Hub token (optional)"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:242
+#: includes/admin/class-sar-admin-pages.php:240
 msgid "Get a token from mcp.cafebazaar.ir. Leave empty to start with Arzbin only; you can add the token later."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:242
+#: includes/admin/class-sar-admin-pages.php:240
 msgid "Get a token"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:243
-#: includes/admin/class-sar-admin-pages.php:1091
+#: includes/admin/class-sar-admin-pages.php:241
+#: includes/admin/class-sar-admin-pages.php:1093
 msgid "Start fetching prices"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:260
-#: includes/admin/class-sar-admin-pages.php:432
-#: includes/admin/class-sar-admin-pages.php:596
+#: includes/admin/class-sar-admin-pages.php:258
+#: includes/admin/class-sar-admin-pages.php:430
+#: includes/admin/class-sar-admin-pages.php:598
 msgid "Disabled"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:262
-#: includes/admin/class-sar-admin-pages.php:596
+#: includes/admin/class-sar-admin-pages.php:260
+#: includes/admin/class-sar-admin-pages.php:598
 msgid "Manual"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:264
+#: includes/admin/class-sar-admin-pages.php:262
 msgid "Waiting"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:264
-#: includes/admin/class-sar-admin-pages.php:443
-#: includes/admin/class-sar-admin-pages.php:1046
+#: includes/admin/class-sar-admin-pages.php:262
+#: includes/admin/class-sar-admin-pages.php:441
+#: includes/admin/class-sar-admin-pages.php:1048
 msgid "Error"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:266
+#: includes/admin/class-sar-admin-pages.php:264
 #: includes/class-sar-render.php:714
 #: assets/js/sar-zar-live.js:205
 msgid "Delayed"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:268
+#: includes/admin/class-sar-admin-pages.php:266
 #: includes/class-sar-render.php:714
 #: assets/js/sar-zar-live.js:205
 msgid "Live"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:297
-#: includes/admin/class-sar-admin-pages.php:1063
+#: includes/admin/class-sar-admin-pages.php:295
+#: includes/admin/class-sar-admin-pages.php:1065
 msgid "Source"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:297
-#: includes/admin/class-sar-admin-pages.php:590
-#: includes/admin/class-sar-admin-pages.php:739
+#: includes/admin/class-sar-admin-pages.php:295
+#: includes/admin/class-sar-admin-pages.php:592
+#: includes/admin/class-sar-admin-pages.php:741
 msgid "Manual value"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:297
+#: includes/admin/class-sar-admin-pages.php:295
 msgid "fallback"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:300
+#: includes/admin/class-sar-admin-pages.php:298
 msgid "Market time"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:303
+#: includes/admin/class-sar-admin-pages.php:301
 msgid "Fetched"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:305
-#: includes/admin/class-sar-admin-pages.php:584
+#: includes/admin/class-sar-admin-pages.php:303
+#: includes/admin/class-sar-admin-pages.php:586
 msgid "Interval"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:308
+#: includes/admin/class-sar-admin-pages.php:306
 msgid "Last errors"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:318
+#: includes/admin/class-sar-admin-pages.php:316
 msgid "Refresh"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:326
-#: includes/admin/class-sar-admin-pages.php:464
-#: includes/admin/class-sar-admin-pages.php:621
+#: includes/admin/class-sar-admin-pages.php:324
+#: includes/admin/class-sar-admin-pages.php:466
+#: includes/admin/class-sar-admin-pages.php:623
 msgid "Edit"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:338
+#: includes/admin/class-sar-admin-pages.php:336
 msgid "Scheduling"
 msgstr ""
 
 #. translators: %s: duration, e.g. "60 seconds".
-#: includes/admin/class-sar-admin-pages.php:342
+#: includes/admin/class-sar-admin-pages.php:340
 #, php-format
 msgid "Prices are checked every %s (the shortest feed interval)."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:347
+#: includes/admin/class-sar-admin-pages.php:345
 msgid "Next run:"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:347
+#: includes/admin/class-sar-admin-pages.php:345
 msgid "not scheduled"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:348
+#: includes/admin/class-sar-admin-pages.php:346
 msgid "Last run:"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:348
+#: includes/admin/class-sar-admin-pages.php:346
 msgid "never"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:350
+#: includes/admin/class-sar-admin-pages.php:348
 msgid "WP-Cron is disabled; a real cron job is required."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:353
+#: includes/admin/class-sar-admin-pages.php:351
 msgid "WP-Cron only runs when the site has visitors. For exact intervals, add a real cron job that runs every minute:"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:356
+#: includes/admin/class-sar-admin-pages.php:354
 msgid "With a real cron job you can add define( 'DISABLE_WP_CRON', true ); to wp-config.php and turn off on-demand refresh on the Prices tab."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:366
+#: includes/admin/class-sar-admin-pages.php:364
 msgid "About"
 msgstr ""
 
 #. translators: %s: plugin version.
-#: includes/admin/class-sar-admin-pages.php:368
+#: includes/admin/class-sar-admin-pages.php:366
 #, php-format
 msgid "Sar-Zar version %s"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:369
+#: includes/admin/class-sar-admin-pages.php:367
 msgid "Built by sardinaweb."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:370
+#: includes/admin/class-sar-admin-pages.php:368
 msgid "Free and open source (GPL-2.0-or-later). Sar-Zar is not affiliated with Cafe Bazaar, mcpfarsi.ir, Arzbin, iran-mcp or TGJU."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:371
+#: includes/admin/class-sar-admin-pages.php:369
 msgid "Source code and issues on GitHub"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:392
+#: includes/admin/class-sar-admin-pages.php:390
 msgid "A connection is an MCP server that Sar-Zar can call. Add as many as you like and use them as primary or fallback sources of your price feeds."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:394
+#: includes/admin/class-sar-admin-pages.php:392
 msgid "Add a connection"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:400
+#: includes/admin/class-sar-admin-pages.php:398
 msgid "Hub server id"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:401
-#: includes/admin/class-sar-admin-pages.php:411
+#: includes/admin/class-sar-admin-pages.php:399
+#: includes/admin/class-sar-admin-pages.php:409
 msgid "Add"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:414
+#: includes/admin/class-sar-admin-pages.php:412
 msgid "Website"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:420
+#: includes/admin/class-sar-admin-pages.php:418
 msgid "Your connections"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:423
+#: includes/admin/class-sar-admin-pages.php:421
 msgid "No connection yet."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:426
-#: includes/admin/class-sar-admin-pages.php:539
+#: includes/admin/class-sar-admin-pages.php:424
+#: includes/admin/class-sar-admin-pages.php:541
 msgid "Name"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:426
+#: includes/admin/class-sar-admin-pages.php:424
 msgid "Endpoint"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:426
-#: includes/admin/class-sar-admin-pages.php:541
+#: includes/admin/class-sar-admin-pages.php:424
+#: includes/admin/class-sar-admin-pages.php:543
 msgid "Authentication"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:426
+#: includes/admin/class-sar-admin-pages.php:424
 msgid "Status"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:426
-#: includes/admin/class-sar-admin-pages.php:584
+#: includes/admin/class-sar-admin-pages.php:424
+#: includes/admin/class-sar-admin-pages.php:586
 msgid "Actions"
 msgstr ""
 
 #. translators: %s: remaining time.
-#: includes/admin/class-sar-admin-pages.php:435
+#: includes/admin/class-sar-admin-pages.php:433
 #, php-format
 msgid "Quota – retry in %s"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:437
+#: includes/admin/class-sar-admin-pages.php:435
 msgid "Token needed"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:439
+#: includes/admin/class-sar-admin-pages.php:437
 msgid "Not tested"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:441
+#: includes/admin/class-sar-admin-pages.php:439
 msgid "OK"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:465
+#: includes/admin/class-sar-admin-pages.php:451
+#: assets/js/admin.js:54
+msgid "Open the mcpfarsi.ir dashboard"
+msgstr ""
+
+#: includes/admin/class-sar-admin-pages.php:467
 msgid "Test connection"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:466
+#: includes/admin/class-sar-admin-pages.php:468
 msgid "Browse tools"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:469
+#: includes/admin/class-sar-admin-pages.php:471
 msgid "Enable"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:469
+#: includes/admin/class-sar-admin-pages.php:471
 msgid "Disable"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:470
+#: includes/admin/class-sar-admin-pages.php:472
 msgid "Delete this connection? Feeds that use it will skip to their next source."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:471
-#: includes/admin/class-sar-admin-pages.php:623
+#: includes/admin/class-sar-admin-pages.php:473
+#: includes/admin/class-sar-admin-pages.php:625
 msgid "Delete"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:473
+#: includes/admin/class-sar-admin-pages.php:475
 msgid "Tool explorer"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:485
-#: includes/admin/class-sar-admin-pages.php:982
+#: includes/admin/class-sar-admin-pages.php:487
+#: includes/admin/class-sar-admin-pages.php:984
 msgid "None"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:486
+#: includes/admin/class-sar-admin-pages.php:488
 msgid "Bearer token"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:487
+#: includes/admin/class-sar-admin-pages.php:489
 msgid "Custom header"
 msgstr ""
 
 #. translators: %s: Cafe Bazaar MCP Hub server id.
-#: includes/admin/class-sar-admin-pages.php:512
+#: includes/admin/class-sar-admin-pages.php:514
 #: includes/class-sar-connections.php:271
 #, php-format
 msgid "Cafe Bazaar MCP Hub – %s"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:530
+#: includes/admin/class-sar-admin-pages.php:532
 msgid "Add connection"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:530
+#: includes/admin/class-sar-admin-pages.php:532
 msgid "Edit connection"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:531
+#: includes/admin/class-sar-admin-pages.php:533
 msgid "Back to connections"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:540
+#: includes/admin/class-sar-admin-pages.php:542
 msgid "Endpoint URL"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:540
+#: includes/admin/class-sar-admin-pages.php:542
 msgid "Streamable HTTP endpoint of the MCP server. stdio servers are not supported by WordPress; run them behind an HTTP bridge."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:543
+#: includes/admin/class-sar-admin-pages.php:545
 msgid "Paste the token here"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:545
+#: includes/admin/class-sar-admin-pages.php:547
 msgid "Remove the stored token"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:547
+#: includes/admin/class-sar-admin-pages.php:549
 msgid "Token / API key"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:547
+#: includes/admin/class-sar-admin-pages.php:549
 msgid "Stored encrypted. It is never shown again or sent to the browser. Leave empty to keep the current token."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:548
+#: includes/admin/class-sar-admin-pages.php:550
 msgid "Header name"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:548
+#: includes/admin/class-sar-admin-pages.php:550
 msgid "Only for the custom header authentication type."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:552
+#: includes/admin/class-sar-admin-pages.php:554
 msgid "Extra headers"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:553
+#: includes/admin/class-sar-admin-pages.php:555
 msgid "saved"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:554
+#: includes/admin/class-sar-admin-pages.php:556
 msgid "Remove the stored extra headers"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:555
+#: includes/admin/class-sar-admin-pages.php:557
 msgid "One \"Name: value\" per line. Stored encrypted; leave empty to keep the saved headers."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:557
+#: includes/admin/class-sar-admin-pages.php:559
 msgid "Timeout (seconds)"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:558
+#: includes/admin/class-sar-admin-pages.php:560
 msgid "Max items per batch call"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:558
+#: includes/admin/class-sar-admin-pages.php:560
 msgid "Feeds that call the same tool are grouped into one call (for example 25 symbols for get_quotes)."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:559
-#: includes/admin/class-sar-admin-pages.php:705
-#: includes/admin/class-sar-admin-pages.php:782
+#: includes/admin/class-sar-admin-pages.php:561
+#: includes/admin/class-sar-admin-pages.php:707
+#: includes/admin/class-sar-admin-pages.php:784
 msgid "Enabled"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:559
+#: includes/admin/class-sar-admin-pages.php:561
 msgid "Use this connection"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:560
+#: includes/admin/class-sar-admin-pages.php:562
 msgid "Notes"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:562
+#: includes/admin/class-sar-admin-pages.php:564
 msgid "Save connection"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:581
+#: includes/admin/class-sar-admin-pages.php:583
 msgid "A price feed is a named value used on your site (for example gold18). Each feed has an ordered list of sources: if the first one fails, is stale or looks wrong, the next one is used."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:582
-#: includes/admin/class-sar-admin-pages.php:697
+#: includes/admin/class-sar-admin-pages.php:584
+#: includes/admin/class-sar-admin-pages.php:699
 msgid "Add price feed"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:584
-#: includes/admin/class-sar-admin-pages.php:1063
+#: includes/admin/class-sar-admin-pages.php:586
+#: includes/admin/class-sar-admin-pages.php:1065
 #: includes/integrations/elementor/class-sar-elementor-tag.php:60
 #: includes/integrations/elementor/class-sar-elementor-widget.php:126
 #: assets/js/blocks.js:78
 msgid "Feed"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:584
-#: includes/admin/class-sar-admin-pages.php:702
+#: includes/admin/class-sar-admin-pages.php:586
+#: includes/admin/class-sar-admin-pages.php:704
 msgid "Key"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:584
+#: includes/admin/class-sar-admin-pages.php:586
 msgid "Current value"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:584
+#: includes/admin/class-sar-admin-pages.php:586
 msgid "Sources"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:622
+#: includes/admin/class-sar-admin-pages.php:624
 msgid "Delete this price feed? Shortcodes that use it will show a dash."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:627
+#: includes/admin/class-sar-admin-pages.php:629
 msgid "Restore the six default feeds? Your custom feeds are kept, but changes to default feeds are lost."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:628
+#: includes/admin/class-sar-admin-pages.php:630
 msgid "Restore default feeds"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:640
+#: includes/admin/class-sar-admin-pages.php:642
 msgid "Fetching and freshness"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:643
+#: includes/admin/class-sar-admin-pages.php:645
 msgid "Maximum age (seconds)"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:643
+#: includes/admin/class-sar-admin-pages.php:645
 msgid "A source whose market time is older than this is skipped (default 1800 = 30 minutes)."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:644
+#: includes/admin/class-sar-admin-pages.php:646
 msgid "Maximum age on market holidays (seconds)"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:644
+#: includes/admin/class-sar-admin-pages.php:646
 msgid "Iranian markets close on Fridays and holidays, so older prices are accepted then (default 259200 = 3 days)."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:646
+#: includes/admin/class-sar-admin-pages.php:648
 msgid "Saturday"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:647
+#: includes/admin/class-sar-admin-pages.php:649
 msgid "Sunday"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:648
+#: includes/admin/class-sar-admin-pages.php:650
 msgid "Monday"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:649
+#: includes/admin/class-sar-admin-pages.php:651
 msgid "Tuesday"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:650
+#: includes/admin/class-sar-admin-pages.php:652
 msgid "Wednesday"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:651
+#: includes/admin/class-sar-admin-pages.php:653
 msgid "Thursday"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:652
+#: includes/admin/class-sar-admin-pages.php:654
 msgid "Friday"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:654
-#: includes/admin/class-sar-admin-pages.php:658
+#: includes/admin/class-sar-admin-pages.php:656
+#: includes/admin/class-sar-admin-pages.php:660
 msgid "Market closed days"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:659
+#: includes/admin/class-sar-admin-pages.php:661
 msgid "Holidays"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:659
+#: includes/admin/class-sar-admin-pages.php:661
 msgid "One date per line, Jalali (1405/01/13) or Gregorian (2026-04-02)."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:660
+#: includes/admin/class-sar-admin-pages.php:662
 msgid "Sanity check (%)"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:660
+#: includes/admin/class-sar-admin-pages.php:662
 msgid "A new value that differs more than this from the last good value is accepted only when it is confirmed twice in a row. 0 disables the check."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:661
+#: includes/admin/class-sar-admin-pages.php:663
 msgid "Warn after (seconds)"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:661
+#: includes/admin/class-sar-admin-pages.php:663
 msgid "Show an admin notice and a Site Health warning when a feed has failed for this long."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:662
+#: includes/admin/class-sar-admin-pages.php:664
 msgid "Keep history (days)"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:663
+#: includes/admin/class-sar-admin-pages.php:665
 msgid "On-demand refresh"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:663
+#: includes/admin/class-sar-admin-pages.php:665
 msgid "When a visitor sees an outdated price, start a background refresh (one request at a time)"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:665
-#: includes/admin/class-sar-admin-pages.php:1019
+#: includes/admin/class-sar-admin-pages.php:667
+#: includes/admin/class-sar-admin-pages.php:1021
 #: includes/woocommerce/class-sar-wc-settings.php:348
 msgid "Save settings"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:697
+#: includes/admin/class-sar-admin-pages.php:699
 msgid "Edit price feed"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:698
+#: includes/admin/class-sar-admin-pages.php:700
 msgid "Back to price feeds"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:702
+#: includes/admin/class-sar-admin-pages.php:704
 msgid "Used in shortcodes, e.g. [sar_zar_price feed=\"gold18\"]. Lowercase letters, numbers, - and _."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:704
+#: includes/admin/class-sar-admin-pages.php:706
 msgid "Label"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:705
+#: includes/admin/class-sar-admin-pages.php:707
 msgid "Fetch and show this feed"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:708
+#: includes/admin/class-sar-admin-pages.php:710
 msgid "Update interval"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:714
+#: includes/admin/class-sar-admin-pages.php:716
 msgid "seconds"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:715
+#: includes/admin/class-sar-admin-pages.php:717
 msgid "minutes"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:719
+#: includes/admin/class-sar-admin-pages.php:721
 msgid "Minimum 30 seconds. Use long intervals for limited free tiers."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:723
+#: includes/admin/class-sar-admin-pages.php:725
 msgid "Value type"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:728
+#: includes/admin/class-sar-admin-pages.php:730
 msgid "Price in Toman"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:729
+#: includes/admin/class-sar-admin-pages.php:731
 msgid "Plain number (e.g. ounce in USD)"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:734
+#: includes/admin/class-sar-admin-pages.php:736
 msgid "Decimals"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:737
+#: includes/admin/class-sar-admin-pages.php:739
 msgid "Manual override"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:738
+#: includes/admin/class-sar-admin-pages.php:740
 msgid "Ignore all sources and use this value"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:740
+#: includes/admin/class-sar-admin-pages.php:742
 msgid "Value in Toman (Persian digits and separators are accepted)."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:744
+#: includes/admin/class-sar-admin-pages.php:746
 msgid "Sources (in order)"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:745
+#: includes/admin/class-sar-admin-pages.php:747
 msgid "The first source that returns a fresh, valid value wins. Drag order with the arrow buttons."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:757
+#: includes/admin/class-sar-admin-pages.php:759
 msgid "Add MCP source"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:757
+#: includes/admin/class-sar-admin-pages.php:759
 msgid "Add manual source"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:758
+#: includes/admin/class-sar-admin-pages.php:760
 msgid "Save price feed"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:774
+#: includes/admin/class-sar-admin-pages.php:776
 msgid "— Select —"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:776
+#: includes/admin/class-sar-admin-pages.php:778
 msgid "disabled"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:780
+#: includes/admin/class-sar-admin-pages.php:782
 msgid "Manual source"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:780
+#: includes/admin/class-sar-admin-pages.php:782
 msgid "MCP source"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:783
+#: includes/admin/class-sar-admin-pages.php:785
 msgid "Move up"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:784
+#: includes/admin/class-sar-admin-pages.php:786
 msgid "Move down"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:785
+#: includes/admin/class-sar-admin-pages.php:787
 msgid "Remove"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:788
+#: includes/admin/class-sar-admin-pages.php:790
 msgid "Value (Toman)"
 msgstr ""
 
 #. translators: %s: date.
-#: includes/admin/class-sar-admin-pages.php:792
+#: includes/admin/class-sar-admin-pages.php:794
 #, php-format
 msgid "Entered: %s"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:799
-#: includes/admin/class-sar-admin-pages.php:1046
+#: includes/admin/class-sar-admin-pages.php:801
+#: includes/admin/class-sar-admin-pages.php:1048
 msgid "Connection"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:800
-#: includes/admin/class-sar-admin-pages.php:852
+#: includes/admin/class-sar-admin-pages.php:802
+#: includes/admin/class-sar-admin-pages.php:854
 msgid "Tool"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:802
-#: assets/js/admin.js:199
+#: includes/admin/class-sar-admin-pages.php:804
+#: assets/js/admin.js:206
 msgid "Arguments (JSON)"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:803
+#: includes/admin/class-sar-admin-pages.php:805
 msgid "Batch argument"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:803
+#: includes/admin/class-sar-admin-pages.php:805
 msgid "Name of a list argument (like symbols). Feeds calling the same tool are merged into one call."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:806
+#: includes/admin/class-sar-admin-pages.php:808
 msgid "Value path"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:807
+#: includes/admin/class-sar-admin-pages.php:809
 msgid "High path"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:808
+#: includes/admin/class-sar-admin-pages.php:810
 msgid "Low path"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:809
+#: includes/admin/class-sar-admin-pages.php:811
 msgid "Change path"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:810
+#: includes/admin/class-sar-admin-pages.php:812
 msgid "Change % path"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:811
+#: includes/admin/class-sar-admin-pages.php:813
 msgid "Updated-at path"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:812
+#: includes/admin/class-sar-admin-pages.php:814
 msgid "Is-stale path"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:824
+#: includes/admin/class-sar-admin-pages.php:826
 msgid "Auto (use unit hints)"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:825
-#: includes/admin/class-sar-admin-pages.php:994
+#: includes/admin/class-sar-admin-pages.php:827
+#: includes/admin/class-sar-admin-pages.php:996
 #: includes/class-sar-assets.php:121
 #: includes/class-sar-format.php:207
 #: includes/integrations/elementor/class-sar-elementor-tag.php:90
@@ -837,8 +834,8 @@ msgstr ""
 msgid "Toman"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:826
-#: includes/admin/class-sar-admin-pages.php:995
+#: includes/admin/class-sar-admin-pages.php:828
+#: includes/admin/class-sar-admin-pages.php:997
 #: includes/class-sar-assets.php:122
 #: includes/class-sar-format.php:204
 #: includes/integrations/elementor/class-sar-elementor-tag.php:91
@@ -849,362 +846,346 @@ msgstr ""
 msgid "Rial"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:827
+#: includes/admin/class-sar-admin-pages.php:829
 msgid "None (plain number)"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:831
+#: includes/admin/class-sar-admin-pages.php:833
 msgid "Unit of the number"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:832
+#: includes/admin/class-sar-admin-pages.php:834
 msgid "Multiplier"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:832
+#: includes/admin/class-sar-admin-pages.php:834
 msgid "Optional, e.g. 1/4.608 to turn mesghal into gram."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:834
+#: includes/admin/class-sar-admin-pages.php:836
 msgid "Run & pick from response"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:834
+#: includes/admin/class-sar-admin-pages.php:836
 msgid "Preview mapping"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:849
+#: includes/admin/class-sar-admin-pages.php:851
 msgid "Search symbols"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:850
+#: includes/admin/class-sar-admin-pages.php:852
 msgid "Find instrument codes with a search tool of a connection (for example find_instruments on Cafe Bazaar or tj_search_symbols on mcpfarsi)."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:853
+#: includes/admin/class-sar-admin-pages.php:855
 msgid "Search text"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:853
+#: includes/admin/class-sar-admin-pages.php:855
 msgid "e.g. سکه امامی or dollar"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:854
+#: includes/admin/class-sar-admin-pages.php:856
 msgid "Search"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:870
+#: includes/admin/class-sar-admin-pages.php:872
 msgid "Sorry, you are not allowed to manage WooCommerce pricing."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:874
+#: includes/admin/class-sar-admin-pages.php:876
 msgid "Install and activate WooCommerce to price products by weight and live gold rate. Everything else in Sar-Zar works without WooCommerce."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:958
+#: includes/admin/class-sar-admin-pages.php:960
 #: includes/integrations/elementor/class-sar-elementor-tag.php:98
 #: includes/integrations/elementor/class-sar-elementor-widget.php:165
 #: assets/js/blocks.js:37
 msgid "Digits"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:963
+#: includes/admin/class-sar-admin-pages.php:965
 msgid "Automatic (Persian on a Persian site)"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:964
+#: includes/admin/class-sar-admin-pages.php:966
 msgid "Persian digits (۱۲۳)"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:965
+#: includes/admin/class-sar-admin-pages.php:967
 msgid "English digits (123)"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:972
+#: includes/admin/class-sar-admin-pages.php:974
 msgid "Thousands separator"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:977
+#: includes/admin/class-sar-admin-pages.php:979
 msgid "Automatic (٬ for Persian, comma for English)"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:978
+#: includes/admin/class-sar-admin-pages.php:980
 msgid "Persian separator (٬)"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:979
+#: includes/admin/class-sar-admin-pages.php:981
 msgid "Comma (,)"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:980
+#: includes/admin/class-sar-admin-pages.php:982
 msgid "Dot (.)"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:981
+#: includes/admin/class-sar-admin-pages.php:983
 msgid "Thin space"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:989
+#: includes/admin/class-sar-admin-pages.php:991
 msgid "Default unit"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:999
+#: includes/admin/class-sar-admin-pages.php:1001
 msgid "Prices are stored in Toman; Rial multiplies by 10."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1003
+#: includes/admin/class-sar-admin-pages.php:1005
 msgid "Calendar"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1008
+#: includes/admin/class-sar-admin-pages.php:1010
 msgid "Automatic (Jalali on a Persian site)"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1009
+#: includes/admin/class-sar-admin-pages.php:1011
 msgid "Jalali"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1010
+#: includes/admin/class-sar-admin-pages.php:1012
 msgid "Gregorian"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1015
+#: includes/admin/class-sar-admin-pages.php:1017
 #: includes/integrations/elementor/class-sar-elementor-widget.php:166
 #: assets/js/blocks.js:52
 msgid "Live updates"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1015
+#: includes/admin/class-sar-admin-pages.php:1017
 msgid "Refresh prices in the browser without reloading the page"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1015
+#: includes/admin/class-sar-admin-pages.php:1017
 msgid "Loads a tiny script (under 5 KB) only on pages that show prices. Can be changed per shortcode with live=\"0\" or live=\"1\"."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1016
+#: includes/admin/class-sar-admin-pages.php:1018
 msgid "Loading placeholder"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1016
+#: includes/admin/class-sar-admin-pages.php:1018
 msgid "Show an animated placeholder until the live price arrives"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1017
+#: includes/admin/class-sar-admin-pages.php:1019
 msgid "Highlight changes"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1017
+#: includes/admin/class-sar-admin-pages.php:1019
 msgid "Briefly highlight a price when it changes"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1022
+#: includes/admin/class-sar-admin-pages.php:1024
 msgid "Preview"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1044
+#: includes/admin/class-sar-admin-pages.php:1046
 msgid "MCP call log"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1045
+#: includes/admin/class-sar-admin-pages.php:1047
 msgid "The last 200 calls. Tokens and headers are never logged."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1046
-#: includes/admin/class-sar-admin-pages.php:1063
+#: includes/admin/class-sar-admin-pages.php:1048
+#: includes/admin/class-sar-admin-pages.php:1065
 msgid "Time"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1046
+#: includes/admin/class-sar-admin-pages.php:1048
 msgid "Tool / method"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1046
+#: includes/admin/class-sar-admin-pages.php:1048
 msgid "Duration"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1046
+#: includes/admin/class-sar-admin-pages.php:1048
 msgid "HTTP status"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1048
+#: includes/admin/class-sar-admin-pages.php:1050
 msgid "No calls yet."
 msgstr ""
 
 #. translators: %d: milliseconds.
-#: includes/admin/class-sar-admin-pages.php:1054
+#: includes/admin/class-sar-admin-pages.php:1056
 #, php-format
 msgid "%d ms"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1059
+#: includes/admin/class-sar-admin-pages.php:1061
 msgid "Clear log"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1061
+#: includes/admin/class-sar-admin-pages.php:1063
 msgid "Fetch history"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1063
+#: includes/admin/class-sar-admin-pages.php:1065
 msgid "Value"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1063
+#: includes/admin/class-sar-admin-pages.php:1065
 #: includes/integrations/elementor/class-sar-elementor-tag.php:77
 #: includes/integrations/elementor/class-sar-elementor-widget.php:81
 #: assets/js/blocks.js:93
 msgid "Change %"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1065
+#: includes/admin/class-sar-admin-pages.php:1067
 msgid "No history yet."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1086
+#: includes/admin/class-sar-admin-pages.php:1088
 msgid "Fetching"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1087
+#: includes/admin/class-sar-admin-pages.php:1089
 msgid "Fetching is on"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1087
+#: includes/admin/class-sar-admin-pages.php:1089
 msgid "Fetching is paused"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1088
+#: includes/admin/class-sar-admin-pages.php:1090
 msgid "Force refresh all feeds"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1093
+#: includes/admin/class-sar-admin-pages.php:1095
 msgid "Recalculate product prices"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1097
+#: includes/admin/class-sar-admin-pages.php:1099
 msgid "Export / import"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1098
+#: includes/admin/class-sar-admin-pages.php:1100
 msgid "Export connections, feeds and settings as JSON. Tokens are never exported."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1100
+#: includes/admin/class-sar-admin-pages.php:1102
 msgid "Download export"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1102
+#: includes/admin/class-sar-admin-pages.php:1104
 msgid "Import file"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1103
+#: includes/admin/class-sar-admin-pages.php:1105
 msgid "or paste JSON"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1104
+#: includes/admin/class-sar-admin-pages.php:1106
 msgid "Import"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1106
-msgid "Import from the Navasan plugin"
-msgstr ""
-
 #: includes/admin/class-sar-admin-pages.php:1109
-msgid "No settings of the \"Navasan-API plugin for WordPress\" were found on this site."
-msgstr ""
-
-#: includes/admin/class-sar-admin-pages.php:1111
-msgid "These settings were found and can be copied to Sar-Zar:"
-msgstr ""
-
-#: includes/admin/class-sar-admin-pages.php:1117
-msgid "Import these settings"
-msgstr ""
-
-#: includes/admin/class-sar-admin-pages.php:1122
 msgid "Uninstall"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1125
+#: includes/admin/class-sar-admin-pages.php:1112
 msgid "Remove all Sar-Zar data (settings, tokens, history table) when the plugin is deleted"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1126
+#: includes/admin/class-sar-admin-pages.php:1113
 msgid "Save"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1142
+#: includes/admin/class-sar-admin-pages.php:1129
 msgid "A price. Attributes: field (value, high, low, change, change_percent, updated), unit (toman, rial), digits (fa, en), decimals, prefix, suffix, live (1, 0), class."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1143
+#: includes/admin/class-sar-admin-pages.php:1130
 msgid "Emami coin in Rial with English digits, without live updates."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1144
+#: includes/admin/class-sar-admin-pages.php:1131
 msgid "Change since the previous close, with a green up or red down arrow. show: both, value, percent."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1145
+#: includes/admin/class-sar-admin-pages.php:1132
 msgid "Last update time. format: relative, time, date, datetime. calendar: jalali, gregorian."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1146
+#: includes/admin/class-sar-admin-pages.php:1133
 msgid "A price table. columns: name, value, high, low, change, updated."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1147
+#: includes/admin/class-sar-admin-pages.php:1134
 msgid "A scrolling ticker that pauses on hover and respects reduced motion. speed is seconds per loop."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1148
+#: includes/admin/class-sar-admin-pages.php:1135
 msgid "A lightweight line chart from the stored history (7 or 30 days, any value up to the retention period)."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1149
+#: includes/admin/class-sar-admin-pages.php:1136
 msgid "A gold price calculator (weight × rate with wage, profit and tax) using the WooCommerce formula."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1150
+#: includes/admin/class-sar-admin-pages.php:1137
 msgid "On a product page: weight, karat, gold value, wage, profit, tax and final price."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1151
+#: includes/admin/class-sar-admin-pages.php:1138
 msgid "A small \"Live / Delayed\" badge."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1152
+#: includes/admin/class-sar-admin-pages.php:1139
 msgid "Template tag. sar_zar_get_price( $feed, $field, $unit ) returns the raw number."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1153
+#: includes/admin/class-sar-admin-pages.php:1140
 msgid "Public REST endpoint (JSON). /wp-json/sar-zar/v1/price/gold18 returns one feed."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1154
+#: includes/admin/class-sar-admin-pages.php:1141
 msgid "WP-CLI: status, fetch [--feed=gold18], test <connection>, tools <connection>, call <connection> <tool> --args='{}', recalc [--dry-run]."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1156
+#: includes/admin/class-sar-admin-pages.php:1143
 msgid "Shortcode reference"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1157
+#: includes/admin/class-sar-admin-pages.php:1144
 msgid "Prices can also be added with the \"Sar-Zar Price\" and \"Sar-Zar Table\" blocks, the Elementor widget and dynamic tag, or the classic widget."
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1158
+#: includes/admin/class-sar-admin-pages.php:1145
 msgid "Code"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1158
+#: includes/admin/class-sar-admin-pages.php:1145
 msgid "Description"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1160
+#: includes/admin/class-sar-admin-pages.php:1147
 msgid "Copy"
 msgstr ""
 
-#: includes/admin/class-sar-admin-pages.php:1163
+#: includes/admin/class-sar-admin-pages.php:1150
 msgid "Feed keys on this site"
 msgstr ""
 
@@ -1282,46 +1263,6 @@ msgstr ""
 msgid "GitHub"
 msgstr ""
 
-#: includes/admin/class-sar-importer.php:133
-msgid "Rounding step"
-msgstr ""
-
-#: includes/admin/class-sar-importer.php:134
-#: includes/woocommerce/class-sar-wc-settings.php:286
-msgid "Default wage %"
-msgstr ""
-
-#: includes/admin/class-sar-importer.php:135
-#: includes/woocommerce/class-sar-wc-settings.php:299
-msgid "Tax %"
-msgstr ""
-
-#: includes/admin/class-sar-importer.php:136
-#: includes/woocommerce/class-sar-wc-settings.php:292
-msgid "Default profit %"
-msgstr ""
-
-#: includes/admin/class-sar-importer.php:137
-#: includes/woocommerce/class-sar-wc-settings.php:251
-msgid "Weight meta key"
-msgstr ""
-
-#: includes/admin/class-sar-importer.php:138
-#: includes/woocommerce/class-sar-wc-settings.php:265
-msgid "Karat attribute"
-msgstr ""
-
-#: includes/admin/class-sar-importer.php:139
-#: includes/woocommerce/class-sar-wc-settings.php:266
-msgid "Karat meta key"
-msgstr ""
-
-#: includes/admin/class-sar-importer.php:140
-#: includes/woocommerce/class-sar-wc-settings.php:260
-#: includes/woocommerce/class-sar-wc-settings.php:269
-msgid "Default karat"
-msgstr ""
-
 #: includes/class-sar-cli.php:66
 msgid "Fetching is on."
 msgstr ""
@@ -1331,7 +1272,7 @@ msgid "Fetching is paused. Start it in the admin or with: wp option update sar_z
 msgstr ""
 
 #: includes/class-sar-cli.php:92
-#: includes/class-sar-rest.php:513
+#: includes/class-sar-rest.php:516
 msgid "Another fetch is running. Please try again in a few seconds."
 msgstr ""
 
@@ -1358,16 +1299,16 @@ msgid "Connected to %1$s %2$s (protocol %3$s), %4$d tools."
 msgstr ""
 
 #: includes/class-sar-cli.php:210
-#: includes/class-sar-rest.php:431
-#: assets/js/admin.js:210
-#: assets/js/admin.js:484
+#: includes/class-sar-rest.php:434
+#: assets/js/admin.js:217
+#: assets/js/admin.js:491
 msgid "The arguments must be a valid JSON object."
 msgstr ""
 
 #: includes/class-sar-cli.php:236
-#: includes/class-sar-rest.php:553
-#: includes/class-sar-rest.php:569
-#: includes/class-sar-rest.php:582
+#: includes/class-sar-rest.php:556
+#: includes/class-sar-rest.php:572
+#: includes/class-sar-rest.php:585
 msgid "WooCommerce is not active."
 msgstr ""
 
@@ -1429,6 +1370,10 @@ msgstr ""
 
 #: includes/class-sar-connections.php:383
 msgid "(cannot be decrypted – please enter it again)"
+msgstr ""
+
+#: includes/class-sar-connections.php:579
+msgid "An mcpfarsi router API key is required; create one in your mcpfarsi.ir dashboard."
 msgstr ""
 
 #. translators: %d: number of seconds.
@@ -1753,12 +1698,12 @@ msgstr ""
 msgid "This feed has no value yet."
 msgstr ""
 
-#: includes/class-sar-rest.php:368
+#: includes/class-sar-rest.php:371
 #: includes/class-sar-validator.php:194
 msgid "The connection does not exist."
 msgstr ""
 
-#: includes/class-sar-rest.php:478
+#: includes/class-sar-rest.php:481
 msgid "Invalid source."
 msgstr ""
 
@@ -2174,7 +2119,7 @@ msgstr ""
 
 #. translators: 1: processed products, 2: total products.
 #: includes/woocommerce/class-sar-wc-recalc.php:90
-#: assets/js/admin.js:689
+#: assets/js/admin.js:696
 #, php-format,js-format
 msgid "Recalculating… %1$d of %2$d products processed."
 msgstr ""
@@ -2257,8 +2202,17 @@ msgstr ""
 msgid "Custom meta key (grams)"
 msgstr ""
 
+#: includes/woocommerce/class-sar-wc-settings.php:251
+msgid "Weight meta key"
+msgstr ""
+
 #: includes/woocommerce/class-sar-wc-settings.php:255
 msgid "Karat source"
+msgstr ""
+
+#: includes/woocommerce/class-sar-wc-settings.php:260
+#: includes/woocommerce/class-sar-wc-settings.php:269
+msgid "Default karat"
 msgstr ""
 
 #: includes/woocommerce/class-sar-wc-settings.php:261
@@ -2267,6 +2221,14 @@ msgstr ""
 
 #: includes/woocommerce/class-sar-wc-settings.php:262
 msgid "Meta key"
+msgstr ""
+
+#: includes/woocommerce/class-sar-wc-settings.php:265
+msgid "Karat attribute"
+msgstr ""
+
+#: includes/woocommerce/class-sar-wc-settings.php:266
+msgid "Karat meta key"
 msgstr ""
 
 #: includes/woocommerce/class-sar-wc-settings.php:267
@@ -2297,6 +2259,10 @@ msgstr ""
 msgid "Wage meta key"
 msgstr ""
 
+#: includes/woocommerce/class-sar-wc-settings.php:286
+msgid "Default wage %"
+msgstr ""
+
 #: includes/woocommerce/class-sar-wc-settings.php:287
 msgid "wage = gold value × wage %"
 msgstr ""
@@ -2305,12 +2271,20 @@ msgstr ""
 msgid "Add profit"
 msgstr ""
 
+#: includes/woocommerce/class-sar-wc-settings.php:292
+msgid "Default profit %"
+msgstr ""
+
 #: includes/woocommerce/class-sar-wc-settings.php:294
 msgid "profit = (gold value + wage) × profit %. Can be set per product or per product category."
 msgstr ""
 
 #: includes/woocommerce/class-sar-wc-settings.php:299
 msgid "Add tax"
+msgstr ""
+
+#: includes/woocommerce/class-sar-wc-settings.php:299
+msgid "Tax %"
 msgstr ""
 
 #: includes/woocommerce/class-sar-wc-settings.php:301
@@ -2412,160 +2386,160 @@ msgstr ""
 msgid "Request failed."
 msgstr ""
 
-#: assets/js/admin.js:131
-#: assets/js/admin.js:140
+#: assets/js/admin.js:138
+#: assets/js/admin.js:147
 msgid "Show raw JSON"
 msgstr ""
 
-#: assets/js/admin.js:140
+#: assets/js/admin.js:147
 msgid "Hide raw JSON"
 msgstr ""
 
-#: assets/js/admin.js:188
+#: assets/js/admin.js:195
 msgid "Comma separated values"
 msgstr ""
 
-#: assets/js/admin.js:199
+#: assets/js/admin.js:206
 msgid "Or type the arguments as JSON (overrides the fields above)"
 msgstr ""
 
-#: assets/js/admin.js:201
+#: assets/js/admin.js:208
 msgid "Run tool"
 msgstr ""
 
-#: assets/js/admin.js:244
-#: assets/js/admin.js:503
-#: assets/js/admin.js:549
+#: assets/js/admin.js:251
+#: assets/js/admin.js:510
+#: assets/js/admin.js:556
 msgid "Running…"
 msgstr ""
 
 #. translators: %d: milliseconds.
-#: assets/js/admin.js:249
+#: assets/js/admin.js:256
 #, js-format
 msgid "Answered in %d ms. Click a value to copy its path."
 msgstr ""
 
-#: assets/js/admin.js:250
+#: assets/js/admin.js:257
 msgid "Selected path"
 msgstr ""
 
-#: assets/js/admin.js:289
+#: assets/js/admin.js:296
 msgid "Loading tools…"
 msgstr ""
 
 #. translators: %d: number of tools.
-#: assets/js/admin.js:294
+#: assets/js/admin.js:301
 #, js-format
 msgid "%d tools"
 msgstr ""
 
-#: assets/js/admin.js:297
+#: assets/js/admin.js:304
 msgid "Refresh list"
 msgstr ""
 
-#: assets/js/admin.js:315
+#: assets/js/admin.js:322
 msgid "Try this tool"
 msgstr ""
 
-#: assets/js/admin.js:324
+#: assets/js/admin.js:331
 msgid "Input schema"
 msgstr ""
 
-#: assets/js/admin.js:347
+#: assets/js/admin.js:354
 msgid "Testing…"
 msgstr ""
 
 #. translators: 1: server name, 2: protocol version, 3: number of tools.
-#: assets/js/admin.js:353
+#: assets/js/admin.js:360
 #, js-format
 msgid "Connected to %1$s (protocol %2$s). %3$d tools available."
 msgstr ""
 
-#: assets/js/admin.js:355
+#: assets/js/admin.js:362
 msgid "Server instructions"
 msgstr ""
 
-#: assets/js/admin.js:499
+#: assets/js/admin.js:506
 msgid "Choose a connection and a tool first."
 msgstr ""
 
-#: assets/js/admin.js:507
+#: assets/js/admin.js:514
 msgid "Click a value to put its path into the selected path field (the value path by default)."
 msgstr ""
 
 #. translators: %s: formatted price.
-#: assets/js/admin.js:559
+#: assets/js/admin.js:566
 #, js-format
 msgid "Value: %s"
 msgstr ""
 
 #. translators: %s: unit.
-#: assets/js/admin.js:561
+#: assets/js/admin.js:568
 #, js-format
 msgid "Detected unit: %s"
 msgstr ""
 
 #. translators: %s: date.
-#: assets/js/admin.js:565
+#: assets/js/admin.js:572
 #, js-format
 msgid "Market time: %s"
 msgstr ""
 
 #. translators: %s: percent.
-#: assets/js/admin.js:569
+#: assets/js/admin.js:576
 #, js-format
 msgid "Change: %s%%"
 msgstr ""
 
-#: assets/js/admin.js:597
+#: assets/js/admin.js:604
 msgid "Choose a connection and type at least 2 characters."
 msgstr ""
 
-#: assets/js/admin.js:601
+#: assets/js/admin.js:608
 msgid "Searching…"
 msgstr ""
 
-#: assets/js/admin.js:610
+#: assets/js/admin.js:617
 msgid "Click a value to copy it."
 msgstr ""
 
-#: assets/js/admin.js:638
+#: assets/js/admin.js:645
 msgid "Fetching…"
 msgstr ""
 
 #. translators: 1: updated feeds, 2: failed feeds.
-#: assets/js/admin.js:658
+#: assets/js/admin.js:665
 #, js-format
 msgid "%1$d updated, %2$d failed. Reloading…"
 msgstr ""
 
 #. translators: 1: updated products, 2: skipped products.
-#: assets/js/admin.js:692
+#: assets/js/admin.js:699
 #, js-format
 msgid "Done: %1$d products updated, %2$d skipped."
 msgstr ""
 
-#: assets/js/admin.js:710
+#: assets/js/admin.js:717
 msgid "Product"
 msgstr ""
 
-#: assets/js/admin.js:710
+#: assets/js/admin.js:717
 msgid "Current price"
 msgstr ""
 
-#: assets/js/admin.js:710
+#: assets/js/admin.js:717
 msgid "New price"
 msgstr ""
 
-#: assets/js/admin.js:715
+#: assets/js/admin.js:722
 msgid "skipped (no weight or rate)"
 msgstr ""
 
-#: assets/js/admin.js:722
+#: assets/js/admin.js:729
 msgid "Recalculation started in the background."
 msgstr ""
 
-#: assets/js/admin.js:757
+#: assets/js/admin.js:764
 msgid "Copied!"
 msgstr ""
 

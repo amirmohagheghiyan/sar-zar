@@ -19,7 +19,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: sar-zar.php:3
 msgid "Sar-Zar – Live Gold Prices via MCP for WooCommerce"
-msgstr "سارزر – قیمت لحظه‌ای طلا با MCP برای ووکامرس"
+msgstr "زرینا – قیمت لحظه‌ای طلا با MCP برای ووکامرس"
 
 #. Plugin URI of the plugin
 #: sar-zar.php:4
@@ -41,11 +41,11 @@ msgstr "ساردیناوب"
 msgid "https://sardinaweb.com/"
 msgstr "https://sardinaweb.com/"
 
-#: includes/admin/class-sar-admin-actions.php:76
+#: includes/admin/class-sar-admin-actions.php:75
 msgid "Unknown action."
 msgstr "عملیات ناشناخته."
 
-#: includes/admin/class-sar-admin-actions.php:80
+#: includes/admin/class-sar-admin-actions.php:79
 msgid "Sorry, you are not allowed to do that."
 msgstr "متأسفیم، شما اجازهٔ انجام این کار را ندارید."
 
@@ -57,7 +57,7 @@ msgstr "متأسفیم، شما اجازهٔ انجام این کار را ند�
 #: includes/woocommerce/class-sar-wc-product-fields.php:234
 #: includes/woocommerce/class-sar-wc-product-fields.php:238
 msgid "Sar-Zar"
-msgstr "سارزر"
+msgstr "زرینا"
 
 #: includes/admin/class-sar-admin-pages.php:49
 msgid "Live gold prices via MCP"
@@ -65,7 +65,7 @@ msgstr "قیمت لحظه‌ای طلا با MCP"
 
 #: includes/admin/class-sar-admin-pages.php:50
 msgid "Sar-Zar sections"
-msgstr "بخش‌های سارزر"
+msgstr "بخش‌های زرینا"
 
 #: includes/admin/class-sar-admin-pages.php:75
 msgid "Connection saved."
@@ -105,730 +105,727 @@ msgstr "تنظیمات درون‌ریزی شد. توکن‌ها در خروجی
 
 #: includes/admin/class-sar-admin-pages.php:84
 msgid "The file is not a valid Sar-Zar export."
-msgstr "این فایل یک خروجی معتبر سارزر نیست."
+msgstr "این فایل یک خروجی معتبر زرینا نیست."
 
 #: includes/admin/class-sar-admin-pages.php:85
-msgid "Settings imported from the Navasan plugin. Please review the WooCommerce tab."
-msgstr "تنظیمات از افزونهٔ نوسان درون‌ریزی شد. لطفاً زبانهٔ «ووکامرس» را بازبینی کنید."
-
-#: includes/admin/class-sar-admin-pages.php:86
-msgid "No Navasan plugin settings were found on this site."
-msgstr "هیچ تنظیماتی از افزونهٔ نوسان در این سایت پیدا نشد."
-
-#: includes/admin/class-sar-admin-pages.php:87
 msgid "Log cleared."
 msgstr "گزارش پاک شد."
 
-#: includes/admin/class-sar-admin-pages.php:203
+#: includes/admin/class-sar-admin-pages.php:201
 msgid "Refresh all prices now"
 msgstr "به‌روزرسانی همهٔ قیمت‌ها همین حالا"
 
-#: includes/admin/class-sar-admin-pages.php:205
-#: includes/admin/class-sar-admin-pages.php:1091
+#: includes/admin/class-sar-admin-pages.php:203
+#: includes/admin/class-sar-admin-pages.php:1093
 msgid "Pause fetching"
 msgstr "توقف دریافت قیمت"
 
-#: includes/admin/class-sar-admin-pages.php:211
+#: includes/admin/class-sar-admin-pages.php:209
 msgid "Current prices"
 msgstr "قیمت‌های فعلی"
 
-#: includes/admin/class-sar-admin-pages.php:213
+#: includes/admin/class-sar-admin-pages.php:211
 msgid "No price feed is defined yet."
 msgstr "هنوز هیچ فید قیمتی تعریف نشده است."
 
-#: includes/admin/class-sar-admin-pages.php:213
+#: includes/admin/class-sar-admin-pages.php:211
 msgid "Add a price feed"
 msgstr "افزودن فید قیمت"
 
-#: includes/admin/class-sar-admin-pages.php:235
+#: includes/admin/class-sar-admin-pages.php:233
 msgid "Welcome to Sar-Zar"
-msgstr "به سارزر خوش آمدید"
+msgstr "به زرینا خوش آمدید"
 
-#: includes/admin/class-sar-admin-pages.php:236
+#: includes/admin/class-sar-admin-pages.php:234
 msgid "Sar-Zar reads live gold, coin and currency prices from MCP servers. Two sources are ready: Cafe Bazaar MCP Hub (TGJU data, needs a free token) as the main source and Arzbin (no token) as the fallback."
-msgstr "سارزر قیمت لحظه‌ای طلا، سکه و ارز را از سرورهای MCP می‌خواند. دو منبع آماده است: هاب MCP کافه‌بازار (داده‌های TGJU، نیازمند توکن رایگان) به‌عنوان منبع اصلی و ارزبین (بدون توکن) به‌عنوان منبع جایگزین."
+msgstr "زرینا قیمت لحظه‌ای طلا، سکه و ارز را از سرورهای MCP می‌خواند. دو منبع آماده است: هاب MCP کافه‌بازار (داده‌های TGJU، نیازمند توکن رایگان) به‌عنوان منبع اصلی و ارزبین (بدون توکن) به‌عنوان منبع جایگزین."
 
-#: includes/admin/class-sar-admin-pages.php:237
+#: includes/admin/class-sar-admin-pages.php:235
 msgid "Nothing is sent to any server until you start fetching."
 msgstr "تا زمانی که دریافت قیمت را شروع نکنید، هیچ داده‌ای به هیچ سروری ارسال نمی‌شود."
 
-#: includes/admin/class-sar-admin-pages.php:239
+#: includes/admin/class-sar-admin-pages.php:237
 msgid "Cafe Bazaar MCP Hub token (optional)"
 msgstr "توکن هاب MCP کافه‌بازار (اختیاری)"
 
-#: includes/admin/class-sar-admin-pages.php:242
+#: includes/admin/class-sar-admin-pages.php:240
 msgid "Get a token from mcp.cafebazaar.ir. Leave empty to start with Arzbin only; you can add the token later."
 msgstr "توکن را از mcp.cafebazaar.ir دریافت کنید. برای شروع فقط با ارزبین، خالی بگذارید؛ بعداً هم می‌توانید توکن را اضافه کنید."
 
-#: includes/admin/class-sar-admin-pages.php:242
+#: includes/admin/class-sar-admin-pages.php:240
 msgid "Get a token"
 msgstr "دریافت توکن"
 
-#: includes/admin/class-sar-admin-pages.php:243
-#: includes/admin/class-sar-admin-pages.php:1091
+#: includes/admin/class-sar-admin-pages.php:241
+#: includes/admin/class-sar-admin-pages.php:1093
 msgid "Start fetching prices"
 msgstr "شروع دریافت قیمت‌ها"
 
-#: includes/admin/class-sar-admin-pages.php:260
-#: includes/admin/class-sar-admin-pages.php:432
-#: includes/admin/class-sar-admin-pages.php:596
+#: includes/admin/class-sar-admin-pages.php:258
+#: includes/admin/class-sar-admin-pages.php:430
+#: includes/admin/class-sar-admin-pages.php:598
 msgid "Disabled"
 msgstr "غیرفعال"
 
-#: includes/admin/class-sar-admin-pages.php:262
-#: includes/admin/class-sar-admin-pages.php:596
+#: includes/admin/class-sar-admin-pages.php:260
+#: includes/admin/class-sar-admin-pages.php:598
 msgid "Manual"
 msgstr "دستی"
 
-#: includes/admin/class-sar-admin-pages.php:264
+#: includes/admin/class-sar-admin-pages.php:262
 msgid "Waiting"
 msgstr "در انتظار"
 
-#: includes/admin/class-sar-admin-pages.php:264
-#: includes/admin/class-sar-admin-pages.php:443
-#: includes/admin/class-sar-admin-pages.php:1046
+#: includes/admin/class-sar-admin-pages.php:262
+#: includes/admin/class-sar-admin-pages.php:441
+#: includes/admin/class-sar-admin-pages.php:1048
 msgid "Error"
 msgstr "خطا"
 
-#: includes/admin/class-sar-admin-pages.php:266
+#: includes/admin/class-sar-admin-pages.php:264
 #: includes/class-sar-render.php:714
 #: assets/js/sar-zar-live.js:205
 msgid "Delayed"
 msgstr "با تأخیر"
 
-#: includes/admin/class-sar-admin-pages.php:268
+#: includes/admin/class-sar-admin-pages.php:266
 #: includes/class-sar-render.php:714
 #: assets/js/sar-zar-live.js:205
 msgid "Live"
 msgstr "زنده"
 
-#: includes/admin/class-sar-admin-pages.php:297
-#: includes/admin/class-sar-admin-pages.php:1063
+#: includes/admin/class-sar-admin-pages.php:295
+#: includes/admin/class-sar-admin-pages.php:1065
 msgid "Source"
 msgstr "منبع"
 
-#: includes/admin/class-sar-admin-pages.php:297
-#: includes/admin/class-sar-admin-pages.php:590
-#: includes/admin/class-sar-admin-pages.php:739
+#: includes/admin/class-sar-admin-pages.php:295
+#: includes/admin/class-sar-admin-pages.php:592
+#: includes/admin/class-sar-admin-pages.php:741
 msgid "Manual value"
 msgstr "مقدار دستی"
 
-#: includes/admin/class-sar-admin-pages.php:297
+#: includes/admin/class-sar-admin-pages.php:295
 msgid "fallback"
 msgstr "جایگزین"
 
-#: includes/admin/class-sar-admin-pages.php:300
+#: includes/admin/class-sar-admin-pages.php:298
 msgid "Market time"
 msgstr "زمان بازار"
 
-#: includes/admin/class-sar-admin-pages.php:303
+#: includes/admin/class-sar-admin-pages.php:301
 msgid "Fetched"
 msgstr "دریافت‌شده"
 
-#: includes/admin/class-sar-admin-pages.php:305
-#: includes/admin/class-sar-admin-pages.php:584
+#: includes/admin/class-sar-admin-pages.php:303
+#: includes/admin/class-sar-admin-pages.php:586
 msgid "Interval"
 msgstr "بازهٔ زمانی"
 
-#: includes/admin/class-sar-admin-pages.php:308
+#: includes/admin/class-sar-admin-pages.php:306
 msgid "Last errors"
 msgstr "آخرین خطاها"
 
-#: includes/admin/class-sar-admin-pages.php:318
+#: includes/admin/class-sar-admin-pages.php:316
 msgid "Refresh"
 msgstr "به‌روزرسانی"
 
-#: includes/admin/class-sar-admin-pages.php:326
-#: includes/admin/class-sar-admin-pages.php:464
-#: includes/admin/class-sar-admin-pages.php:621
+#: includes/admin/class-sar-admin-pages.php:324
+#: includes/admin/class-sar-admin-pages.php:466
+#: includes/admin/class-sar-admin-pages.php:623
 msgid "Edit"
 msgstr "ویرایش"
 
-#: includes/admin/class-sar-admin-pages.php:338
+#: includes/admin/class-sar-admin-pages.php:336
 msgid "Scheduling"
 msgstr "زمان‌بندی"
 
 #. translators: %s: duration, e.g. "60 seconds".
-#: includes/admin/class-sar-admin-pages.php:342
+#: includes/admin/class-sar-admin-pages.php:340
 #, php-format
 msgid "Prices are checked every %s (the shortest feed interval)."
 msgstr "قیمت‌ها هر %s بررسی می‌شوند (کوتاه‌ترین بازهٔ فیدها)."
 
-#: includes/admin/class-sar-admin-pages.php:347
+#: includes/admin/class-sar-admin-pages.php:345
 msgid "Next run:"
 msgstr "اجرای بعدی:"
 
-#: includes/admin/class-sar-admin-pages.php:347
+#: includes/admin/class-sar-admin-pages.php:345
 msgid "not scheduled"
 msgstr "زمان‌بندی نشده"
 
-#: includes/admin/class-sar-admin-pages.php:348
+#: includes/admin/class-sar-admin-pages.php:346
 msgid "Last run:"
 msgstr "آخرین اجرا:"
 
-#: includes/admin/class-sar-admin-pages.php:348
+#: includes/admin/class-sar-admin-pages.php:346
 msgid "never"
 msgstr "هرگز"
 
-#: includes/admin/class-sar-admin-pages.php:350
+#: includes/admin/class-sar-admin-pages.php:348
 msgid "WP-Cron is disabled; a real cron job is required."
 msgstr "WP-Cron غیرفعال است؛ یک کران واقعی لازم است."
 
-#: includes/admin/class-sar-admin-pages.php:353
+#: includes/admin/class-sar-admin-pages.php:351
 msgid "WP-Cron only runs when the site has visitors. For exact intervals, add a real cron job that runs every minute:"
 msgstr "WP-Cron فقط زمانی اجرا می‌شود که سایت بازدیدکننده داشته باشد. برای بازه‌های دقیق، یک کران واقعی اضافه کنید که هر دقیقه اجرا شود:"
 
-#: includes/admin/class-sar-admin-pages.php:356
+#: includes/admin/class-sar-admin-pages.php:354
 msgid "With a real cron job you can add define( 'DISABLE_WP_CRON', true ); to wp-config.php and turn off on-demand refresh on the Prices tab."
 msgstr "با داشتن کران واقعی می‌توانید define( 'DISABLE_WP_CRON', true ); را به wp-config.php اضافه کنید و به‌روزرسانی درخواستی را در زبانهٔ «قیمت‌ها» خاموش کنید."
 
-#: includes/admin/class-sar-admin-pages.php:366
+#: includes/admin/class-sar-admin-pages.php:364
 msgid "About"
 msgstr "درباره"
 
 #. translators: %s: plugin version.
-#: includes/admin/class-sar-admin-pages.php:368
+#: includes/admin/class-sar-admin-pages.php:366
 #, php-format
 msgid "Sar-Zar version %s"
-msgstr "سارزر نسخهٔ %s"
+msgstr "زرینا نسخهٔ %s"
 
-#: includes/admin/class-sar-admin-pages.php:369
+#: includes/admin/class-sar-admin-pages.php:367
 msgid "Built by sardinaweb."
 msgstr "ساخته‌شده توسط ساردیناوب."
 
-#: includes/admin/class-sar-admin-pages.php:370
+#: includes/admin/class-sar-admin-pages.php:368
 msgid "Free and open source (GPL-2.0-or-later). Sar-Zar is not affiliated with Cafe Bazaar, mcpfarsi.ir, Arzbin, iran-mcp or TGJU."
-msgstr "رایگان و متن‌باز (GPL-2.0-or-later). سارزر هیچ وابستگی‌ای به کافه‌بازار، mcpfarsi.ir، ارزبین، iran-mcp یا TGJU ندارد."
+msgstr "رایگان و متن‌باز (GPL-2.0-or-later). زرینا هیچ وابستگی‌ای به کافه‌بازار، mcpfarsi.ir، ارزبین، iran-mcp یا TGJU ندارد."
 
-#: includes/admin/class-sar-admin-pages.php:371
+#: includes/admin/class-sar-admin-pages.php:369
 msgid "Source code and issues on GitHub"
 msgstr "کد منبع و گزارش مشکلات در گیت‌هاب"
 
-#: includes/admin/class-sar-admin-pages.php:392
+#: includes/admin/class-sar-admin-pages.php:390
 msgid "A connection is an MCP server that Sar-Zar can call. Add as many as you like and use them as primary or fallback sources of your price feeds."
-msgstr "اتصال یک سرور MCP است که سارزر می‌تواند آن را فراخوانی کند. هر تعداد که بخواهید اضافه کنید و از آن‌ها به‌عنوان منبع اصلی یا جایگزین فیدهای قیمت خود استفاده کنید."
+msgstr "اتصال یک سرور MCP است که زرینا می‌تواند آن را فراخوانی کند. هر تعداد که بخواهید اضافه کنید و از آن‌ها به‌عنوان منبع اصلی یا جایگزین فیدهای قیمت خود استفاده کنید."
 
-#: includes/admin/class-sar-admin-pages.php:394
+#: includes/admin/class-sar-admin-pages.php:392
 msgid "Add a connection"
 msgstr "افزودن اتصال"
 
-#: includes/admin/class-sar-admin-pages.php:400
+#: includes/admin/class-sar-admin-pages.php:398
 msgid "Hub server id"
 msgstr "شناسهٔ سرور هاب"
 
-#: includes/admin/class-sar-admin-pages.php:401
-#: includes/admin/class-sar-admin-pages.php:411
+#: includes/admin/class-sar-admin-pages.php:399
+#: includes/admin/class-sar-admin-pages.php:409
 msgid "Add"
 msgstr "افزودن"
 
-#: includes/admin/class-sar-admin-pages.php:414
+#: includes/admin/class-sar-admin-pages.php:412
 msgid "Website"
 msgstr "وب‌سایت"
 
-#: includes/admin/class-sar-admin-pages.php:420
+#: includes/admin/class-sar-admin-pages.php:418
 msgid "Your connections"
 msgstr "اتصال‌های شما"
 
-#: includes/admin/class-sar-admin-pages.php:423
+#: includes/admin/class-sar-admin-pages.php:421
 msgid "No connection yet."
 msgstr "هنوز هیچ اتصالی وجود ندارد."
 
-#: includes/admin/class-sar-admin-pages.php:426
-#: includes/admin/class-sar-admin-pages.php:539
+#: includes/admin/class-sar-admin-pages.php:424
+#: includes/admin/class-sar-admin-pages.php:541
 msgid "Name"
 msgstr "نام"
 
-#: includes/admin/class-sar-admin-pages.php:426
+#: includes/admin/class-sar-admin-pages.php:424
 msgid "Endpoint"
 msgstr "نقطهٔ پایانی"
 
-#: includes/admin/class-sar-admin-pages.php:426
-#: includes/admin/class-sar-admin-pages.php:541
+#: includes/admin/class-sar-admin-pages.php:424
+#: includes/admin/class-sar-admin-pages.php:543
 msgid "Authentication"
 msgstr "احراز هویت"
 
-#: includes/admin/class-sar-admin-pages.php:426
+#: includes/admin/class-sar-admin-pages.php:424
 msgid "Status"
 msgstr "وضعیت"
 
-#: includes/admin/class-sar-admin-pages.php:426
-#: includes/admin/class-sar-admin-pages.php:584
+#: includes/admin/class-sar-admin-pages.php:424
+#: includes/admin/class-sar-admin-pages.php:586
 msgid "Actions"
 msgstr "عملیات"
 
 #. translators: %s: remaining time.
-#: includes/admin/class-sar-admin-pages.php:435
+#: includes/admin/class-sar-admin-pages.php:433
 #, php-format
 msgid "Quota – retry in %s"
 msgstr "سهمیه تمام شده – تلاش دوباره تا %s دیگر"
 
-#: includes/admin/class-sar-admin-pages.php:437
+#: includes/admin/class-sar-admin-pages.php:435
 msgid "Token needed"
 msgstr "نیازمند توکن"
 
-#: includes/admin/class-sar-admin-pages.php:439
+#: includes/admin/class-sar-admin-pages.php:437
 msgid "Not tested"
 msgstr "آزمایش نشده"
 
-#: includes/admin/class-sar-admin-pages.php:441
+#: includes/admin/class-sar-admin-pages.php:439
 msgid "OK"
 msgstr "سالم"
 
-#: includes/admin/class-sar-admin-pages.php:465
+#: includes/admin/class-sar-admin-pages.php:451
+#: assets/js/admin.js:54
+msgid "Open the mcpfarsi.ir dashboard"
+msgstr "باز کردن داشبورد mcpfarsi.ir"
+
+#: includes/admin/class-sar-admin-pages.php:467
 msgid "Test connection"
 msgstr "آزمایش اتصال"
 
-#: includes/admin/class-sar-admin-pages.php:466
+#: includes/admin/class-sar-admin-pages.php:468
 msgid "Browse tools"
 msgstr "مرور ابزارها"
 
-#: includes/admin/class-sar-admin-pages.php:469
+#: includes/admin/class-sar-admin-pages.php:471
 msgid "Enable"
 msgstr "فعال‌سازی"
 
-#: includes/admin/class-sar-admin-pages.php:469
+#: includes/admin/class-sar-admin-pages.php:471
 msgid "Disable"
 msgstr "غیرفعال‌سازی"
 
-#: includes/admin/class-sar-admin-pages.php:470
+#: includes/admin/class-sar-admin-pages.php:472
 msgid "Delete this connection? Feeds that use it will skip to their next source."
 msgstr "این اتصال حذف شود؟ فیدهایی که از آن استفاده می‌کنند به منبع بعدی خود می‌روند."
 
-#: includes/admin/class-sar-admin-pages.php:471
-#: includes/admin/class-sar-admin-pages.php:623
+#: includes/admin/class-sar-admin-pages.php:473
+#: includes/admin/class-sar-admin-pages.php:625
 msgid "Delete"
 msgstr "حذف"
 
-#: includes/admin/class-sar-admin-pages.php:473
+#: includes/admin/class-sar-admin-pages.php:475
 msgid "Tool explorer"
 msgstr "کاوشگر ابزارها"
 
-#: includes/admin/class-sar-admin-pages.php:485
-#: includes/admin/class-sar-admin-pages.php:982
+#: includes/admin/class-sar-admin-pages.php:487
+#: includes/admin/class-sar-admin-pages.php:984
 msgid "None"
 msgstr "هیچ‌کدام"
 
-#: includes/admin/class-sar-admin-pages.php:486
+#: includes/admin/class-sar-admin-pages.php:488
 msgid "Bearer token"
 msgstr "توکن Bearer"
 
-#: includes/admin/class-sar-admin-pages.php:487
+#: includes/admin/class-sar-admin-pages.php:489
 msgid "Custom header"
 msgstr "هدر سفارشی"
 
 #. translators: %s: Cafe Bazaar MCP Hub server id.
-#: includes/admin/class-sar-admin-pages.php:512
+#: includes/admin/class-sar-admin-pages.php:514
 #: includes/class-sar-connections.php:271
 #, php-format
 msgid "Cafe Bazaar MCP Hub – %s"
 msgstr "هاب MCP کافه‌بازار – %s"
 
-#: includes/admin/class-sar-admin-pages.php:530
+#: includes/admin/class-sar-admin-pages.php:532
 msgid "Add connection"
 msgstr "افزودن اتصال"
 
-#: includes/admin/class-sar-admin-pages.php:530
+#: includes/admin/class-sar-admin-pages.php:532
 msgid "Edit connection"
 msgstr "ویرایش اتصال"
 
-#: includes/admin/class-sar-admin-pages.php:531
+#: includes/admin/class-sar-admin-pages.php:533
 msgid "Back to connections"
 msgstr "بازگشت به اتصال‌ها"
 
-#: includes/admin/class-sar-admin-pages.php:540
+#: includes/admin/class-sar-admin-pages.php:542
 msgid "Endpoint URL"
 msgstr "نشانی نقطهٔ پایانی"
 
-#: includes/admin/class-sar-admin-pages.php:540
+#: includes/admin/class-sar-admin-pages.php:542
 msgid "Streamable HTTP endpoint of the MCP server. stdio servers are not supported by WordPress; run them behind an HTTP bridge."
 msgstr "نقطهٔ پایانی Streamable HTTP سرور MCP. سرورهای stdio در وردپرس پشتیبانی نمی‌شوند؛ آن‌ها را پشت یک پل HTTP اجرا کنید."
 
-#: includes/admin/class-sar-admin-pages.php:543
+#: includes/admin/class-sar-admin-pages.php:545
 msgid "Paste the token here"
 msgstr "توکن را اینجا بچسبانید"
 
-#: includes/admin/class-sar-admin-pages.php:545
+#: includes/admin/class-sar-admin-pages.php:547
 msgid "Remove the stored token"
 msgstr "حذف توکن ذخیره‌شده"
 
-#: includes/admin/class-sar-admin-pages.php:547
+#: includes/admin/class-sar-admin-pages.php:549
 msgid "Token / API key"
 msgstr "توکن / کلید API"
 
-#: includes/admin/class-sar-admin-pages.php:547
+#: includes/admin/class-sar-admin-pages.php:549
 msgid "Stored encrypted. It is never shown again or sent to the browser. Leave empty to keep the current token."
 msgstr "به‌صورت رمزنگاری‌شده ذخیره می‌شود. دیگر هرگز نمایش داده نمی‌شود و به مرورگر ارسال نمی‌شود. برای حفظ توکن فعلی، خالی بگذارید."
 
-#: includes/admin/class-sar-admin-pages.php:548
+#: includes/admin/class-sar-admin-pages.php:550
 msgid "Header name"
 msgstr "نام هدر"
 
-#: includes/admin/class-sar-admin-pages.php:548
+#: includes/admin/class-sar-admin-pages.php:550
 msgid "Only for the custom header authentication type."
 msgstr "فقط برای نوع احراز هویت «هدر سفارشی»."
 
-#: includes/admin/class-sar-admin-pages.php:552
+#: includes/admin/class-sar-admin-pages.php:554
 msgid "Extra headers"
 msgstr "هدرهای اضافی"
 
-#: includes/admin/class-sar-admin-pages.php:553
+#: includes/admin/class-sar-admin-pages.php:555
 msgid "saved"
 msgstr "ذخیره‌شده"
 
-#: includes/admin/class-sar-admin-pages.php:554
+#: includes/admin/class-sar-admin-pages.php:556
 msgid "Remove the stored extra headers"
 msgstr "حذف هدرهای اضافی ذخیره‌شده"
 
-#: includes/admin/class-sar-admin-pages.php:555
+#: includes/admin/class-sar-admin-pages.php:557
 msgid "One \"Name: value\" per line. Stored encrypted; leave empty to keep the saved headers."
 msgstr "در هر خط یک \"Name: value\". به‌صورت رمزنگاری‌شده ذخیره می‌شود؛ برای حفظ هدرهای ذخیره‌شده، خالی بگذارید."
 
-#: includes/admin/class-sar-admin-pages.php:557
+#: includes/admin/class-sar-admin-pages.php:559
 msgid "Timeout (seconds)"
 msgstr "مهلت زمانی (ثانیه)"
 
-#: includes/admin/class-sar-admin-pages.php:558
+#: includes/admin/class-sar-admin-pages.php:560
 msgid "Max items per batch call"
 msgstr "حداکثر تعداد آیتم در هر فراخوانی دسته‌ای"
 
-#: includes/admin/class-sar-admin-pages.php:558
+#: includes/admin/class-sar-admin-pages.php:560
 msgid "Feeds that call the same tool are grouped into one call (for example 25 symbols for get_quotes)."
 msgstr "فیدهایی که یک ابزار یکسان را فراخوانی می‌کنند در یک فراخوانی گروه‌بندی می‌شوند (مثلاً ۲۵ نماد برای get_quotes)."
 
-#: includes/admin/class-sar-admin-pages.php:559
-#: includes/admin/class-sar-admin-pages.php:705
-#: includes/admin/class-sar-admin-pages.php:782
+#: includes/admin/class-sar-admin-pages.php:561
+#: includes/admin/class-sar-admin-pages.php:707
+#: includes/admin/class-sar-admin-pages.php:784
 msgid "Enabled"
 msgstr "فعال"
 
-#: includes/admin/class-sar-admin-pages.php:559
+#: includes/admin/class-sar-admin-pages.php:561
 msgid "Use this connection"
 msgstr "استفاده از این اتصال"
 
-#: includes/admin/class-sar-admin-pages.php:560
+#: includes/admin/class-sar-admin-pages.php:562
 msgid "Notes"
 msgstr "یادداشت‌ها"
 
-#: includes/admin/class-sar-admin-pages.php:562
+#: includes/admin/class-sar-admin-pages.php:564
 msgid "Save connection"
 msgstr "ذخیرهٔ اتصال"
 
-#: includes/admin/class-sar-admin-pages.php:581
+#: includes/admin/class-sar-admin-pages.php:583
 msgid "A price feed is a named value used on your site (for example gold18). Each feed has an ordered list of sources: if the first one fails, is stale or looks wrong, the next one is used."
 msgstr "فید قیمت یک مقدار نام‌گذاری‌شده است که در سایت شما استفاده می‌شود (مثلاً gold18). هر فید فهرست مرتبی از منابع دارد: اگر اولی شکست بخورد، قدیمی باشد یا نادرست به نظر برسد، از منبع بعدی استفاده می‌شود."
 
-#: includes/admin/class-sar-admin-pages.php:582
-#: includes/admin/class-sar-admin-pages.php:697
+#: includes/admin/class-sar-admin-pages.php:584
+#: includes/admin/class-sar-admin-pages.php:699
 msgid "Add price feed"
 msgstr "افزودن فید قیمت"
 
-#: includes/admin/class-sar-admin-pages.php:584
-#: includes/admin/class-sar-admin-pages.php:1063
+#: includes/admin/class-sar-admin-pages.php:586
+#: includes/admin/class-sar-admin-pages.php:1065
 #: includes/integrations/elementor/class-sar-elementor-tag.php:60
 #: includes/integrations/elementor/class-sar-elementor-widget.php:126
 #: assets/js/blocks.js:78
 msgid "Feed"
 msgstr "فید"
 
-#: includes/admin/class-sar-admin-pages.php:584
-#: includes/admin/class-sar-admin-pages.php:702
+#: includes/admin/class-sar-admin-pages.php:586
+#: includes/admin/class-sar-admin-pages.php:704
 msgid "Key"
 msgstr "کلید"
 
-#: includes/admin/class-sar-admin-pages.php:584
+#: includes/admin/class-sar-admin-pages.php:586
 msgid "Current value"
 msgstr "مقدار فعلی"
 
-#: includes/admin/class-sar-admin-pages.php:584
+#: includes/admin/class-sar-admin-pages.php:586
 msgid "Sources"
 msgstr "منابع"
 
-#: includes/admin/class-sar-admin-pages.php:622
+#: includes/admin/class-sar-admin-pages.php:624
 msgid "Delete this price feed? Shortcodes that use it will show a dash."
 msgstr "این فید قیمت حذف شود؟ کدهای کوتاهی که از آن استفاده می‌کنند یک خط تیره نمایش خواهند داد."
 
-#: includes/admin/class-sar-admin-pages.php:627
+#: includes/admin/class-sar-admin-pages.php:629
 msgid "Restore the six default feeds? Your custom feeds are kept, but changes to default feeds are lost."
 msgstr "شش فید پیش‌فرض بازیابی شوند؟ فیدهای سفارشی شما حفظ می‌شوند، اما تغییرات فیدهای پیش‌فرض از بین می‌رود."
 
-#: includes/admin/class-sar-admin-pages.php:628
+#: includes/admin/class-sar-admin-pages.php:630
 msgid "Restore default feeds"
 msgstr "بازیابی فیدهای پیش‌فرض"
 
-#: includes/admin/class-sar-admin-pages.php:640
+#: includes/admin/class-sar-admin-pages.php:642
 msgid "Fetching and freshness"
 msgstr "دریافت و تازگی قیمت"
 
-#: includes/admin/class-sar-admin-pages.php:643
+#: includes/admin/class-sar-admin-pages.php:645
 msgid "Maximum age (seconds)"
 msgstr "حداکثر عمر (ثانیه)"
 
-#: includes/admin/class-sar-admin-pages.php:643
+#: includes/admin/class-sar-admin-pages.php:645
 msgid "A source whose market time is older than this is skipped (default 1800 = 30 minutes)."
 msgstr "منبعی که زمان بازارش قدیمی‌تر از این مقدار باشد نادیده گرفته می‌شود (پیش‌فرض 1800 = ۳۰ دقیقه)."
 
-#: includes/admin/class-sar-admin-pages.php:644
+#: includes/admin/class-sar-admin-pages.php:646
 msgid "Maximum age on market holidays (seconds)"
 msgstr "حداکثر عمر در روزهای تعطیل بازار (ثانیه)"
 
-#: includes/admin/class-sar-admin-pages.php:644
+#: includes/admin/class-sar-admin-pages.php:646
 msgid "Iranian markets close on Fridays and holidays, so older prices are accepted then (default 259200 = 3 days)."
 msgstr "بازارهای ایران جمعه‌ها و روزهای تعطیل بسته‌اند، بنابراین در این روزها قیمت‌های قدیمی‌تر پذیرفته می‌شوند (پیش‌فرض 259200 = ۳ روز)."
 
-#: includes/admin/class-sar-admin-pages.php:646
+#: includes/admin/class-sar-admin-pages.php:648
 msgid "Saturday"
 msgstr "شنبه"
 
-#: includes/admin/class-sar-admin-pages.php:647
+#: includes/admin/class-sar-admin-pages.php:649
 msgid "Sunday"
 msgstr "یکشنبه"
 
-#: includes/admin/class-sar-admin-pages.php:648
+#: includes/admin/class-sar-admin-pages.php:650
 msgid "Monday"
 msgstr "دوشنبه"
 
-#: includes/admin/class-sar-admin-pages.php:649
+#: includes/admin/class-sar-admin-pages.php:651
 msgid "Tuesday"
 msgstr "سه‌شنبه"
 
-#: includes/admin/class-sar-admin-pages.php:650
+#: includes/admin/class-sar-admin-pages.php:652
 msgid "Wednesday"
 msgstr "چهارشنبه"
 
-#: includes/admin/class-sar-admin-pages.php:651
+#: includes/admin/class-sar-admin-pages.php:653
 msgid "Thursday"
 msgstr "پنجشنبه"
 
-#: includes/admin/class-sar-admin-pages.php:652
+#: includes/admin/class-sar-admin-pages.php:654
 msgid "Friday"
 msgstr "جمعه"
 
-#: includes/admin/class-sar-admin-pages.php:654
-#: includes/admin/class-sar-admin-pages.php:658
+#: includes/admin/class-sar-admin-pages.php:656
+#: includes/admin/class-sar-admin-pages.php:660
 msgid "Market closed days"
 msgstr "روزهای تعطیلی بازار"
 
-#: includes/admin/class-sar-admin-pages.php:659
+#: includes/admin/class-sar-admin-pages.php:661
 msgid "Holidays"
 msgstr "تعطیلات"
 
-#: includes/admin/class-sar-admin-pages.php:659
+#: includes/admin/class-sar-admin-pages.php:661
 msgid "One date per line, Jalali (1405/01/13) or Gregorian (2026-04-02)."
 msgstr "در هر خط یک تاریخ، شمسی (1405/01/13) یا میلادی (2026-04-02)."
 
-#: includes/admin/class-sar-admin-pages.php:660
+#: includes/admin/class-sar-admin-pages.php:662
 msgid "Sanity check (%)"
 msgstr "بررسی صحت (٪)"
 
-#: includes/admin/class-sar-admin-pages.php:660
+#: includes/admin/class-sar-admin-pages.php:662
 msgid "A new value that differs more than this from the last good value is accepted only when it is confirmed twice in a row. 0 disables the check."
 msgstr "مقدار جدیدی که بیش از این درصد با آخرین مقدار معتبر تفاوت داشته باشد، تنها زمانی پذیرفته می‌شود که دو بار پشت سر هم تأیید شود. مقدار 0 این بررسی را غیرفعال می‌کند."
 
-#: includes/admin/class-sar-admin-pages.php:661
+#: includes/admin/class-sar-admin-pages.php:663
 msgid "Warn after (seconds)"
 msgstr "هشدار پس از (ثانیه)"
 
-#: includes/admin/class-sar-admin-pages.php:661
+#: includes/admin/class-sar-admin-pages.php:663
 msgid "Show an admin notice and a Site Health warning when a feed has failed for this long."
 msgstr "وقتی دریافت یک فید به این مدت ناموفق بوده است، یک اعلان مدیریتی و یک هشدار سلامت سایت نمایش داده شود."
 
-#: includes/admin/class-sar-admin-pages.php:662
+#: includes/admin/class-sar-admin-pages.php:664
 msgid "Keep history (days)"
 msgstr "نگهداری تاریخچه (روز)"
 
-#: includes/admin/class-sar-admin-pages.php:663
+#: includes/admin/class-sar-admin-pages.php:665
 msgid "On-demand refresh"
 msgstr "به‌روزرسانی درخواستی"
 
-#: includes/admin/class-sar-admin-pages.php:663
+#: includes/admin/class-sar-admin-pages.php:665
 msgid "When a visitor sees an outdated price, start a background refresh (one request at a time)"
 msgstr "وقتی بازدیدکننده قیمتی قدیمی می‌بیند، یک به‌روزرسانی در پس‌زمینه آغاز شود (هر بار فقط یک درخواست)"
 
-#: includes/admin/class-sar-admin-pages.php:665
-#: includes/admin/class-sar-admin-pages.php:1019
+#: includes/admin/class-sar-admin-pages.php:667
+#: includes/admin/class-sar-admin-pages.php:1021
 #: includes/woocommerce/class-sar-wc-settings.php:348
 msgid "Save settings"
 msgstr "ذخیرهٔ تنظیمات"
 
-#: includes/admin/class-sar-admin-pages.php:697
+#: includes/admin/class-sar-admin-pages.php:699
 msgid "Edit price feed"
 msgstr "ویرایش فید قیمت"
 
-#: includes/admin/class-sar-admin-pages.php:698
+#: includes/admin/class-sar-admin-pages.php:700
 msgid "Back to price feeds"
 msgstr "بازگشت به فیدهای قیمت"
 
-#: includes/admin/class-sar-admin-pages.php:702
+#: includes/admin/class-sar-admin-pages.php:704
 msgid "Used in shortcodes, e.g. [sar_zar_price feed=\"gold18\"]. Lowercase letters, numbers, - and _."
 msgstr "در کدهای کوتاه استفاده می‌شود، مثلاً [sar_zar_price feed=\"gold18\"]. حروف کوچک انگلیسی، اعداد، - و _."
 
-#: includes/admin/class-sar-admin-pages.php:704
+#: includes/admin/class-sar-admin-pages.php:706
 msgid "Label"
 msgstr "برچسب"
 
-#: includes/admin/class-sar-admin-pages.php:705
+#: includes/admin/class-sar-admin-pages.php:707
 msgid "Fetch and show this feed"
 msgstr "دریافت و نمایش این فید"
 
-#: includes/admin/class-sar-admin-pages.php:708
+#: includes/admin/class-sar-admin-pages.php:710
 msgid "Update interval"
 msgstr "بازهٔ به‌روزرسانی"
 
-#: includes/admin/class-sar-admin-pages.php:714
+#: includes/admin/class-sar-admin-pages.php:716
 msgid "seconds"
 msgstr "ثانیه"
 
-#: includes/admin/class-sar-admin-pages.php:715
+#: includes/admin/class-sar-admin-pages.php:717
 msgid "minutes"
 msgstr "دقیقه"
 
-#: includes/admin/class-sar-admin-pages.php:719
+#: includes/admin/class-sar-admin-pages.php:721
 msgid "Minimum 30 seconds. Use long intervals for limited free tiers."
 msgstr "حداقل ۳۰ ثانیه. برای پلن‌های رایگان محدود از بازه‌های طولانی استفاده کنید."
 
-#: includes/admin/class-sar-admin-pages.php:723
+#: includes/admin/class-sar-admin-pages.php:725
 msgid "Value type"
 msgstr "نوع مقدار"
 
-#: includes/admin/class-sar-admin-pages.php:728
+#: includes/admin/class-sar-admin-pages.php:730
 msgid "Price in Toman"
 msgstr "قیمت به تومان"
 
-#: includes/admin/class-sar-admin-pages.php:729
+#: includes/admin/class-sar-admin-pages.php:731
 msgid "Plain number (e.g. ounce in USD)"
 msgstr "عدد ساده (مثلاً انس به دلار)"
 
-#: includes/admin/class-sar-admin-pages.php:734
+#: includes/admin/class-sar-admin-pages.php:736
 msgid "Decimals"
 msgstr "رقم اعشار"
 
-#: includes/admin/class-sar-admin-pages.php:737
+#: includes/admin/class-sar-admin-pages.php:739
 msgid "Manual override"
 msgstr "مقدار دستی جایگزین"
 
-#: includes/admin/class-sar-admin-pages.php:738
+#: includes/admin/class-sar-admin-pages.php:740
 msgid "Ignore all sources and use this value"
 msgstr "نادیده گرفتن همهٔ منابع و استفاده از این مقدار"
 
-#: includes/admin/class-sar-admin-pages.php:740
+#: includes/admin/class-sar-admin-pages.php:742
 msgid "Value in Toman (Persian digits and separators are accepted)."
 msgstr "مقدار به تومان (ارقام و جداکننده‌های فارسی هم پذیرفته می‌شوند)."
 
-#: includes/admin/class-sar-admin-pages.php:744
+#: includes/admin/class-sar-admin-pages.php:746
 msgid "Sources (in order)"
 msgstr "منابع (به ترتیب)"
 
-#: includes/admin/class-sar-admin-pages.php:745
+#: includes/admin/class-sar-admin-pages.php:747
 msgid "The first source that returns a fresh, valid value wins. Drag order with the arrow buttons."
 msgstr "اولین منبعی که مقداری تازه و معتبر برگرداند، انتخاب می‌شود. ترتیب را با دکمه‌های پیکان تغییر دهید."
 
-#: includes/admin/class-sar-admin-pages.php:757
+#: includes/admin/class-sar-admin-pages.php:759
 msgid "Add MCP source"
 msgstr "افزودن منبع MCP"
 
-#: includes/admin/class-sar-admin-pages.php:757
+#: includes/admin/class-sar-admin-pages.php:759
 msgid "Add manual source"
 msgstr "افزودن منبع دستی"
 
-#: includes/admin/class-sar-admin-pages.php:758
+#: includes/admin/class-sar-admin-pages.php:760
 msgid "Save price feed"
 msgstr "ذخیرهٔ فید قیمت"
 
-#: includes/admin/class-sar-admin-pages.php:774
+#: includes/admin/class-sar-admin-pages.php:776
 msgid "— Select —"
 msgstr "— انتخاب کنید —"
 
-#: includes/admin/class-sar-admin-pages.php:776
+#: includes/admin/class-sar-admin-pages.php:778
 msgid "disabled"
 msgstr "غیرفعال"
 
-#: includes/admin/class-sar-admin-pages.php:780
+#: includes/admin/class-sar-admin-pages.php:782
 msgid "Manual source"
 msgstr "منبع دستی"
 
-#: includes/admin/class-sar-admin-pages.php:780
+#: includes/admin/class-sar-admin-pages.php:782
 msgid "MCP source"
 msgstr "منبع MCP"
 
-#: includes/admin/class-sar-admin-pages.php:783
+#: includes/admin/class-sar-admin-pages.php:785
 msgid "Move up"
 msgstr "انتقال به بالا"
 
-#: includes/admin/class-sar-admin-pages.php:784
+#: includes/admin/class-sar-admin-pages.php:786
 msgid "Move down"
 msgstr "انتقال به پایین"
 
-#: includes/admin/class-sar-admin-pages.php:785
+#: includes/admin/class-sar-admin-pages.php:787
 msgid "Remove"
 msgstr "حذف"
 
-#: includes/admin/class-sar-admin-pages.php:788
+#: includes/admin/class-sar-admin-pages.php:790
 msgid "Value (Toman)"
 msgstr "مقدار (تومان)"
 
 #. translators: %s: date.
-#: includes/admin/class-sar-admin-pages.php:792
+#: includes/admin/class-sar-admin-pages.php:794
 #, php-format
 msgid "Entered: %s"
 msgstr "ثبت‌شده: %s"
 
-#: includes/admin/class-sar-admin-pages.php:799
-#: includes/admin/class-sar-admin-pages.php:1046
+#: includes/admin/class-sar-admin-pages.php:801
+#: includes/admin/class-sar-admin-pages.php:1048
 msgid "Connection"
 msgstr "اتصال"
 
-#: includes/admin/class-sar-admin-pages.php:800
-#: includes/admin/class-sar-admin-pages.php:852
+#: includes/admin/class-sar-admin-pages.php:802
+#: includes/admin/class-sar-admin-pages.php:854
 msgid "Tool"
 msgstr "ابزار"
 
-#: includes/admin/class-sar-admin-pages.php:802
-#: assets/js/admin.js:199
+#: includes/admin/class-sar-admin-pages.php:804
+#: assets/js/admin.js:206
 msgid "Arguments (JSON)"
 msgstr "آرگومان‌ها (JSON)"
 
-#: includes/admin/class-sar-admin-pages.php:803
+#: includes/admin/class-sar-admin-pages.php:805
 msgid "Batch argument"
 msgstr "آرگومان دسته‌ای"
 
-#: includes/admin/class-sar-admin-pages.php:803
+#: includes/admin/class-sar-admin-pages.php:805
 msgid "Name of a list argument (like symbols). Feeds calling the same tool are merged into one call."
 msgstr "نام یک آرگومان فهرستی (مانند symbols). فیدهایی که یک ابزار یکسان را فراخوانی می‌کنند در یک فراخوانی ادغام می‌شوند."
 
-#: includes/admin/class-sar-admin-pages.php:806
+#: includes/admin/class-sar-admin-pages.php:808
 msgid "Value path"
 msgstr "مسیر مقدار"
 
-#: includes/admin/class-sar-admin-pages.php:807
+#: includes/admin/class-sar-admin-pages.php:809
 msgid "High path"
 msgstr "مسیر بیشترین"
 
-#: includes/admin/class-sar-admin-pages.php:808
+#: includes/admin/class-sar-admin-pages.php:810
 msgid "Low path"
 msgstr "مسیر کمترین"
 
-#: includes/admin/class-sar-admin-pages.php:809
+#: includes/admin/class-sar-admin-pages.php:811
 msgid "Change path"
 msgstr "مسیر تغییر"
 
-#: includes/admin/class-sar-admin-pages.php:810
+#: includes/admin/class-sar-admin-pages.php:812
 msgid "Change % path"
 msgstr "مسیر درصد تغییر"
 
-#: includes/admin/class-sar-admin-pages.php:811
+#: includes/admin/class-sar-admin-pages.php:813
 msgid "Updated-at path"
 msgstr "مسیر زمان به‌روزرسانی"
 
-#: includes/admin/class-sar-admin-pages.php:812
+#: includes/admin/class-sar-admin-pages.php:814
 msgid "Is-stale path"
 msgstr "مسیر قدیمی‌بودن"
 
-#: includes/admin/class-sar-admin-pages.php:824
+#: includes/admin/class-sar-admin-pages.php:826
 msgid "Auto (use unit hints)"
 msgstr "خودکار (بر اساس نشانه‌های واحد)"
 
-#: includes/admin/class-sar-admin-pages.php:825
-#: includes/admin/class-sar-admin-pages.php:994
+#: includes/admin/class-sar-admin-pages.php:827
+#: includes/admin/class-sar-admin-pages.php:996
 #: includes/class-sar-assets.php:121
 #: includes/class-sar-format.php:207
 #: includes/integrations/elementor/class-sar-elementor-tag.php:90
@@ -839,8 +836,8 @@ msgstr "خودکار (بر اساس نشانه‌های واحد)"
 msgid "Toman"
 msgstr "تومان"
 
-#: includes/admin/class-sar-admin-pages.php:826
-#: includes/admin/class-sar-admin-pages.php:995
+#: includes/admin/class-sar-admin-pages.php:828
+#: includes/admin/class-sar-admin-pages.php:997
 #: includes/class-sar-assets.php:122
 #: includes/class-sar-format.php:204
 #: includes/integrations/elementor/class-sar-elementor-tag.php:91
@@ -851,362 +848,346 @@ msgstr "تومان"
 msgid "Rial"
 msgstr "ریال"
 
-#: includes/admin/class-sar-admin-pages.php:827
+#: includes/admin/class-sar-admin-pages.php:829
 msgid "None (plain number)"
 msgstr "هیچ‌کدام (عدد ساده)"
 
-#: includes/admin/class-sar-admin-pages.php:831
+#: includes/admin/class-sar-admin-pages.php:833
 msgid "Unit of the number"
 msgstr "واحد عدد"
 
-#: includes/admin/class-sar-admin-pages.php:832
+#: includes/admin/class-sar-admin-pages.php:834
 msgid "Multiplier"
 msgstr "ضریب"
 
-#: includes/admin/class-sar-admin-pages.php:832
+#: includes/admin/class-sar-admin-pages.php:834
 msgid "Optional, e.g. 1/4.608 to turn mesghal into gram."
 msgstr "اختیاری، مثلاً 1/4.608 برای تبدیل مثقال به گرم."
 
-#: includes/admin/class-sar-admin-pages.php:834
+#: includes/admin/class-sar-admin-pages.php:836
 msgid "Run & pick from response"
 msgstr "اجرا و انتخاب از پاسخ"
 
-#: includes/admin/class-sar-admin-pages.php:834
+#: includes/admin/class-sar-admin-pages.php:836
 msgid "Preview mapping"
 msgstr "پیش‌نمایش نگاشت"
 
-#: includes/admin/class-sar-admin-pages.php:849
+#: includes/admin/class-sar-admin-pages.php:851
 msgid "Search symbols"
 msgstr "جست‌وجوی نمادها"
 
-#: includes/admin/class-sar-admin-pages.php:850
+#: includes/admin/class-sar-admin-pages.php:852
 msgid "Find instrument codes with a search tool of a connection (for example find_instruments on Cafe Bazaar or tj_search_symbols on mcpfarsi)."
 msgstr "کد نمادها را با ابزار جست‌وجوی یک اتصال پیدا کنید (مثلاً find_instruments در کافه‌بازار یا tj_search_symbols در mcpfarsi)."
 
-#: includes/admin/class-sar-admin-pages.php:853
+#: includes/admin/class-sar-admin-pages.php:855
 msgid "Search text"
 msgstr "متن جست‌وجو"
 
-#: includes/admin/class-sar-admin-pages.php:853
+#: includes/admin/class-sar-admin-pages.php:855
 msgid "e.g. سکه امامی or dollar"
 msgstr "مثلاً سکه امامی یا dollar"
 
-#: includes/admin/class-sar-admin-pages.php:854
+#: includes/admin/class-sar-admin-pages.php:856
 msgid "Search"
 msgstr "جست‌وجو"
 
-#: includes/admin/class-sar-admin-pages.php:870
+#: includes/admin/class-sar-admin-pages.php:872
 msgid "Sorry, you are not allowed to manage WooCommerce pricing."
 msgstr "متأسفیم، شما اجازهٔ مدیریت قیمت‌گذاری ووکامرس را ندارید."
 
-#: includes/admin/class-sar-admin-pages.php:874
+#: includes/admin/class-sar-admin-pages.php:876
 msgid "Install and activate WooCommerce to price products by weight and live gold rate. Everything else in Sar-Zar works without WooCommerce."
-msgstr "برای قیمت‌گذاری محصولات بر اساس وزن و نرخ لحظه‌ای طلا، ووکامرس را نصب و فعال کنید. سایر بخش‌های سارزر بدون ووکامرس هم کار می‌کنند."
+msgstr "برای قیمت‌گذاری محصولات بر اساس وزن و نرخ لحظه‌ای طلا، ووکامرس را نصب و فعال کنید. سایر بخش‌های زرینا بدون ووکامرس هم کار می‌کنند."
 
-#: includes/admin/class-sar-admin-pages.php:958
+#: includes/admin/class-sar-admin-pages.php:960
 #: includes/integrations/elementor/class-sar-elementor-tag.php:98
 #: includes/integrations/elementor/class-sar-elementor-widget.php:165
 #: assets/js/blocks.js:37
 msgid "Digits"
 msgstr "ارقام"
 
-#: includes/admin/class-sar-admin-pages.php:963
+#: includes/admin/class-sar-admin-pages.php:965
 msgid "Automatic (Persian on a Persian site)"
 msgstr "خودکار (فارسی در سایت فارسی)"
 
-#: includes/admin/class-sar-admin-pages.php:964
+#: includes/admin/class-sar-admin-pages.php:966
 msgid "Persian digits (۱۲۳)"
 msgstr "ارقام فارسی (۱۲۳)"
 
-#: includes/admin/class-sar-admin-pages.php:965
+#: includes/admin/class-sar-admin-pages.php:967
 msgid "English digits (123)"
 msgstr "ارقام انگلیسی (123)"
 
-#: includes/admin/class-sar-admin-pages.php:972
+#: includes/admin/class-sar-admin-pages.php:974
 msgid "Thousands separator"
 msgstr "جداکنندهٔ هزارگان"
 
-#: includes/admin/class-sar-admin-pages.php:977
+#: includes/admin/class-sar-admin-pages.php:979
 msgid "Automatic (٬ for Persian, comma for English)"
 msgstr "خودکار (٬ برای فارسی، ویرگول برای انگلیسی)"
 
-#: includes/admin/class-sar-admin-pages.php:978
+#: includes/admin/class-sar-admin-pages.php:980
 msgid "Persian separator (٬)"
 msgstr "جداکنندهٔ فارسی (٬)"
 
-#: includes/admin/class-sar-admin-pages.php:979
+#: includes/admin/class-sar-admin-pages.php:981
 msgid "Comma (,)"
 msgstr "ویرگول (,)"
 
-#: includes/admin/class-sar-admin-pages.php:980
+#: includes/admin/class-sar-admin-pages.php:982
 msgid "Dot (.)"
 msgstr "نقطه (.)"
 
-#: includes/admin/class-sar-admin-pages.php:981
+#: includes/admin/class-sar-admin-pages.php:983
 msgid "Thin space"
 msgstr "فاصلهٔ باریک"
 
-#: includes/admin/class-sar-admin-pages.php:989
+#: includes/admin/class-sar-admin-pages.php:991
 msgid "Default unit"
 msgstr "واحد پیش‌فرض"
 
-#: includes/admin/class-sar-admin-pages.php:999
+#: includes/admin/class-sar-admin-pages.php:1001
 msgid "Prices are stored in Toman; Rial multiplies by 10."
 msgstr "قیمت‌ها به تومان ذخیره می‌شوند؛ ریال، مقدار را در ۱۰ ضرب می‌کند."
 
-#: includes/admin/class-sar-admin-pages.php:1003
+#: includes/admin/class-sar-admin-pages.php:1005
 msgid "Calendar"
 msgstr "تقویم"
 
-#: includes/admin/class-sar-admin-pages.php:1008
+#: includes/admin/class-sar-admin-pages.php:1010
 msgid "Automatic (Jalali on a Persian site)"
 msgstr "خودکار (شمسی در سایت فارسی)"
 
-#: includes/admin/class-sar-admin-pages.php:1009
+#: includes/admin/class-sar-admin-pages.php:1011
 msgid "Jalali"
 msgstr "شمسی"
 
-#: includes/admin/class-sar-admin-pages.php:1010
+#: includes/admin/class-sar-admin-pages.php:1012
 msgid "Gregorian"
 msgstr "میلادی"
 
-#: includes/admin/class-sar-admin-pages.php:1015
+#: includes/admin/class-sar-admin-pages.php:1017
 #: includes/integrations/elementor/class-sar-elementor-widget.php:166
 #: assets/js/blocks.js:52
 msgid "Live updates"
 msgstr "به‌روزرسانی زنده"
 
-#: includes/admin/class-sar-admin-pages.php:1015
+#: includes/admin/class-sar-admin-pages.php:1017
 msgid "Refresh prices in the browser without reloading the page"
 msgstr "به‌روزرسانی قیمت‌ها در مرورگر بدون بارگذاری دوبارهٔ صفحه"
 
-#: includes/admin/class-sar-admin-pages.php:1015
+#: includes/admin/class-sar-admin-pages.php:1017
 msgid "Loads a tiny script (under 5 KB) only on pages that show prices. Can be changed per shortcode with live=\"0\" or live=\"1\"."
 msgstr "یک اسکریپت بسیار کوچک (کمتر از ۵ کیلوبایت) فقط در صفحه‌هایی که قیمت نمایش می‌دهند بارگذاری می‌شود. در هر کد کوتاه با live=\"0\" یا live=\"1\" قابل تغییر است."
 
-#: includes/admin/class-sar-admin-pages.php:1016
+#: includes/admin/class-sar-admin-pages.php:1018
 msgid "Loading placeholder"
 msgstr "نگه‌دارندهٔ بارگذاری"
 
-#: includes/admin/class-sar-admin-pages.php:1016
+#: includes/admin/class-sar-admin-pages.php:1018
 msgid "Show an animated placeholder until the live price arrives"
 msgstr "نمایش یک نگه‌دارندهٔ متحرک تا رسیدن قیمت زنده"
 
-#: includes/admin/class-sar-admin-pages.php:1017
+#: includes/admin/class-sar-admin-pages.php:1019
 msgid "Highlight changes"
 msgstr "برجسته‌سازی تغییرات"
 
-#: includes/admin/class-sar-admin-pages.php:1017
+#: includes/admin/class-sar-admin-pages.php:1019
 msgid "Briefly highlight a price when it changes"
 msgstr "برجسته‌کردن کوتاه قیمت هنگام تغییر"
 
-#: includes/admin/class-sar-admin-pages.php:1022
+#: includes/admin/class-sar-admin-pages.php:1024
 msgid "Preview"
 msgstr "پیش‌نمایش"
 
-#: includes/admin/class-sar-admin-pages.php:1044
+#: includes/admin/class-sar-admin-pages.php:1046
 msgid "MCP call log"
 msgstr "گزارش فراخوانی‌های MCP"
 
-#: includes/admin/class-sar-admin-pages.php:1045
+#: includes/admin/class-sar-admin-pages.php:1047
 msgid "The last 200 calls. Tokens and headers are never logged."
 msgstr "۲۰۰ فراخوانی آخر. توکن‌ها و هدرها هرگز ثبت نمی‌شوند."
 
-#: includes/admin/class-sar-admin-pages.php:1046
-#: includes/admin/class-sar-admin-pages.php:1063
+#: includes/admin/class-sar-admin-pages.php:1048
+#: includes/admin/class-sar-admin-pages.php:1065
 msgid "Time"
 msgstr "زمان"
 
-#: includes/admin/class-sar-admin-pages.php:1046
+#: includes/admin/class-sar-admin-pages.php:1048
 msgid "Tool / method"
 msgstr "ابزار / متد"
 
-#: includes/admin/class-sar-admin-pages.php:1046
+#: includes/admin/class-sar-admin-pages.php:1048
 msgid "Duration"
 msgstr "مدت"
 
-#: includes/admin/class-sar-admin-pages.php:1046
+#: includes/admin/class-sar-admin-pages.php:1048
 msgid "HTTP status"
 msgstr "وضعیت HTTP"
 
-#: includes/admin/class-sar-admin-pages.php:1048
+#: includes/admin/class-sar-admin-pages.php:1050
 msgid "No calls yet."
 msgstr "هنوز هیچ فراخوانی‌ای انجام نشده است."
 
 #. translators: %d: milliseconds.
-#: includes/admin/class-sar-admin-pages.php:1054
+#: includes/admin/class-sar-admin-pages.php:1056
 #, php-format
 msgid "%d ms"
 msgstr "%d میلی‌ثانیه"
 
-#: includes/admin/class-sar-admin-pages.php:1059
+#: includes/admin/class-sar-admin-pages.php:1061
 msgid "Clear log"
 msgstr "پاک کردن گزارش"
 
-#: includes/admin/class-sar-admin-pages.php:1061
+#: includes/admin/class-sar-admin-pages.php:1063
 msgid "Fetch history"
 msgstr "تاریخچهٔ دریافت"
 
-#: includes/admin/class-sar-admin-pages.php:1063
+#: includes/admin/class-sar-admin-pages.php:1065
 msgid "Value"
 msgstr "مقدار"
 
-#: includes/admin/class-sar-admin-pages.php:1063
+#: includes/admin/class-sar-admin-pages.php:1065
 #: includes/integrations/elementor/class-sar-elementor-tag.php:77
 #: includes/integrations/elementor/class-sar-elementor-widget.php:81
 #: assets/js/blocks.js:93
 msgid "Change %"
 msgstr "درصد تغییر"
 
-#: includes/admin/class-sar-admin-pages.php:1065
+#: includes/admin/class-sar-admin-pages.php:1067
 msgid "No history yet."
 msgstr "هنوز تاریخچه‌ای وجود ندارد."
 
-#: includes/admin/class-sar-admin-pages.php:1086
+#: includes/admin/class-sar-admin-pages.php:1088
 msgid "Fetching"
 msgstr "دریافت قیمت"
 
-#: includes/admin/class-sar-admin-pages.php:1087
+#: includes/admin/class-sar-admin-pages.php:1089
 msgid "Fetching is on"
 msgstr "دریافت قیمت روشن است"
 
-#: includes/admin/class-sar-admin-pages.php:1087
+#: includes/admin/class-sar-admin-pages.php:1089
 msgid "Fetching is paused"
 msgstr "دریافت قیمت متوقف است"
 
-#: includes/admin/class-sar-admin-pages.php:1088
+#: includes/admin/class-sar-admin-pages.php:1090
 msgid "Force refresh all feeds"
 msgstr "به‌روزرسانی اجباری همهٔ فیدها"
 
-#: includes/admin/class-sar-admin-pages.php:1093
+#: includes/admin/class-sar-admin-pages.php:1095
 msgid "Recalculate product prices"
 msgstr "محاسبهٔ دوبارهٔ قیمت محصولات"
 
-#: includes/admin/class-sar-admin-pages.php:1097
+#: includes/admin/class-sar-admin-pages.php:1099
 msgid "Export / import"
 msgstr "برون‌بری / درون‌ریزی"
 
-#: includes/admin/class-sar-admin-pages.php:1098
+#: includes/admin/class-sar-admin-pages.php:1100
 msgid "Export connections, feeds and settings as JSON. Tokens are never exported."
 msgstr "برون‌بری اتصال‌ها، فیدها و تنظیمات به‌صورت JSON. توکن‌ها هرگز برون‌بری نمی‌شوند."
 
-#: includes/admin/class-sar-admin-pages.php:1100
+#: includes/admin/class-sar-admin-pages.php:1102
 msgid "Download export"
 msgstr "دانلود خروجی"
 
-#: includes/admin/class-sar-admin-pages.php:1102
+#: includes/admin/class-sar-admin-pages.php:1104
 msgid "Import file"
 msgstr "فایل درون‌ریزی"
 
-#: includes/admin/class-sar-admin-pages.php:1103
+#: includes/admin/class-sar-admin-pages.php:1105
 msgid "or paste JSON"
 msgstr "یا JSON را بچسبانید"
 
-#: includes/admin/class-sar-admin-pages.php:1104
+#: includes/admin/class-sar-admin-pages.php:1106
 msgid "Import"
 msgstr "درون‌ریزی"
 
-#: includes/admin/class-sar-admin-pages.php:1106
-msgid "Import from the Navasan plugin"
-msgstr "درون‌ریزی از افزونهٔ نوسان"
-
 #: includes/admin/class-sar-admin-pages.php:1109
-msgid "No settings of the \"Navasan-API plugin for WordPress\" were found on this site."
-msgstr "هیچ تنظیماتی از \"Navasan-API plugin for WordPress\" در این سایت پیدا نشد."
-
-#: includes/admin/class-sar-admin-pages.php:1111
-msgid "These settings were found and can be copied to Sar-Zar:"
-msgstr "این تنظیمات پیدا شد و می‌تواند به سارزر منتقل شود:"
-
-#: includes/admin/class-sar-admin-pages.php:1117
-msgid "Import these settings"
-msgstr "درون‌ریزی این تنظیمات"
-
-#: includes/admin/class-sar-admin-pages.php:1122
 msgid "Uninstall"
 msgstr "حذف افزونه"
 
-#: includes/admin/class-sar-admin-pages.php:1125
+#: includes/admin/class-sar-admin-pages.php:1112
 msgid "Remove all Sar-Zar data (settings, tokens, history table) when the plugin is deleted"
-msgstr "هنگام حذف افزونه، همهٔ داده‌های سارزر (تنظیمات، توکن‌ها، جدول تاریخچه) پاک شود"
+msgstr "هنگام حذف افزونه، همهٔ داده‌های زرینا (تنظیمات، توکن‌ها، جدول تاریخچه) پاک شود"
 
-#: includes/admin/class-sar-admin-pages.php:1126
+#: includes/admin/class-sar-admin-pages.php:1113
 msgid "Save"
 msgstr "ذخیره"
 
-#: includes/admin/class-sar-admin-pages.php:1142
+#: includes/admin/class-sar-admin-pages.php:1129
 msgid "A price. Attributes: field (value, high, low, change, change_percent, updated), unit (toman, rial), digits (fa, en), decimals, prefix, suffix, live (1, 0), class."
 msgstr "یک قیمت. ویژگی‌ها: field (value, high, low, change, change_percent, updated)، unit (toman, rial)، digits (fa, en)، decimals، prefix، suffix، live (1, 0)، class."
 
-#: includes/admin/class-sar-admin-pages.php:1143
+#: includes/admin/class-sar-admin-pages.php:1130
 msgid "Emami coin in Rial with English digits, without live updates."
 msgstr "سکه امامی به ریال با ارقام انگلیسی، بدون به‌روزرسانی زنده."
 
-#: includes/admin/class-sar-admin-pages.php:1144
+#: includes/admin/class-sar-admin-pages.php:1131
 msgid "Change since the previous close, with a green up or red down arrow. show: both, value, percent."
 msgstr "تغییر نسبت به بسته‌شدن قبلی، با پیکان سبز رو به بالا یا قرمز رو به پایین. show: both، value، percent."
 
-#: includes/admin/class-sar-admin-pages.php:1145
+#: includes/admin/class-sar-admin-pages.php:1132
 msgid "Last update time. format: relative, time, date, datetime. calendar: jalali, gregorian."
 msgstr "زمان آخرین به‌روزرسانی. format: relative، time، date، datetime. calendar: jalali، gregorian."
 
-#: includes/admin/class-sar-admin-pages.php:1146
+#: includes/admin/class-sar-admin-pages.php:1133
 msgid "A price table. columns: name, value, high, low, change, updated."
 msgstr "یک جدول قیمت. columns: name، value، high، low، change، updated."
 
-#: includes/admin/class-sar-admin-pages.php:1147
+#: includes/admin/class-sar-admin-pages.php:1134
 msgid "A scrolling ticker that pauses on hover and respects reduced motion. speed is seconds per loop."
 msgstr "یک نوار متحرک قیمت که با نگه‌داشتن نشانگر متوقف می‌شود و تنظیم کاهش حرکت را رعایت می‌کند. speed تعداد ثانیه‌های هر دور است."
 
-#: includes/admin/class-sar-admin-pages.php:1148
+#: includes/admin/class-sar-admin-pages.php:1135
 msgid "A lightweight line chart from the stored history (7 or 30 days, any value up to the retention period)."
 msgstr "یک نمودار خطی سبک از تاریخچهٔ ذخیره‌شده (۷ یا ۳۰ روز، یا هر مقداری تا سقف دورهٔ نگهداری)."
 
-#: includes/admin/class-sar-admin-pages.php:1149
+#: includes/admin/class-sar-admin-pages.php:1136
 msgid "A gold price calculator (weight × rate with wage, profit and tax) using the WooCommerce formula."
 msgstr "ماشین‌حساب قیمت طلا (وزن × نرخ به‌همراه اجرت، سود و مالیات) با استفاده از فرمول ووکامرس."
 
-#: includes/admin/class-sar-admin-pages.php:1150
+#: includes/admin/class-sar-admin-pages.php:1137
 msgid "On a product page: weight, karat, gold value, wage, profit, tax and final price."
 msgstr "در صفحهٔ محصول: وزن، عیار، ارزش طلا، اجرت، سود، مالیات و قیمت نهایی."
 
-#: includes/admin/class-sar-admin-pages.php:1151
+#: includes/admin/class-sar-admin-pages.php:1138
 msgid "A small \"Live / Delayed\" badge."
 msgstr "یک نشان کوچک «زنده / با تأخیر»."
 
-#: includes/admin/class-sar-admin-pages.php:1152
+#: includes/admin/class-sar-admin-pages.php:1139
 msgid "Template tag. sar_zar_get_price( $feed, $field, $unit ) returns the raw number."
 msgstr "تگ قالب. sar_zar_get_price( $feed, $field, $unit ) عدد خام را برمی‌گرداند."
 
-#: includes/admin/class-sar-admin-pages.php:1153
+#: includes/admin/class-sar-admin-pages.php:1140
 msgid "Public REST endpoint (JSON). /wp-json/sar-zar/v1/price/gold18 returns one feed."
 msgstr "نقطهٔ پایانی عمومی REST (JSON). /wp-json/sar-zar/v1/price/gold18 یک فید را برمی‌گرداند."
 
-#: includes/admin/class-sar-admin-pages.php:1154
+#: includes/admin/class-sar-admin-pages.php:1141
 msgid "WP-CLI: status, fetch [--feed=gold18], test <connection>, tools <connection>, call <connection> <tool> --args='{}', recalc [--dry-run]."
 msgstr "WP-CLI: status، fetch [--feed=gold18]، test <connection>، tools <connection>، call <connection> <tool> --args='{}'، recalc [--dry-run]."
 
-#: includes/admin/class-sar-admin-pages.php:1156
+#: includes/admin/class-sar-admin-pages.php:1143
 msgid "Shortcode reference"
 msgstr "راهنمای کدهای کوتاه"
 
-#: includes/admin/class-sar-admin-pages.php:1157
+#: includes/admin/class-sar-admin-pages.php:1144
 msgid "Prices can also be added with the \"Sar-Zar Price\" and \"Sar-Zar Table\" blocks, the Elementor widget and dynamic tag, or the classic widget."
-msgstr "قیمت‌ها را می‌توان با بلوک‌های «قیمت سارزر» و «جدول سارزر»، ابزارک و برچسب پویای المنتور یا ابزارک کلاسیک نیز اضافه کرد."
+msgstr "قیمت‌ها را می‌توان با بلوک‌های «قیمت زرینا» و «جدول زرینا»، ابزارک و برچسب پویای المنتور یا ابزارک کلاسیک نیز اضافه کرد."
 
-#: includes/admin/class-sar-admin-pages.php:1158
+#: includes/admin/class-sar-admin-pages.php:1145
 msgid "Code"
 msgstr "کد"
 
-#: includes/admin/class-sar-admin-pages.php:1158
+#: includes/admin/class-sar-admin-pages.php:1145
 msgid "Description"
 msgstr "توضیحات"
 
-#: includes/admin/class-sar-admin-pages.php:1160
+#: includes/admin/class-sar-admin-pages.php:1147
 msgid "Copy"
 msgstr "کپی"
 
-#: includes/admin/class-sar-admin-pages.php:1163
+#: includes/admin/class-sar-admin-pages.php:1150
 msgid "Feed keys on this site"
 msgstr "کلیدهای فید در این سایت"
 
@@ -1251,16 +1232,16 @@ msgstr "متأسفیم، شما اجازهٔ دسترسی به این صفحه �
 
 #: includes/admin/class-sar-admin.php:192
 msgid "Sar-Zar is installed. Connect a price source and start fetching live prices."
-msgstr "سارزر نصب شد. یک منبع قیمت متصل کنید و دریافت قیمت‌های لحظه‌ای را شروع کنید."
+msgstr "زرینا نصب شد. یک منبع قیمت متصل کنید و دریافت قیمت‌های لحظه‌ای را شروع کنید."
 
 #: includes/admin/class-sar-admin.php:194
 #: includes/class-sar-site-health.php:80
 msgid "Open Sar-Zar"
-msgstr "باز کردن سارزر"
+msgstr "باز کردن زرینا"
 
 #: includes/admin/class-sar-admin.php:217
 msgid "Sar-Zar:"
-msgstr "سارزر:"
+msgstr "زرینا:"
 
 #. translators: %s: comma separated list of price feeds.
 #: includes/admin/class-sar-admin.php:219
@@ -1284,46 +1265,6 @@ msgstr "مستندات"
 msgid "GitHub"
 msgstr "گیت‌هاب"
 
-#: includes/admin/class-sar-importer.php:133
-msgid "Rounding step"
-msgstr "گام گرد کردن"
-
-#: includes/admin/class-sar-importer.php:134
-#: includes/woocommerce/class-sar-wc-settings.php:286
-msgid "Default wage %"
-msgstr "درصد اجرت پیش‌فرض"
-
-#: includes/admin/class-sar-importer.php:135
-#: includes/woocommerce/class-sar-wc-settings.php:299
-msgid "Tax %"
-msgstr "درصد مالیات"
-
-#: includes/admin/class-sar-importer.php:136
-#: includes/woocommerce/class-sar-wc-settings.php:292
-msgid "Default profit %"
-msgstr "درصد سود پیش‌فرض"
-
-#: includes/admin/class-sar-importer.php:137
-#: includes/woocommerce/class-sar-wc-settings.php:251
-msgid "Weight meta key"
-msgstr "کلید متای وزن"
-
-#: includes/admin/class-sar-importer.php:138
-#: includes/woocommerce/class-sar-wc-settings.php:265
-msgid "Karat attribute"
-msgstr "ویژگی عیار"
-
-#: includes/admin/class-sar-importer.php:139
-#: includes/woocommerce/class-sar-wc-settings.php:266
-msgid "Karat meta key"
-msgstr "کلید متای عیار"
-
-#: includes/admin/class-sar-importer.php:140
-#: includes/woocommerce/class-sar-wc-settings.php:260
-#: includes/woocommerce/class-sar-wc-settings.php:269
-msgid "Default karat"
-msgstr "عیار پیش‌فرض"
-
 #: includes/class-sar-cli.php:66
 msgid "Fetching is on."
 msgstr "دریافت قیمت روشن است."
@@ -1333,7 +1274,7 @@ msgid "Fetching is paused. Start it in the admin or with: wp option update sar_z
 msgstr "دریافت قیمت متوقف است. آن را از پیشخوان مدیریت یا با این دستور شروع کنید: wp option update sar_zar_active 1"
 
 #: includes/class-sar-cli.php:92
-#: includes/class-sar-rest.php:513
+#: includes/class-sar-rest.php:516
 msgid "Another fetch is running. Please try again in a few seconds."
 msgstr "یک دریافت دیگر در حال اجراست. لطفاً چند ثانیه دیگر دوباره تلاش کنید."
 
@@ -1360,16 +1301,16 @@ msgid "Connected to %1$s %2$s (protocol %3$s), %4$d tools."
 msgstr "به %1$s %2$s (پروتکل %3$s) متصل شد، %4$d ابزار."
 
 #: includes/class-sar-cli.php:210
-#: includes/class-sar-rest.php:431
-#: assets/js/admin.js:210
-#: assets/js/admin.js:484
+#: includes/class-sar-rest.php:434
+#: assets/js/admin.js:217
+#: assets/js/admin.js:491
 msgid "The arguments must be a valid JSON object."
 msgstr "آرگومان‌ها باید یک شیء JSON معتبر باشند."
 
 #: includes/class-sar-cli.php:236
-#: includes/class-sar-rest.php:553
-#: includes/class-sar-rest.php:569
-#: includes/class-sar-rest.php:582
+#: includes/class-sar-rest.php:556
+#: includes/class-sar-rest.php:572
+#: includes/class-sar-rest.php:585
 msgid "WooCommerce is not active."
 msgstr "ووکامرس فعال نیست."
 
@@ -1433,11 +1374,15 @@ msgstr "پیش‌تنظیم ناشناخته."
 msgid "(cannot be decrypted – please enter it again)"
 msgstr "(رمزگشایی ممکن نیست – لطفاً دوباره وارد کنید)"
 
+#: includes/class-sar-connections.php:579
+msgid "An mcpfarsi router API key is required; create one in your mcpfarsi.ir dashboard."
+msgstr "کلید API روتر mcpfarsi لازم است؛ آن را از داشبورد mcpfarsi.ir بسازید"
+
 #. translators: %d: number of seconds.
 #: includes/class-sar-cron.php:55
 #, php-format
 msgid "Sar-Zar: every %d seconds"
-msgstr "سارزر: هر %d ثانیه"
+msgstr "زرینا: هر %d ثانیه"
 
 #: includes/class-sar-feeds.php:32
 msgid "18k gold (per gram)"
@@ -1755,37 +1700,37 @@ msgstr "فید قیمت ناشناخته."
 msgid "This feed has no value yet."
 msgstr "این فید هنوز مقداری ندارد."
 
-#: includes/class-sar-rest.php:368
+#: includes/class-sar-rest.php:371
 #: includes/class-sar-validator.php:194
 msgid "The connection does not exist."
 msgstr "این اتصال وجود ندارد."
 
-#: includes/class-sar-rest.php:478
+#: includes/class-sar-rest.php:481
 msgid "Invalid source."
 msgstr "منبع نامعتبر."
 
 #: includes/class-sar-site-health.php:48
 #: includes/class-sar-site-health.php:106
 msgid "Sar-Zar prices are fresh"
-msgstr "قیمت‌های سارزر به‌روز هستند"
+msgstr "قیمت‌های زرینا به‌روز هستند"
 
 #: includes/class-sar-site-health.php:52
 #: includes/class-sar-site-health.php:131
 msgid "Sar-Zar connections are reachable"
-msgstr "اتصال‌های سارزر در دسترس هستند"
+msgstr "اتصال‌های زرینا در دسترس هستند"
 
 #: includes/class-sar-site-health.php:56
 #: includes/class-sar-site-health.php:157
 msgid "Sar-Zar scheduled fetching is running"
-msgstr "دریافت زمان‌بندی‌شدهٔ سارزر در حال اجراست"
+msgstr "دریافت زمان‌بندی‌شدهٔ زرینا در حال اجراست"
 
 #: includes/class-sar-site-health.php:92
 msgid "Sar-Zar fetching is not started"
-msgstr "دریافت قیمت سارزر شروع نشده است"
+msgstr "دریافت قیمت زرینا شروع نشده است"
 
 #: includes/class-sar-site-health.php:92
 msgid "Start fetching on the Sar-Zar dashboard to show live prices."
-msgstr "برای نمایش قیمت‌های لحظه‌ای، دریافت قیمت را از داشبورد سارزر شروع کنید."
+msgstr "برای نمایش قیمت‌های لحظه‌ای، دریافت قیمت را از داشبورد زرینا شروع کنید."
 
 #: includes/class-sar-site-health.php:106
 msgid "Every enabled price feed was updated recently."
@@ -1794,7 +1739,7 @@ msgstr "همهٔ فیدهای قیمت فعال اخیراً به‌روز شد�
 #. translators: %s: list of feeds.
 #: includes/class-sar-site-health.php:109
 msgid "Some Sar-Zar prices are outdated"
-msgstr "برخی از قیمت‌های سارزر قدیمی هستند"
+msgstr "برخی از قیمت‌های زرینا قدیمی هستند"
 
 #. translators: %s: list of feeds.
 #: includes/class-sar-site-health.php:109
@@ -1810,7 +1755,7 @@ msgstr "هیچ اتصال فعالی در آخرین فراخوانی خود خ�
 #: includes/class-sar-site-health.php:135
 #, php-format
 msgid "The last call failed for: %s. See Sar-Zar → Reports for details."
-msgstr "آخرین فراخوانی برای این موارد ناموفق بود: %s. برای جزئیات به سارزر ← گزارش‌ها مراجعه کنید."
+msgstr "آخرین فراخوانی برای این موارد ناموفق بود: %s. برای جزئیات به زرینا ← گزارش‌ها مراجعه کنید."
 
 #: includes/class-sar-site-health.php:139
 msgid "Neither libsodium nor OpenSSL is available, so tokens are stored only encoded, not encrypted."
@@ -1818,11 +1763,11 @@ msgstr "نه libsodium و نه OpenSSL در دسترس است؛ بنابراین
 
 #: includes/class-sar-site-health.php:141
 msgid "A Sar-Zar connection has problems"
-msgstr "یکی از اتصال‌های سارزر مشکل دارد"
+msgstr "یکی از اتصال‌های زرینا مشکل دارد"
 
 #: includes/class-sar-site-health.php:151
 msgid "Sar-Zar scheduled fetching is idle"
-msgstr "دریافت زمان‌بندی‌شدهٔ سارزر غیرفعال است"
+msgstr "دریافت زمان‌بندی‌شدهٔ زرینا غیرفعال است"
 
 #: includes/class-sar-site-health.php:151
 msgid "Fetching has not been started, so no schedule is needed."
@@ -1834,11 +1779,11 @@ msgstr "رویداد دریافت اخیراً اجرا شده است."
 
 #: includes/class-sar-site-health.php:159
 msgid "Sar-Zar scheduled fetching is late"
-msgstr "دریافت زمان‌بندی‌شدهٔ سارزر با تأخیر انجام می‌شود"
+msgstr "دریافت زمان‌بندی‌شدهٔ زرینا با تأخیر انجام می‌شود"
 
 #: includes/class-sar-site-health.php:159
 msgid "The fetch event did not run recently. WP-Cron needs visitors; add a real cron job (see the Sar-Zar dashboard)."
-msgstr "رویداد دریافت اخیراً اجرا نشده است. WP-Cron به بازدیدکننده نیاز دارد؛ یک کران واقعی اضافه کنید (داشبورد سارزر را ببینید)."
+msgstr "رویداد دریافت اخیراً اجرا نشده است. WP-Cron به بازدیدکننده نیاز دارد؛ یک کران واقعی اضافه کنید (داشبورد زرینا را ببینید)."
 
 #: includes/class-sar-validator.php:175
 msgid "No numeric value was found at the mapped path."
@@ -1878,7 +1823,7 @@ msgstr "این اتصال غیرفعال است."
 
 #: includes/class-sar-widget.php:21
 msgid "Sar-Zar Prices"
-msgstr "قیمت‌های سارزر"
+msgstr "قیمت‌های زرینا"
 
 #: includes/class-sar-widget.php:23
 msgid "Live gold, coin and currency prices."
@@ -1916,7 +1861,7 @@ msgstr "قیمت تکی (اولین فید)"
 
 #: includes/integrations/elementor/class-sar-elementor-tag.php:30
 msgid "Sar-Zar price"
-msgstr "قیمت سارزر"
+msgstr "قیمت زرینا"
 
 #: includes/integrations/elementor/class-sar-elementor-tag.php:69
 #: includes/integrations/elementor/class-sar-elementor-widget.php:136
@@ -1966,7 +1911,7 @@ msgstr "نمایش برچسب واحد"
 
 #: includes/integrations/elementor/class-sar-elementor-widget.php:30
 msgid "Sar-Zar Price/Table"
-msgstr "قیمت/جدول سارزر"
+msgstr "قیمت/جدول زرینا"
 
 #: includes/integrations/elementor/class-sar-elementor-widget.php:96
 #: includes/woocommerce/class-sar-wc-product-fields.php:103
@@ -2041,7 +1986,7 @@ msgstr "تنظیمات اتصال ناقص است."
 
 #: includes/woocommerce/class-sar-wc-orders.php:80
 msgid "Sar-Zar pricing"
-msgstr "قیمت‌گذاری سارزر"
+msgstr "قیمت‌گذاری زرینا"
 
 #. translators: 1: weight in grams, 2: karat, 3: rate per gram, 4: gold value, 5: wage, 6: profit, 7: tax, 8: total, 9: date.
 #: includes/woocommerce/class-sar-wc-orders.php:84
@@ -2130,13 +2075,13 @@ msgstr "در حال بارگذاری…"
 
 #: includes/woocommerce/class-sar-wc-product-fields.php:128
 msgid "Automatic pricing is turned off in Sar-Zar → WooCommerce; this is only a preview."
-msgstr "قیمت‌گذاری خودکار در سارزر ← ووکامرس خاموش است؛ این فقط یک پیش‌نمایش است."
+msgstr "قیمت‌گذاری خودکار در زرینا ← ووکامرس خاموش است؛ این فقط یک پیش‌نمایش است."
 
 #. translators: %s: field label.
 #: includes/woocommerce/class-sar-wc-product-fields.php:193
 #, php-format
 msgid "Sar-Zar: %s"
-msgstr "سارزر: %s"
+msgstr "زرینا: %s"
 
 #: includes/woocommerce/class-sar-wc-product-fields.php:267
 msgid "Auto"
@@ -2154,20 +2099,20 @@ msgstr "%1$s گرم · %2$s عیار"
 
 #: includes/woocommerce/class-sar-wc-product-fields.php:284
 msgid "Recalculate with Sar-Zar"
-msgstr "محاسبهٔ دوباره با سارزر"
+msgstr "محاسبهٔ دوباره با زرینا"
 
 #. translators: %d: number of updated prices.
 #: includes/woocommerce/class-sar-wc-product-fields.php:323
 #, php-format
 msgid "Sar-Zar updated %d price."
 msgid_plural "Sar-Zar updated %d prices."
-msgstr[0] "سارزر %d قیمت را به‌روز کرد."
-msgstr[1] "سارزر %d قیمت را به‌روز کرد."
+msgstr[0] "زرینا %d قیمت را به‌روز کرد."
+msgstr[1] "زرینا %d قیمت را به‌روز کرد."
 
 #: includes/woocommerce/class-sar-wc-product-fields.php:333
 #: includes/woocommerce/class-sar-wc-product-fields.php:344
 msgid "Sar-Zar profit %"
-msgstr "درصد سود سارزر"
+msgstr "درصد سود زرینا"
 
 #: includes/woocommerce/class-sar-wc-product-fields.php:333
 #: includes/woocommerce/class-sar-wc-product-fields.php:346
@@ -2176,7 +2121,7 @@ msgstr "درصد سود برای محصولات این دسته‌بندی (جا
 
 #. translators: 1: processed products, 2: total products.
 #: includes/woocommerce/class-sar-wc-recalc.php:90
-#: assets/js/admin.js:689
+#: assets/js/admin.js:696
 #, php-format,js-format
 msgid "Recalculating… %1$d of %2$d products processed."
 msgstr "در حال محاسبهٔ دوباره… %1$d از %2$d محصول پردازش شد."
@@ -2217,7 +2162,7 @@ msgstr "محصولات"
 
 #: includes/woocommerce/class-sar-wc-settings.php:230
 msgid "Only products where Sar-Zar pricing is turned on"
-msgstr "فقط محصولاتی که قیمت‌گذاری سارزر برایشان روشن است"
+msgstr "فقط محصولاتی که قیمت‌گذاری زرینا برایشان روشن است"
 
 #: includes/woocommerce/class-sar-wc-settings.php:231
 msgid "All products with a weight (unless turned off per product)"
@@ -2259,9 +2204,18 @@ msgstr "فیلد وزن ووکامرس (تبدیل‌شده به گرم)"
 msgid "Custom meta key (grams)"
 msgstr "کلید متای سفارشی (گرم)"
 
+#: includes/woocommerce/class-sar-wc-settings.php:251
+msgid "Weight meta key"
+msgstr "کلید متای وزن"
+
 #: includes/woocommerce/class-sar-wc-settings.php:255
 msgid "Karat source"
 msgstr "منبع عیار"
+
+#: includes/woocommerce/class-sar-wc-settings.php:260
+#: includes/woocommerce/class-sar-wc-settings.php:269
+msgid "Default karat"
+msgstr "عیار پیش‌فرض"
 
 #: includes/woocommerce/class-sar-wc-settings.php:261
 msgid "Product attribute"
@@ -2270,6 +2224,14 @@ msgstr "ویژگی محصول"
 #: includes/woocommerce/class-sar-wc-settings.php:262
 msgid "Meta key"
 msgstr "کلید متا"
+
+#: includes/woocommerce/class-sar-wc-settings.php:265
+msgid "Karat attribute"
+msgstr "ویژگی عیار"
+
+#: includes/woocommerce/class-sar-wc-settings.php:266
+msgid "Karat meta key"
+msgstr "کلید متای عیار"
 
 #: includes/woocommerce/class-sar-wc-settings.php:267
 msgid "Values like 18, 21, 24, ۱۸ or 750 are understood."
@@ -2299,6 +2261,10 @@ msgstr "ویژگی اجرت"
 msgid "Wage meta key"
 msgstr "کلید متای اجرت"
 
+#: includes/woocommerce/class-sar-wc-settings.php:286
+msgid "Default wage %"
+msgstr "درصد اجرت پیش‌فرض"
+
 #: includes/woocommerce/class-sar-wc-settings.php:287
 msgid "wage = gold value × wage %"
 msgstr "اجرت = ارزش طلا × درصد اجرت"
@@ -2307,6 +2273,10 @@ msgstr "اجرت = ارزش طلا × درصد اجرت"
 msgid "Add profit"
 msgstr "افزودن سود"
 
+#: includes/woocommerce/class-sar-wc-settings.php:292
+msgid "Default profit %"
+msgstr "درصد سود پیش‌فرض"
+
 #: includes/woocommerce/class-sar-wc-settings.php:294
 msgid "profit = (gold value + wage) × profit %. Can be set per product or per product category."
 msgstr "سود = (ارزش طلا + اجرت) × درصد سود. برای هر محصول یا هر دسته‌بندی محصول قابل تنظیم است."
@@ -2314,6 +2284,10 @@ msgstr "سود = (ارزش طلا + اجرت) × درصد سود. برای هر 
 #: includes/woocommerce/class-sar-wc-settings.php:299
 msgid "Add tax"
 msgstr "افزودن مالیات"
+
+#: includes/woocommerce/class-sar-wc-settings.php:299
+msgid "Tax %"
+msgstr "درصد مالیات"
 
 #: includes/woocommerce/class-sar-wc-settings.php:301
 msgid "tax = (wage + profit) × tax % (Iranian gold union formula)."
@@ -2333,7 +2307,7 @@ msgstr "کلید متای موارد اضافی"
 
 #: includes/woocommerce/class-sar-wc-settings.php:308
 msgid "The per-product \"extra amount\" field of the Sar-Zar panel is always added."
-msgstr "فیلد «مبلغ اضافی» هر محصول در پنل سارزر همیشه افزوده می‌شود."
+msgstr "فیلد «مبلغ اضافی» هر محصول در پنل زرینا همیشه افزوده می‌شود."
 
 #: includes/woocommerce/class-sar-wc-settings.php:312
 msgid "Rounding"
@@ -2414,160 +2388,160 @@ msgstr "همهٔ محصولات موردنظر وزن دارند."
 msgid "Request failed."
 msgstr "درخواست ناموفق بود."
 
-#: assets/js/admin.js:131
-#: assets/js/admin.js:140
+#: assets/js/admin.js:138
+#: assets/js/admin.js:147
 msgid "Show raw JSON"
 msgstr "نمایش JSON خام"
 
-#: assets/js/admin.js:140
+#: assets/js/admin.js:147
 msgid "Hide raw JSON"
 msgstr "پنهان کردن JSON خام"
 
-#: assets/js/admin.js:188
+#: assets/js/admin.js:195
 msgid "Comma separated values"
 msgstr "مقادیر جداشده با ویرگول"
 
-#: assets/js/admin.js:199
+#: assets/js/admin.js:206
 msgid "Or type the arguments as JSON (overrides the fields above)"
 msgstr "یا آرگومان‌ها را به‌صورت JSON بنویسید (جایگزین فیلدهای بالا می‌شود)"
 
-#: assets/js/admin.js:201
+#: assets/js/admin.js:208
 msgid "Run tool"
 msgstr "اجرای ابزار"
 
-#: assets/js/admin.js:244
-#: assets/js/admin.js:503
-#: assets/js/admin.js:549
+#: assets/js/admin.js:251
+#: assets/js/admin.js:510
+#: assets/js/admin.js:556
 msgid "Running…"
 msgstr "در حال اجرا…"
 
 #. translators: %d: milliseconds.
-#: assets/js/admin.js:249
+#: assets/js/admin.js:256
 #, js-format
 msgid "Answered in %d ms. Click a value to copy its path."
 msgstr "پاسخ در %d میلی‌ثانیه دریافت شد. برای کپی مسیر هر مقدار، روی آن کلیک کنید."
 
-#: assets/js/admin.js:250
+#: assets/js/admin.js:257
 msgid "Selected path"
 msgstr "مسیر انتخاب‌شده"
 
-#: assets/js/admin.js:289
+#: assets/js/admin.js:296
 msgid "Loading tools…"
 msgstr "در حال بارگذاری ابزارها…"
 
 #. translators: %d: number of tools.
-#: assets/js/admin.js:294
+#: assets/js/admin.js:301
 #, js-format
 msgid "%d tools"
 msgstr "%d ابزار"
 
-#: assets/js/admin.js:297
+#: assets/js/admin.js:304
 msgid "Refresh list"
 msgstr "به‌روزرسانی فهرست"
 
-#: assets/js/admin.js:315
+#: assets/js/admin.js:322
 msgid "Try this tool"
 msgstr "امتحان این ابزار"
 
-#: assets/js/admin.js:324
+#: assets/js/admin.js:331
 msgid "Input schema"
 msgstr "طرح ورودی"
 
-#: assets/js/admin.js:347
+#: assets/js/admin.js:354
 msgid "Testing…"
 msgstr "در حال آزمایش…"
 
 #. translators: 1: server name, 2: protocol version, 3: number of tools.
-#: assets/js/admin.js:353
+#: assets/js/admin.js:360
 #, js-format
 msgid "Connected to %1$s (protocol %2$s). %3$d tools available."
 msgstr "به %1$s (پروتکل %2$s) متصل شد. %3$d ابزار در دسترس است."
 
-#: assets/js/admin.js:355
+#: assets/js/admin.js:362
 msgid "Server instructions"
 msgstr "دستورالعمل‌های سرور"
 
-#: assets/js/admin.js:499
+#: assets/js/admin.js:506
 msgid "Choose a connection and a tool first."
 msgstr "ابتدا یک اتصال و یک ابزار انتخاب کنید."
 
-#: assets/js/admin.js:507
+#: assets/js/admin.js:514
 msgid "Click a value to put its path into the selected path field (the value path by default)."
 msgstr "روی یک مقدار کلیک کنید تا مسیر آن در فیلد مسیر انتخاب‌شده قرار گیرد (به‌طور پیش‌فرض مسیر مقدار)."
 
 #. translators: %s: formatted price.
-#: assets/js/admin.js:559
+#: assets/js/admin.js:566
 #, js-format
 msgid "Value: %s"
 msgstr "مقدار: %s"
 
 #. translators: %s: unit.
-#: assets/js/admin.js:561
+#: assets/js/admin.js:568
 #, js-format
 msgid "Detected unit: %s"
 msgstr "واحد تشخیص داده‌شده: %s"
 
 #. translators: %s: date.
-#: assets/js/admin.js:565
+#: assets/js/admin.js:572
 #, js-format
 msgid "Market time: %s"
 msgstr "زمان بازار: %s"
 
 #. translators: %s: percent.
-#: assets/js/admin.js:569
+#: assets/js/admin.js:576
 #, js-format
 msgid "Change: %s%%"
 msgstr "تغییر: %s%%"
 
-#: assets/js/admin.js:597
+#: assets/js/admin.js:604
 msgid "Choose a connection and type at least 2 characters."
 msgstr "یک اتصال انتخاب کنید و دست‌کم ۲ نویسه بنویسید."
 
-#: assets/js/admin.js:601
+#: assets/js/admin.js:608
 msgid "Searching…"
 msgstr "در حال جست‌وجو…"
 
-#: assets/js/admin.js:610
+#: assets/js/admin.js:617
 msgid "Click a value to copy it."
 msgstr "برای کپی، روی یک مقدار کلیک کنید."
 
-#: assets/js/admin.js:638
+#: assets/js/admin.js:645
 msgid "Fetching…"
 msgstr "در حال دریافت…"
 
 #. translators: 1: updated feeds, 2: failed feeds.
-#: assets/js/admin.js:658
+#: assets/js/admin.js:665
 #, js-format
 msgid "%1$d updated, %2$d failed. Reloading…"
 msgstr "%1$d به‌روز شد، %2$d ناموفق. در حال بارگذاری دوباره…"
 
 #. translators: 1: updated products, 2: skipped products.
-#: assets/js/admin.js:692
+#: assets/js/admin.js:699
 #, js-format
 msgid "Done: %1$d products updated, %2$d skipped."
 msgstr "انجام شد: %1$d محصول به‌روز شد، %2$d مورد رد شد."
 
-#: assets/js/admin.js:710
+#: assets/js/admin.js:717
 msgid "Product"
 msgstr "محصول"
 
-#: assets/js/admin.js:710
+#: assets/js/admin.js:717
 msgid "Current price"
 msgstr "قیمت فعلی"
 
-#: assets/js/admin.js:710
+#: assets/js/admin.js:717
 msgid "New price"
 msgstr "قیمت جدید"
 
-#: assets/js/admin.js:715
+#: assets/js/admin.js:722
 msgid "skipped (no weight or rate)"
 msgstr "رد شد (بدون وزن یا نرخ)"
 
-#: assets/js/admin.js:722
+#: assets/js/admin.js:729
 msgid "Recalculation started in the background."
 msgstr "محاسبهٔ دوباره در پس‌زمینه آغاز شد."
 
-#: assets/js/admin.js:757
+#: assets/js/admin.js:764
 msgid "Copied!"
 msgstr "کپی شد!"
 
@@ -2586,12 +2560,12 @@ msgstr "تنظیمات جدول"
 #: blocks/price/block.json
 msgctxt "block title"
 msgid "Sar-Zar Price"
-msgstr "قیمت سارزر"
+msgstr "قیمت زرینا"
 
 #: blocks/price/block.json
 msgctxt "block description"
 msgid "A live gold, coin or currency price from Sar-Zar."
-msgstr "قیمت لحظه‌ای طلا، سکه یا ارز از سارزر."
+msgstr "قیمت لحظه‌ای طلا، سکه یا ارز از زرینا."
 
 #: blocks/price/block.json
 #: blocks/table/block.json
@@ -2613,12 +2587,12 @@ msgstr "تومان"
 #: blocks/table/block.json
 msgctxt "block title"
 msgid "Sar-Zar Table"
-msgstr "جدول سارزر"
+msgstr "جدول زرینا"
 
 #: blocks/table/block.json
 msgctxt "block description"
 msgid "A table of live gold, coin and currency prices from Sar-Zar."
-msgstr "جدولی از قیمت‌های لحظه‌ای طلا، سکه و ارز از سارزر."
+msgstr "جدولی از قیمت‌های لحظه‌ای طلا، سکه و ارز از زرینا."
 
 #: blocks/table/block.json
 msgctxt "block keyword"

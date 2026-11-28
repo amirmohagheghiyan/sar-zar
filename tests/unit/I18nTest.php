@@ -60,7 +60,7 @@ class I18nTest extends Sar_Test_Case {
 	 */
 	public function test_plugin_header_translations() {
 		$po = Sar_Test_Po_Parser::parse( SAR_ZAR_DIR . 'languages/sar-zar-fa_IR.po' );
-		$this->assertSame( 'سارزر – قیمت لحظه‌ای طلا با MCP برای ووکامرس', $po[ "\x04Sar-Zar – Live Gold Prices via MCP for WooCommerce" ]['strings'][0] );
+		$this->assertSame( 'زرینا – قیمت لحظه‌ای طلا با MCP برای ووکامرس', $po[ "\x04Sar-Zar – Live Gold Prices via MCP for WooCommerce" ]['strings'][0] );
 		$this->assertSame( 'ساردیناوب', $po[ "\x04sardinaweb" ]['strings'][0] );
 	}
 
