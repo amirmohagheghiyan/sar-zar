@@ -295,6 +295,13 @@ class Sar_Fetcher {
 			}
 		}
 
+		/**
+		 * Fires after every fetch run (also when nothing changed), e.g. to refresh the static snapshot.
+		 *
+		 * @param array $report Per-feed report.
+		 */
+		do_action( 'sar_zar/fetch_completed', $report );
+
 		return $report;
 	}
 

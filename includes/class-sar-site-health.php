@@ -52,6 +52,10 @@ class Sar_Site_Health {
 			'label' => __( 'Sar-Zar connections are reachable', 'sar-zar' ),
 			'test'  => array( $this, 'test_connections' ),
 		);
+		$tests['direct']['sar_zar_snapshot']    = array(
+			'label' => __( 'Sar-Zar static price file is writable', 'sar-zar' ),
+			'test'  => array( $this, 'test_snapshot' ),
+		);
 		$tests['direct']['sar_zar_cron']        = array(
 			'label' => __( 'Sar-Zar scheduled fetching is running', 'sar-zar' ),
 			'test'  => array( $this, 'test_cron' ),
@@ -139,6 +143,18 @@ class Sar_Site_Health {
 			$text .= ' ' . __( 'Neither libsodium nor OpenSSL is available, so tokens are stored only encoded, not encrypted.', 'sar-zar' );
 		}
 		return $this->result( 'sar_zar_connections', 'recommended', __( 'A Sar-Zar connection has problems', 'sar-zar' ), trim( $text ) );
+	}
+
+	/**
+	 * Static snapshot writable.
+	 *
+	 * @return array<string,mixed>
+	 */
+	public function test_snapshot() {
+		if ( Sar_Snapshot::has_failed() ) {
+			return $this->result( 'sar_zar_snapshot', 'recommended', __( 'Sar-Zar cannot write its static price file', 'sar-zar' ), __( 'The folder wp-content/uploads/sar-zar is not writable, so live prices are loaded through the REST API, which starts WordPress on every refresh. Make the uploads folder writable to reduce server load.', 'sar-zar' ) );
+		}
+		return $this->result( 'sar_zar_snapshot', 'good', __( 'Sar-Zar static price file is writable', 'sar-zar' ), __( 'Live prices are served from a static file without starting WordPress.', 'sar-zar' ) );
 	}
 
 	/**

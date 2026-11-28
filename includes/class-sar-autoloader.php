@@ -35,6 +35,8 @@ final class Sar_Autoloader {
 		'Sar_Fetcher'           => 'class-sar-fetcher.php',
 		'Sar_Validator'         => 'class-sar-validator.php',
 		'Sar_Store'             => 'class-sar-store.php',
+		'Sar_Snapshot'          => 'class-sar-snapshot.php',
+		'Sar_Cache_Purge'       => 'class-sar-cache-purge.php',
 		'Sar_Cron'              => 'class-sar-cron.php',
 		'Sar_Format'            => 'class-sar-format.php',
 		'Sar_Jalali'            => 'class-sar-jalali.php',

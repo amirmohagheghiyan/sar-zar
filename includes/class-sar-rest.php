@@ -251,16 +251,47 @@ class Sar_Rest {
 	 * @return array<string,mixed>|null
 	 */
 	private function public_reading( $key ) {
-		$reading = $this->plugin->store()->reading( $key );
-		if ( null === $reading ) {
-			return null;
+		return $this->plugin->snapshot()->reading( $key );
+	}
+
+	/**
+	 * Normalises an entity tag for comparison: drops the weak prefix, quotes and
+	 * compression suffixes that proxies append (nginx "-gzip", "-br" …).
+	 *
+	 * @param string $etag Entity tag.
+	 * @return string
+	 */
+	public static function normalize_etag( $etag ) {
+		$etag = trim( (string) $etag );
+		if ( 0 === stripos( $etag, 'W/' ) ) {
+			$etag = substr( $etag, 2 );
 		}
-		$feed                = $this->plugin->feeds()->get( $key );
-		$reading['label']    = $this->plugin->feeds()->label( $key );
-		$reading['kind']     = $feed ? (string) $feed['kind'] : 'currency';
-		$reading['decimals'] = $feed ? (int) $feed['decimals'] : 0;
-		$reading['fresh']    = Sar_Render::is_fresh( array( $key ) );
-		return $reading;
+		$etag = trim( $etag, " \t\"" );
+		return (string) preg_replace( '/-(gzip|br|zstd|deflate)$/i', '', $etag );
+	}
+
+	/**
+	 * Whether an If-None-Match header matches an entity tag.
+	 *
+	 * @param string $header If-None-Match value (may be a list or "*").
+	 * @param string $etag   Current entity tag.
+	 * @return bool
+	 */
+	public static function etag_matches( $header, $etag ) {
+		$header = trim( (string) $header );
+		if ( '' === $header ) {
+			return false;
+		}
+		if ( '*' === $header ) {
+			return true;
+		}
+		$want = self::normalize_etag( $etag );
+		foreach ( explode( ',', $header ) as $candidate ) {
+			if ( self::normalize_etag( $candidate ) === $want ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**
@@ -268,18 +299,18 @@ class Sar_Rest {
 	 *
 	 * @param WP_REST_Request     $request Request.
 	 * @param array<string,mixed> $payload Payload.
-	 * @param int                 $max_age Max-age seconds.
+	 * @param int                 $interval Feed interval in seconds.
 	 * @return WP_REST_Response
 	 */
-	private function cached_response( WP_REST_Request $request, array $payload, $max_age ) {
-		$etag = '"' . md5( (string) wp_json_encode( $payload ) ) . '"';
-		$hdrs = array(
+	private function cached_response( WP_REST_Request $request, array $payload, $interval ) {
+		$interval = max( Sar_Feeds::MIN_INTERVAL, (int) $interval );
+		$etag     = '"' . md5( (string) wp_json_encode( $payload ) ) . '"';
+		$hdrs     = array(
 			'ETag'          => $etag,
-			'Cache-Control' => 'public, max-age=' . (int) $max_age,
+			'Cache-Control' => 'public, max-age=' . min( $interval, 60 ) . ', stale-while-revalidate=' . $interval,
 			'Vary'          => 'Accept-Encoding',
 		);
-		$if   = (string) $request->get_header( 'if_none_match' );
-		if ( '' !== $if && trim( $if ) === $etag ) {
+		if ( self::etag_matches( (string) $request->get_header( 'if_none_match' ), $etag ) ) {
 			$response = new WP_REST_Response( null, 304 );
 		} else {
 			$response = new WP_REST_Response( $payload, 200 );
@@ -301,23 +332,8 @@ class Sar_Rest {
 		$keys = array_slice( $keys, 0, 30 );
 		$this->plugin->fetcher()->maybe_refresh_async( $keys );
 
-		$prices   = array();
-		$interval = 0;
-		foreach ( $keys as $key ) {
-			$feed = $this->plugin->feeds()->get( $key );
-			if ( ! $feed || empty( $feed['enabled'] ) ) {
-				continue;
-			}
-			$interval       = 0 === $interval ? (int) $feed['interval'] : min( $interval, (int) $feed['interval'] );
-			$prices[ $key ] = $this->public_reading( $key );
-		}
-		$interval = max( Sar_Feeds::MIN_INTERVAL, $interval ? $interval : 60 );
-		$payload  = array(
-			'prices'   => $prices,
-			'interval' => $interval,
-			'unit'     => 'toman',
-		);
-		return $this->cached_response( $request, $payload, min( 30, $interval ) );
+		$payload = $this->plugin->snapshot()->payload( $keys );
+		return $this->cached_response( $request, $payload, (int) $payload['interval'] );
 	}
 
 	/**
@@ -337,7 +353,7 @@ class Sar_Rest {
 		if ( null === $reading ) {
 			return new WP_Error( 'sar_zar_no_value', __( 'This feed has no value yet.', 'sar-zar' ), array( 'status' => 404 ) );
 		}
-		return $this->cached_response( $request, $reading, min( 30, (int) $feed['interval'] ) );
+		return $this->cached_response( $request, $reading, (int) $feed['interval'] );
 	}
 
 	/**

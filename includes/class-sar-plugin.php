@@ -140,6 +140,21 @@ final class Sar_Plugin {
 	}
 
 	/**
+	 * Static price snapshot.
+	 *
+	 * @return Sar_Snapshot
+	 */
+	public function snapshot() {
+		$self = $this;
+		return $this->service(
+			'snapshot',
+			static function () use ( $self ) {
+				return new Sar_Snapshot( $self );
+			}
+		);
+	}
+
+	/**
 	 * Fetcher.
 	 *
 	 * @return Sar_Fetcher
@@ -169,6 +184,7 @@ final class Sar_Plugin {
 		Sar_Installer::maybe_upgrade();
 
 		( new Sar_Cron() )->register();
+		$this->snapshot()->register();
 		( new Sar_Rest( $this ) )->register();
 		( new Sar_Shortcodes() )->register();
 		( new Sar_Assets() )->register();
