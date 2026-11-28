@@ -5,7 +5,7 @@ Tags: gold price, woocommerce, mcp, toman, iran
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,10 +114,16 @@ It is encrypted with libsodium using a key derived from your WordPress salts, sh
 
 == Changelog ==
 
+= 0.2.0 – 2026-11-28 =
+* WooCommerce pricing by weight, karat, wage, profit and tax, with rounding, stored and live modes, order breakdown and recalculation batches.
+
 = 0.1.0 – 2026-11-28 =
 * First release: Streamable HTTP MCP client, connections with presets, price feeds with mapping and fallbacks, fetching with freshness and sanity checks, shortcodes, REST API, live updater, Persian translation.
 
 == Upgrade Notice ==
+
+= 0.2.0 =
+Adds WooCommerce pricing (off until enabled).
 
 = 0.1.0 =
 First release.

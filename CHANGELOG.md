@@ -4,6 +4,15 @@ All notable changes to Sar-Zar are documented here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-28
+
+### Added
+- WooCommerce pricing: weight × live gold rate with optional wage, profit (per product, per category or default), tax and fixed extras, following the Iranian gold union formula.
+- Rounding to any step (up, down or nearest) and store currency awareness (IRT, IRR, thousand Toman, thousand Rial).
+- Stored mode with Action Scheduler batches and a change threshold; live mode for price getters; simple and variable products.
+- A per-product Sar-Zar panel with a live breakdown preview, category profit, a missing-weight report, a list column and the "Recalculate with Sar-Zar" bulk action.
+- Order item breakdown, optional cart price lock, HPOS compatibility.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added
@@ -20,5 +29,6 @@ All notable changes to Sar-Zar are documented here. The format follows [Keep a C
 - Persian digits, Persian thousands separator and a pure-PHP/JS Jalali calendar.
 - Complete fa_IR translation.
 
-[Unreleased]: https://github.com/amirmohagheghiyan/sar-zar/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/amirmohagheghiyan/sar-zar/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/amirmohagheghiyan/sar-zar/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/amirmohagheghiyan/sar-zar/releases/tag/v0.1.0
