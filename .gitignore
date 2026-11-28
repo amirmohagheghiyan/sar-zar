@@ -17,3 +17,4 @@ Thumbs.db
 /.vscode/
 /composer.lock
 /.impeccable/
+/tests/e2e/output-run.log
