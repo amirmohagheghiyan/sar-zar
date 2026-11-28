@@ -5,7 +5,7 @@ Tags: gold price, woocommerce, mcp, toman, iran
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,6 +114,9 @@ It is encrypted with libsodium using a key derived from your WordPress salts, sh
 
 == Changelog ==
 
+= 1.0.0 – 2026-11-28 =
+* First stable release: Persian name زرینا, mcpfarsi API key message, all tests green, Plugin Check clean.
+
 = 0.3.0 – 2026-11-28 =
 * Gutenberg blocks, Elementor widget and dynamic tag, classic widget, WP-CLI commands, Site Health tests, settings export/import.
 
@@ -124,6 +127,9 @@ It is encrypted with libsodium using a key derived from your WordPress salts, sh
 * First release: Streamable HTTP MCP client, connections with presets, price feeds with mapping and fallbacks, fetching with freshness and sanity checks, shortcodes, REST API, live updater, Persian translation.
 
 == Upgrade Notice ==
+
+= 1.0.0 =
+First stable release. Recommended for all sites.
 
 = 0.3.0 =
 Adds blocks, Elementor integration, WP-CLI and Site Health.

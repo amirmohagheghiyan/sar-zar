@@ -4,6 +4,19 @@ All notable changes to Sar-Zar are documented here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-11-28
+
+### Changed
+- The Persian display name is now «زرینا». The slug, text domain and English name are unchanged.
+- Bundled translations load with `load_textdomain()`. Language packs from translate.wordpress.org take precedence.
+- The live updater sends same-origin credentials. Chart labels follow the digit setting.
+
+### Added
+- A clear message and a dashboard link when the mcpfarsi router rejects a missing or wrong API key (HTTP 401).
+- An optional live test for the mcpfarsi router (`SAR_ZAR_TEST_MCPFARSI_KEY`).
+- README screenshots.
+- A WordPress Playground end-to-end suite (55 checks) and a saved Plugin Check result (0 errors, 0 warnings).
+
 ## [0.3.0] - 2026-11-28
 
 ### Added
@@ -42,7 +55,8 @@ All notable changes to Sar-Zar are documented here. The format follows [Keep a C
 - Persian digits, Persian thousands separator and a pure-PHP/JS Jalali calendar.
 - Complete fa_IR translation.
 
-[Unreleased]: https://github.com/amirmohagheghiyan/sar-zar/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/amirmohagheghiyan/sar-zar/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/amirmohagheghiyan/sar-zar/compare/v0.3.0...v1.0.0
 [0.3.0]: https://github.com/amirmohagheghiyan/sar-zar/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/amirmohagheghiyan/sar-zar/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/amirmohagheghiyan/sar-zar/releases/tag/v0.1.0
