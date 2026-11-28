@@ -82,8 +82,6 @@ class Sar_Admin_Pages {
 			'fetch_paused'       => array( 'warning', __( 'Fetching is paused. The last values stay visible on the site.', 'sar-zar' ) ),
 			'import_done'        => array( 'success', __( 'Settings imported. Tokens are not part of exports, so enter them again on the Connections tab.', 'sar-zar' ) ),
 			'import_invalid'     => array( 'error', __( 'The file is not a valid Sar-Zar export.', 'sar-zar' ) ),
-			'navasan_done'       => array( 'success', __( 'Settings imported from the Navasan plugin. Please review the WooCommerce tab.', 'sar-zar' ) ),
-			'navasan_none'       => array( 'warning', __( 'No Navasan plugin settings were found on this site.', 'sar-zar' ) ),
 			'log_cleared'        => array( 'success', __( 'Log cleared.', 'sar-zar' ) ),
 		);
 		if ( 'error' === $code ) {
@@ -448,6 +446,10 @@ class Sar_Admin_Pages {
 			echo '<td>' . $chip; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- chip() escapes.
 			if ( ! empty( $status['error'] ) && empty( $status['ok'] ) ) {
 				echo '<br /><small>' . esc_html( (string) $status['error'] ) . '</small>';
+				$help = Sar_Mcp_Exception::AUTH === $status['kind'] ? $conns->auth_help_url( $id ) : '';
+				if ( '' !== $help ) {
+					echo '<br /><a href="' . esc_url( $help ) . '" target="_blank" rel="noopener">' . esc_html__( 'Open the mcpfarsi.ir dashboard', 'sar-zar' ) . '</a>';
+				}
 			}
 			if ( ! empty( $status['time'] ) ) {
 				echo '<br /><small>' . esc_html( Sar_Format::date( (int) $status['time'], 'relative' ) ) . '</small>';
@@ -1102,21 +1104,6 @@ class Sar_Admin_Pages {
 		echo '<p><label for="sar-import-file">' . esc_html__( 'Import file', 'sar-zar' ) . '</label><br /><input type="file" id="sar-import-file" name="file" accept=".json,application/json" /></p>';
 		echo '<p><label for="sar-import-json">' . esc_html__( 'or paste JSON', 'sar-zar' ) . '</label><br /><textarea id="sar-import-json" name="json" rows="4" class="large-text code" dir="ltr"></textarea></p>';
 		echo '<p><button type="submit" class="button">' . esc_html__( 'Import', 'sar-zar' ) . '</button></p></form></section>';
-
-		echo '<section class="sar-card"><h2>' . esc_html__( 'Import from the Navasan plugin', 'sar-zar' ) . '</h2>';
-		$found = Sar_Importer::navasan_preview();
-		if ( empty( $found ) ) {
-			echo '<p>' . esc_html__( 'No settings of the "Navasan-API plugin for WordPress" were found on this site.', 'sar-zar' ) . '</p>';
-		} else {
-			echo '<p>' . esc_html__( 'These settings were found and can be copied to Sar-Zar:', 'sar-zar' ) . '</p><ul class="ul-disc">';
-			foreach ( $found as $label => $value ) {
-				echo '<li>' . esc_html( $label . ': ' . $value ) . '</li>';
-			}
-			echo '</ul>';
-			$this->form_open( 'sar_zar_import_navasan' );
-			echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Import these settings', 'sar-zar' ) . '</button></p></form>';
-		}
-		echo '</section>';
 
 		$s = Sar_Settings::all();
 		echo '<section class="sar-card"><h2>' . esc_html__( 'Uninstall', 'sar-zar' ) . '</h2>';

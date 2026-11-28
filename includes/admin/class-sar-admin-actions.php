@@ -47,7 +47,6 @@ class Sar_Admin_Actions {
 			'sar_zar_quick_start'       => array( 'quick_start', 'manage_options' ),
 			'sar_zar_export'            => array( 'export', 'manage_options' ),
 			'sar_zar_import'            => array( 'import', 'manage_options' ),
-			'sar_zar_import_navasan'    => array( 'import_navasan', 'manage_options' ),
 			'sar_zar_clear_log'         => array( 'clear_log', 'manage_options' ),
 		);
 	}
@@ -318,16 +317,6 @@ class Sar_Admin_Actions {
 		}
 		Sar_Importer::import( $this->plugin, $data );
 		$this->back( 'tools', 'import_done' );
-	}
-
-	/**
-	 * Imports settings from the Navasan plugin.
-	 *
-	 * @return void
-	 */
-	public function import_navasan() {
-		$count = Sar_Importer::import_navasan();
-		$this->back( 'tools', $count > 0 ? 'navasan_done' : 'navasan_none' );
 	}
 
 	/**
