@@ -32,7 +32,7 @@ What it does:
    - disables the primary connection and checks that the Arzbin fallback is used;
    - logs in as admin and verifies that every Sar-Zar admin tab, the Plugins screen (name, description, links) and the feed editor show **no English string** from the plugin's `.pot`;
    - greps every admin page, REST response, log and CLI output for the token;
-   - stops the server and runs `wp sar-zar status|fetch|tools|test|call|recalc --dry-run` and `wp plugin check sar-zar` inside Playground.
+   - stops the server and runs `wp sar-zar status|fetch|tools|test|call|recalc --dry-run` and `wp plugin check sar-zar` inside Playground. Playground has no `flock()`, so the runner removes `LOCK_EX` from the PHPCS copy bundled with Plugin Check **inside the disposable test site only**.
 5. Writes `tests/e2e/output/report.json` plus the captured HTML and CLI output (git-ignored).
 
 The exit code is 0 only when every check passes.

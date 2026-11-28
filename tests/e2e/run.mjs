@@ -8,7 +8,7 @@
  * translated → no secret leaks → (server stopped) WP-CLI commands + Plugin Check.
  */
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -46,12 +46,41 @@ function check( name, ok, detail = '' ) {
 	console.log( ( ok ? 'PASS ' : 'FAIL ' ) + name + ( detail && ! ok ? ' — ' + String( detail ).slice( 0, 300 ) : '' ) );
 }
 
+// Quote an argument for the shell (paths contain spaces and non-ASCII characters).
+function q( arg ) {
+	return /^[A-Za-z0-9_./:=@-]+$/.test( arg ) ? arg : '"' + String( arg ).replace( /"/g, '\\"' ) + '"';
+}
+
+// "--mount-dir host vfs" avoids the colon in Windows drive letters.
 function mounts() {
 	return [
-		'--mount-before-install', `${ SITE }:/wordpress`,
-		'--mount', `${ join( ROOT, 'build/sar-zar' ) }:/wordpress/wp-content/plugins/sar-zar`,
-		'--mount', `${ join( E2E, 'sar-zar-e2e.php' ) }:/wordpress/wp-content/mu-plugins/sar-zar-e2e.php`,
+		'--mount-dir-before-install', SITE, '/wordpress',
+		'--mount-dir', join( ROOT, 'build/sar-zar' ), '/wordpress/wp-content/plugins/sar-zar',
 	];
+}
+
+// The helper is copied (not mounted) into the persistent site as a must-use plugin.
+function installHelper() {
+	const dir = join( SITE, 'wp-content/mu-plugins' );
+	if ( existsSync( join( SITE, 'wp-content' ) ) ) {
+		mkdirSync( dir, { recursive: true } );
+		copyFileSync( join( E2E, 'sar-zar-e2e.php' ), join( dir, 'sar-zar-e2e.php' ) );
+	}
+}
+
+// Stops whatever still listens on the port (npx spawns grandchildren that survive kill()).
+function freePort() {
+	if ( 'win32' === process.platform ) {
+		const out = spawnSync( 'netstat', [ '-ano' ], { encoding: 'utf8' } ).stdout || '';
+		for ( const line of out.split( /\r?\n/ ) ) {
+			const m = line.match( new RegExp( ':' + PORT + '\\s.*LISTENING\\s+(\\d+)' ) );
+			if ( m ) {
+				spawnSync( 'taskkill', [ '/PID', m[ 1 ], '/T', '/F' ] );
+			}
+		}
+	} else {
+		spawnSync( 'sh', [ '-c', `lsof -ti tcp:${ PORT } | xargs -r kill -9` ] );
+	}
 }
 
 function sleep( ms ) {
@@ -126,6 +155,7 @@ async function main() {
 		throw new Error( 'build failed' );
 	}
 
+	freePort();
 	const fresh = ! existsSync( join( SITE, 'wp-config.php' ) );
 	const args = [
 		...CLI, 'server', '--port', String( PORT ), '--php', process.env.SAR_ZAR_E2E_PHP || '8.3',
@@ -138,7 +168,8 @@ async function main() {
 		args.push( '--blueprint', join( E2E, 'blueprint.json' ) );
 	}
 	console.log( 'Starting Playground…' );
-	const server = spawn( 'npx', args, { cwd: ROOT, shell: true, stdio: [ 'ignore', 'pipe', 'pipe' ] } );
+	installHelper();
+	const server = spawn( 'npx', args.map( q ), { cwd: ROOT, shell: true, stdio: [ 'ignore', 'pipe', 'pipe' ] } );
 	let log = '';
 	server.stdout.on( 'data', ( d ) => ( log += d ) );
 	server.stderr.on( 'data', ( d ) => ( log += d ) );
@@ -148,6 +179,7 @@ async function main() {
 		if ( Date.now() > deadline ) {
 			throw new Error( 'Playground did not start:\n' + log.slice( -3000 ) );
 		}
+		installHelper();
 		try {
 			const res = await fetch( BASE + '/wp-json/' );
 			if ( res.ok && /Ready!|listening|127\.0\.0\.1/.test( log ) ) {
@@ -164,7 +196,7 @@ async function main() {
 		await run();
 	} finally {
 		server.kill();
-		spawnSync( 'taskkill', [ '/pid', String( server.pid ), '/T', '/F' ], { shell: true } );
+		freePort();
 		writeFileSync( join( OUT, 'server.log' ), log );
 	}
 	await cliChecks();
@@ -281,13 +313,23 @@ function playgroundPhp( phpArgs ) {
 	const r = spawnSync(
 		'npx',
 		[ ...CLI, 'php', '--wordpress-install-mode', 'install-from-existing-files', ...mounts(),
-			'--mount', `${ join( ROOT, 'vendor' ) }:/tmp/vendor`, ...phpArgs ],
+			'--mount-dir', join( ROOT, 'vendor' ), '/tmp/vendor', '--', ...phpArgs ].map( q ),
 		{ cwd: ROOT, shell: true, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, timeout: 15 * 60 * 1000 }
 	);
 	return ( r.stdout || '' ) + ( r.stderr || '' );
 }
 
+// Playground's WASM filesystem has no flock(); the PHPCS copy bundled with Plugin Check writes
+// its temporary reports with LOCK_EX. Patch the disposable test site's copy only.
+function patchPluginCheckForWasm() {
+	const file = join( SITE, 'wp-content/plugins/plugin-check/vendor/squizlabs/php_codesniffer/src/Reporter.php' );
+	if ( existsSync( file ) ) {
+		writeFileSync( file, readFileSync( file, 'utf8' ).split( '(FILE_APPEND | LOCK_EX)' ).join( 'FILE_APPEND' ) );
+	}
+}
+
 async function cliChecks() {
+	patchPluginCheckForWasm();
 	const wp = ( cmd ) => playgroundPhp( [ '/tmp/vendor/wp-cli/wp-cli/php/boot-fs.php', '--path=/wordpress', ...cmd ] );
 	const status = wp( [ 'sar-zar', 'status' ] );
 	writeFileSync( join( OUT, 'cli-status.txt' ), status );
@@ -298,7 +340,7 @@ async function cliChecks() {
 	check( 'wp sar-zar tools cafebazaar', /get_quotes/.test( tools ), tools.slice( -500 ) );
 	const test = wp( [ 'sar-zar', 'test', 'arzbin' ] );
 	check( 'wp sar-zar test arzbin', /Arzbin|ارزبین|Success|موفق/i.test( test ), test.slice( -500 ) );
-	const call = wp( [ 'sar-zar', 'call', 'cafebazaar', 'get_quotes', `--args='{"symbols":["geram18"]}'` ] );
+	const call = wp( [ 'sar-zar', 'call', 'cafebazaar', 'get_quotes', '--args={"symbols":["geram18"]}' ] );
 	check( 'wp sar-zar call', /geram18/.test( call ), call.slice( -500 ) );
 	const recalc = wp( [ 'sar-zar', 'recalc', '--dry-run' ] );
 	check( 'wp sar-zar recalc --dry-run', /Sar-Zar test ring|1.22|id/.test( recalc ), recalc.slice( -500 ) );
@@ -319,9 +361,10 @@ async function cliChecks() {
 	}
 	const errors = items.filter( ( i ) => 'ERROR' === i.type );
 	const warnings = items.filter( ( i ) => 'WARNING' === i.type );
-	check( 'Plugin Check ran', /FILE:|Checks complete|Success|\[\]/.test( pc ) || items.length >= 0, pc.slice( -300 ) );
-	check( 'Plugin Check: 0 errors', 0 === errors.length, JSON.stringify( errors.slice( 0, 5 ) ) );
-	check( 'Plugin Check: 0 warnings', 0 === warnings.length, JSON.stringify( warnings.slice( 0, 5 ) ) );
+	const ran = /Checks complete|FILE:/.test( pc );
+	check( 'Plugin Check ran', ran, pc.slice( -600 ) );
+	check( 'Plugin Check: 0 errors', ran && 0 === errors.length, JSON.stringify( errors.slice( 0, 5 ) ) );
+	check( 'Plugin Check: 0 warnings', ran && 0 === warnings.length, JSON.stringify( warnings.slice( 0, 5 ) ) );
 }
 
 main().catch( ( e ) => {

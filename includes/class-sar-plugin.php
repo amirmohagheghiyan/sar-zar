@@ -204,7 +204,12 @@ final class Sar_Plugin {
 	 * @return void
 	 */
 	public function load_textdomain() {
-		load_plugin_textdomain( 'sar-zar', false, dirname( SAR_ZAR_BASENAME ) . '/languages' );
+		$locale  = determine_locale();
+		$bundled = SAR_ZAR_DIR . 'languages/sar-zar-' . $locale . '.mo';
+		// Language packs from translate.wordpress.org (WP_LANG_DIR) win; the bundled file is the fallback.
+		if ( is_readable( $bundled ) && ! is_readable( WP_LANG_DIR . '/plugins/sar-zar-' . $locale . '.mo' ) ) {
+			load_textdomain( 'sar-zar', $bundled, $locale );
+		}
 	}
 
 	/**

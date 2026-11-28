@@ -30,3 +30,4 @@
 *.log
 *.zip
 /.impeccable
+*-followup-*.md
