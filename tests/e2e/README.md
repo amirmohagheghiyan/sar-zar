@@ -28,7 +28,9 @@ What it does:
    - adds the token to the Cafe Bazaar preset, starts fetching and verifies all six default feeds;
    - creates a product (1.22 g, 18k) and verifies its price is `ceil(1.22 × gold18 / 10000) × 10000`;
    - renders every shortcode and both blocks, and checks the HTML;
-   - calls the public REST routes (shape, ETag, 304, no connection URLs);
+   - calls the public REST routes (shape, ETag, 304 also for `"…-gzip"` and weak ETags, `stale-while-revalidate`, no connection URLs);
+   - checks the static snapshot `uploads/sar-zar/prices.json` (exists, same payload as REST, no secrets);
+   - with a headless Chrome/Edge (auto-detected, or `SAR_ZAR_E2E_BROWSER`), proves the live script fills prices from `prices.json` while REST is blocked, and falls back to REST after the file is deleted;
    - disables the primary connection and checks that the Arzbin fallback is used;
    - logs in as admin and verifies that every Sar-Zar admin tab, the Plugins screen (name, description, links) and the feed editor show **no English string** from the plugin's `.pot`;
    - greps every admin page, REST response, log and CLI output for the token;

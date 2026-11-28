@@ -27,6 +27,22 @@ add_action(
 	}
 );
 
+// Optional REST blocking for the static-snapshot test, and a hit counter for the public prices route.
+add_filter(
+	'rest_pre_dispatch',
+	static function ( $result, $server, $request ) {
+		if ( 0 === strpos( $request->get_route(), '/sar-zar/v1/prices' ) ) {
+			update_option( 'sar_zar_e2e_rest_hits', (int) get_option( 'sar_zar_e2e_rest_hits', 0 ) + 1, false );
+			if ( get_option( 'sar_zar_e2e_block_rest' ) ) {
+				return new WP_Error( 'blocked', 'REST blocked by e2e', array( 'status' => 503 ) );
+			}
+		}
+		return $result;
+	},
+	10,
+	3
+);
+
 /**
  * Runs an e2e step as the admin user.
  *
@@ -45,6 +61,8 @@ function sar_zar_e2e_dispatch( WP_REST_Request $request ) {
 			$plugin->connections()->save( $conn );
 			update_option( 'sar_zar_active', 1, false );
 			update_option( 'woocommerce_weight_unit', 'g' );
+			update_option( 'woocommerce_coming_soon', 'no' );
+			update_option( 'sar_zar_e2e_block_rest', 0, false );
 			update_option( 'woocommerce_currency', 'IRT' );
 			Sar_Wc_Settings::update(
 				array_merge(
@@ -128,6 +146,26 @@ function sar_zar_e2e_dispatch( WP_REST_Request $request ) {
 
 		case 'refetch':
 			return array( 'report' => $plugin->fetcher()->fetch( array(), true ) );
+
+		case 'snapshot':
+			$location = Sar_Snapshot::location();
+			$file     = $location['dir'] . '/prices.json';
+			if ( ! empty( $body['delete'] ) ) {
+				wp_delete_file( $file );
+			}
+			if ( isset( $body['block_rest'] ) ) {
+				update_option( 'sar_zar_e2e_block_rest', $body['block_rest'] ? 1 : 0, false );
+			}
+			if ( isset( $body['reset_hits'] ) ) {
+				update_option( 'sar_zar_e2e_rest_hits', 0, false );
+			}
+			return array(
+				'exists'    => file_exists( $file ),
+				'index'     => file_exists( $location['dir'] . '/index.html' ),
+				'url'       => Sar_Snapshot::url(),
+				'json'      => file_exists( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null,
+				'rest_hits' => (int) get_option( 'sar_zar_e2e_rest_hits', 0 ),
+			);
 
 		case 'state':
 			return array(

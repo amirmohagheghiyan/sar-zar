@@ -2,7 +2,7 @@ import js from '@eslint/js';
 import globals from 'globals';
 
 export default [
-	{ ignores: [ '**/*.min.js', 'node_modules/**', 'vendor/**', 'tests/e2e/.playground/**' ] },
+	{ ignores: [ '**/*.min.js', 'node_modules/**', 'vendor/**', 'tests/e2e/.playground/**', 'tests/e2e/output/**' ] },
 	js.configs.recommended,
 	{
 		files: [ 'assets/js/**/*.js' ],

@@ -10,6 +10,7 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
+import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -107,11 +108,20 @@ function storeCookies( res ) {
 	}
 }
 async function http( path, opts = {} ) {
-	const res = await fetch( BASE + path, {
-		redirect: 'manual',
-		...opts,
-		headers: { Cookie: cookieHeader(), ...( opts.headers || {} ) },
-	} );
+	const send = () =>
+		fetch( BASE + path, {
+			redirect: 'manual',
+			...opts,
+			headers: { Cookie: cookieHeader(), ...( opts.headers || {} ) },
+		} );
+	let res;
+	try {
+		res = await send();
+	} catch ( e ) {
+		// Playground occasionally resets an idle keep-alive connection; retry once.
+		await sleep( 1000 );
+		res = await send();
+	}
 	storeCookies( res );
 	return res;
 }
@@ -127,6 +137,34 @@ async function step( name, body = {} ) {
 	} catch ( e ) {
 		throw new Error( `Step ${ name } returned ${ res.status }: ${ text.slice( 0, 500 ) }` );
 	}
+}
+
+// Headless Chrome/Edge for checks that need the live script to run.
+function findBrowser() {
+	const candidates = [
+		process.env.SAR_ZAR_E2E_BROWSER,
+		'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+		'C:/Program Files/Google/Chrome/Application/chrome.exe',
+		'/usr/bin/google-chrome',
+		'/usr/bin/chromium',
+		'/usr/bin/chromium-browser',
+		'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+	];
+	return candidates.find( ( c ) => c && existsSync( c ) ) || '';
+}
+
+// Returns the DOM after scripts ran (isolated, throw-away profile).
+function browserDom( browser, url ) {
+	const profile = join( tmpdir(), 'sar-zar-e2e-browser' );
+	mkdirSync( profile, { recursive: true } );
+	const r = spawnSync( browser, [ '--headless', '--disable-gpu', '--no-first-run', `--user-data-dir=${ profile }`, '--virtual-time-budget=20000', '--dump-dom', url ], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, timeout: 120000 } );
+	return r.stdout || '';
+}
+
+// True when live elements were filled (no skeleton left, digits present).
+function filled( dom ) {
+	const live = dom.match( /<span[^>]*data-sar-price="gold18"[^>]*data-sar-field="value"[^>]*>[\s\S]*?<\/span><\/span>/ );
+	return !! live && ! /sar-is-loading/.test( live[ 0 ] ) && /class="sar-value">[^<]*[0-9۰-۹]/.test( live[ 0 ] );
 }
 
 function potStrings() {
@@ -270,6 +308,40 @@ async function run() {
 	const one = await ( await http( '/wp-json/sar-zar/v1/price/gold18' ) ).json();
 	check( 'REST /price/gold18 shape', [ 'feed', 'value', 'high', 'low', 'change', 'change_percent', 'unit', 'updated', 'fetched_at', 'stale', 'source' ].every( ( k ) => k in one ), JSON.stringify( one ) );
 	check( 'REST exposes no connection URL', ! /cafebazaar\.ir|arzbin\.com/.test( JSON.stringify( restJson ) + JSON.stringify( one ) ), '' );
+
+	// 4b. Static snapshot and cache-friendly REST headers (v1.1).
+	const snap = await step( 'snapshot', {} );
+	check( 'snapshot: prices.json and index.html exist', snap.exists && snap.index, JSON.stringify( snap ).slice( 0, 300 ) );
+	check( 'snapshot: payload matches the REST route', !! snap.json && JSON.stringify( Object.keys( snap.json.prices ).sort() ) === JSON.stringify( Object.keys( ( await ( await http( '/wp-json/sar-zar/v1/prices' ) ).json() ).prices ).sort() ) && snap.json.prices.gold18.value === restJson.prices.gold18.value, '' );
+	check( 'snapshot: no secret or connection URL', ! JSON.stringify( snap.json ).includes( TOKEN ) && ! /cafebazaar\.ir|arzbin\.com/.test( JSON.stringify( snap.json ) ), '' );
+	const fileRes = await fetch( snap.url.replace( /^https?:\/\/[^/]+/, BASE ) + '?v=1' );
+	check( 'snapshot: served as a static file', fileRes.ok && 'gold18' in ( await fileRes.json() ).prices, fileRes.status );
+	check( 'REST Cache-Control has stale-while-revalidate', /max-age=\d+, stale-while-revalidate=\d+/.test( rest.headers.get( 'cache-control' ) || '' ), rest.headers.get( 'cache-control' ) );
+	const gz = await http( '/wp-json/sar-zar/v1/prices?feeds=gold18,usd', { headers: { 'If-None-Match': etag.replace( /"$/, '-gzip"' ) } } );
+	check( 'REST 304 when the proxy appended -gzip to the ETag', 304 === gz.status, gz.status );
+	const weak = await http( '/wp-json/sar-zar/v1/prices?feeds=gold18,usd', { headers: { 'If-None-Match': 'W/' + etag } } );
+	check( 'REST 304 for a weak ETag', 304 === weak.status, weak.status );
+	check( 'live script tag has cache-plugin opt-out attributes', /<script[^>]*data-no-defer="1"[^>]*id="sar-zar-live-js"|<script[^>]*id="sar-zar-live-js"[^>]*data-no-defer="1"/.test( front ) && /nowprocket/.test( front ), '' );
+
+	const browser = findBrowser();
+	if ( ! browser ) {
+		check( 'headless browser available for live-script checks', false, 'Set SAR_ZAR_E2E_BROWSER to a Chrome/Edge binary' );
+	} else {
+		const pageUrl = BASE + new URL( page.url ).pathname + new URL( page.url ).search;
+		await step( 'snapshot', { block_rest: true, reset_hits: true } );
+		const domStatic = browserDom( browser, pageUrl );
+		const hitsStatic = ( await step( 'snapshot', {} ) ).rest_hits;
+		writeFileSync( join( OUT, 'dom-static.html' ), domStatic );
+		check( 'live script fills prices from prices.json with REST blocked', filled( domStatic ) && 0 === hitsStatic, `filled=${ filled( domStatic ) } restHits=${ hitsStatic }` );
+
+		await step( 'snapshot', { block_rest: false, delete: true, reset_hits: true } );
+		const domRest = browserDom( browser, pageUrl );
+		const hitsRest = ( await step( 'snapshot', {} ) ).rest_hits;
+		writeFileSync( join( OUT, 'dom-rest.html' ), domRest );
+		check( 'live script falls back to REST when prices.json is deleted', filled( domRest ) && hitsRest > 0, `filled=${ filled( domRest ) } restHits=${ hitsRest }` );
+		await step( 'refetch' );
+		check( 'snapshot is rewritten by the next fetch', ( await step( 'snapshot', {} ) ).exists, '' );
+	}
 
 	// 5. Fallback.
 	const fb = await step( 'fallback' );

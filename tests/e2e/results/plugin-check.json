@@ -1,7 +1,7 @@
 {
   "command": "wp plugin check sar-zar --format=json --include-experimental",
   "ran": true,
-  "date": "2026-11-28T12:05:33.711Z",
+  "date": "2026-11-28T14:03:20.236Z",
   "errors": 0,
   "warnings": 0,
   "findings": [],
