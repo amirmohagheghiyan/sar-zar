@@ -18,7 +18,7 @@ export default [
 		},
 	},
 	{
-		files: [ 'bin/**/*.mjs', 'tests/e2e/**/*.mjs', 'eslint.config.mjs' ],
+		files: [ 'bin/**/*.mjs', 'tests/e2e/**/*.mjs', 'tests/js/**/*.mjs', 'eslint.config.mjs' ],
 		languageOptions: { ecmaVersion: 2022, sourceType: 'module', globals: { ...globals.node } },
 		rules: { 'no-unused-vars': [ 'error', { caughtErrors: 'none' } ] },
 	},

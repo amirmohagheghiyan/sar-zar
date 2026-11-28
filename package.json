@@ -18,7 +18,8 @@
 	},
 	"scripts": {
 		"build": "node bin/build-assets.mjs",
-		"lint:js": "eslint assets/js --ignore-pattern \"*.min.js\"",
+		"lint:js": "eslint assets/js bin tests/js tests/e2e eslint.config.mjs",
+		"test": "node --test tests/js/",
 		"e2e": "node tests/e2e/run.mjs"
 	},
 	"devDependencies": {
