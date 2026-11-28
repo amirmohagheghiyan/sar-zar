@@ -488,7 +488,7 @@ class Sar_Connections {
 			set_transient( 'sar_zar_tools_' . $id, $tools, self::TOOLS_TTL );
 			$this->record_status( $id, true, '' );
 		} catch ( Sar_Mcp_Exception $e ) {
-			$this->record_status( $id, false, $e->describe(), $e );
+			$this->record_status( $id, false, $this->describe_error( $id, $e ), $e );
 			throw $e;
 		}
 		return array(
@@ -545,7 +545,7 @@ class Sar_Connections {
 			return $result;
 		} catch ( Sar_Mcp_Exception $e ) {
 			if ( Sar_Mcp_Exception::TOOL !== $e->get_kind() ) {
-				$this->record_status( $id, false, $e->describe(), $e );
+				$this->record_status( $id, false, $this->describe_error( $id, $e ), $e );
 			}
 			if ( Sar_Mcp_Exception::QUOTA === $e->get_kind() ) {
 				$wait = $e->get_retry_after() > 0 ? min( DAY_IN_SECONDS, $e->get_retry_after() ) : 15 * MINUTE_IN_SECONDS;
@@ -553,6 +553,41 @@ class Sar_Connections {
 			}
 			throw $e;
 		}
+	}
+
+	/**
+	 * Admin-facing error text, with preset-specific help (e.g. the mcpfarsi API key).
+	 *
+	 * @param string            $id Connection id.
+	 * @param Sar_Mcp_Exception $e  Exception.
+	 * @return string
+	 */
+	public function describe_error( $id, Sar_Mcp_Exception $e ) {
+		$conn = $this->get( $id );
+		if ( $conn && 'mcpfarsi' === $conn['preset'] && Sar_Mcp_Exception::AUTH === $e->get_kind() ) {
+			return self::mcpfarsi_key_message();
+		}
+		return $e->describe();
+	}
+
+	/**
+	 * Message shown when the mcpfarsi router rejects the request (HTTP 401/403).
+	 *
+	 * @return string
+	 */
+	public static function mcpfarsi_key_message() {
+		return __( 'An mcpfarsi router API key is required; create one in your mcpfarsi.ir dashboard.', 'sar-zar' );
+	}
+
+	/**
+	 * Help link for an auth error of the given connection, or empty.
+	 *
+	 * @param string $id Connection id.
+	 * @return string
+	 */
+	public function auth_help_url( $id ) {
+		$conn = $this->get( $id );
+		return $conn && 'mcpfarsi' === $conn['preset'] ? 'https://mcpfarsi.ir/dashboard' : '';
 	}
 
 	/**

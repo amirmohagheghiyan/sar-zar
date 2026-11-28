@@ -343,16 +343,19 @@ class Sar_Rest {
 	/**
 	 * Converts an MCP exception to WP_Error.
 	 *
-	 * @param Sar_Mcp_Exception $e Exception.
+	 * @param Sar_Mcp_Exception $e  Exception.
+	 * @param string            $id Connection id (for preset-specific help).
 	 * @return WP_Error
 	 */
-	private function error( Sar_Mcp_Exception $e ) {
+	private function error( Sar_Mcp_Exception $e, $id = '' ) {
+		$conns = $this->plugin->connections();
 		return new WP_Error(
 			'sar_zar_' . $e->get_kind(),
-			$e->describe(),
+			'' === $id ? $e->describe() : $conns->describe_error( $id, $e ),
 			array(
-				'status' => Sar_Mcp_Exception::CONFIG === $e->get_kind() ? 400 : 502,
-				'kind'   => $e->get_kind(),
+				'status'   => Sar_Mcp_Exception::CONFIG === $e->get_kind() ? 400 : 502,
+				'kind'     => $e->get_kind(),
+				'help_url' => '' === $id || Sar_Mcp_Exception::AUTH !== $e->get_kind() ? '' : $conns->auth_help_url( $id ),
 			)
 		);
 	}
@@ -385,7 +388,7 @@ class Sar_Rest {
 		try {
 			return rest_ensure_response( $this->plugin->connections()->test( $id ) );
 		} catch ( Sar_Mcp_Exception $e ) {
-			return $this->error( $e );
+			return $this->error( $e, $id );
 		}
 	}
 
@@ -404,7 +407,7 @@ class Sar_Rest {
 		try {
 			$tools = $this->plugin->connections()->tools( $id, (bool) $request->get_param( 'refresh' ) );
 		} catch ( Sar_Mcp_Exception $e ) {
-			return $this->error( $e );
+			return $this->error( $e, $id );
 		}
 		$out = array();
 		foreach ( $tools as $tool ) {
@@ -455,7 +458,7 @@ class Sar_Rest {
 			$start  = microtime( true );
 			$result = $this->plugin->connections()->call( $id, $tool, $args );
 		} catch ( Sar_Mcp_Exception $e ) {
-			return $this->error( $e );
+			return $this->error( $e, $id );
 		}
 		return rest_ensure_response(
 			array(
@@ -480,7 +483,7 @@ class Sar_Rest {
 		try {
 			$result = $this->plugin->fetcher()->preview( $source, (string) $request->get_param( 'feed' ) );
 		} catch ( Sar_Mcp_Exception $e ) {
-			return $this->error( $e );
+			return $this->error( $e, isset( $source['connection'] ) ? sanitize_key( (string) $source['connection'] ) : '' );
 		}
 		$reading             = $result['reading'];
 		$result['formatted'] = array(

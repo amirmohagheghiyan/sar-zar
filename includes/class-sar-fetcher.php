@@ -193,7 +193,7 @@ class Sar_Fetcher {
 						} catch ( Sar_Mcp_Exception $e ) {
 							$call_cache[ $cache_key ] = array(
 								'data'  => null,
-								'error' => $e->describe(),
+								'error' => $this->connections->describe_error( $call['connection'], $e ),
 							);
 						}
 					}

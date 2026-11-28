@@ -86,6 +86,21 @@ class LiveMcpTest extends Sar_Test_Case {
 	}
 
 	/**
+	 * mcpfarsi.ir router: runs only with SAR_ZAR_TEST_MCPFARSI_KEY. Tool names are namespaced and
+	 * depend on the servers enabled in the dashboard, so only the handshake and tools/list are asserted.
+	 */
+	public function test_mcpfarsi_live() {
+		$key = getenv( 'SAR_ZAR_TEST_MCPFARSI_KEY' );
+		if ( ! $key ) {
+			$this->markTestSkipped( 'SAR_ZAR_TEST_MCPFARSI_KEY is not set.' );
+		}
+		$client = $this->client( 'https://mcp.mcpfarsi.ir/mcp', array( 'Authorization' => 'Bearer ' . $key ) );
+		$state  = $client->initialize();
+		$this->assertContains( $state['protocol'], Sar_Mcp_Client::PROTOCOL_VERSIONS );
+		$this->assertIsArray( $client->list_tools() );
+	}
+
+	/**
 	 * Arzbin (no auth, SSE replies).
 	 */
 	public function test_arzbin_live() {

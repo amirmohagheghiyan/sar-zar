@@ -127,7 +127,7 @@ class Sar_Cli {
 		try {
 			$info = $this->plugin->connections()->test( $id );
 		} catch ( Sar_Mcp_Exception $e ) {
-			WP_CLI::error( $e->describe() );
+			WP_CLI::error( $this->plugin->connections()->describe_error( $id, $e ) );
 			return;
 		}
 		/* translators: 1: server name, 2: server version, 3: protocol version, 4: number of tools. */
@@ -161,7 +161,7 @@ class Sar_Cli {
 		try {
 			$tools = $this->plugin->connections()->tools( $id, isset( $assoc_args['refresh'] ) );
 		} catch ( Sar_Mcp_Exception $e ) {
-			WP_CLI::error( $e->describe() );
+			WP_CLI::error( $this->plugin->connections()->describe_error( $id, $e ) );
 			return;
 		}
 		$rows = array();
@@ -212,7 +212,7 @@ class Sar_Cli {
 		try {
 			$result = $this->plugin->connections()->call( $id, (string) $args[1], $decoded );
 		} catch ( Sar_Mcp_Exception $e ) {
-			WP_CLI::error( $e->describe() );
+			WP_CLI::error( $this->plugin->connections()->describe_error( $id, $e ) );
 			return;
 		}
 		WP_CLI::line( (string) wp_json_encode( $result['data'], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) );

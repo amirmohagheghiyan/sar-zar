@@ -47,6 +47,13 @@
 	function errorText( err ) {
 		return ( err && err.message ) || __( 'Request failed.', 'sar-zar' );
 	}
+	function showError( box, err ) {
+		message( box, errorText( err ), 'error' );
+		var url = err && err.data && err.data.help_url;
+		if ( url && /^https:\/\//.test( url ) ) {
+			box.firstChild.appendChild( h( 'p', {}, [ h( 'a', { href: url, target: '_blank', rel: 'noopener', text: __( 'Open the mcpfarsi.ir dashboard', 'sar-zar' ) } ) ] ) );
+		}
+	}
 	function busy( button, on ) {
 		if ( ! button ) {
 			return;
@@ -256,7 +263,7 @@
 					out.appendChild( rawToggle( res.data ) );
 				} )
 				.catch( function ( err ) {
-					message( out, errorText( err ), 'error' );
+					showError( out, err );
 				} )
 				.then( function () {
 					busy( run, false );
@@ -335,7 +342,7 @@
 				} );
 			} )
 			.catch( function ( err ) {
-				message( box, errorText( err ), 'error' );
+				showError( box, err );
 			} );
 	}
 
@@ -358,7 +365,7 @@
 				delete toolCache[ id ];
 			} )
 			.catch( function ( err ) {
-				message( box, errorText( err ), 'error' );
+				showError( box, err );
 			} )
 			.then( function () {
 				busy( button, false );
@@ -520,7 +527,7 @@
 				out.appendChild( rawToggle( res.data ) );
 			} )
 			.catch( function ( err ) {
-				message( out, errorText( err ), 'error' );
+				showError( out, err );
 			} )
 			.then( function () {
 				busy( btn, false );
@@ -571,7 +578,7 @@
 				message( out, lines.join( ' · ' ) + ( res.ok ? '' : ' — ' + res.message ), res.ok ? 'success' : 'warning' );
 			} )
 			.catch( function ( err ) {
-				message( out, errorText( err ), 'error' );
+				showError( out, err );
 			} )
 			.then( function () {
 				busy( btn, false );
@@ -610,7 +617,7 @@
 					out.appendChild( h( 'p', { class: 'description', text: __( 'Click a value to copy it.', 'sar-zar' ) } ) );
 				} )
 				.catch( function ( err ) {
-					message( out, errorText( err ), 'error' );
+					showError( out, err );
 				} )
 				.then( function () {
 					busy( btn, false );
