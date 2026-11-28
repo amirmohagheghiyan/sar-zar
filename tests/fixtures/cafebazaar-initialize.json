@@ -1,0 +1,25 @@
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "capabilities": {
+            "prompts": {
+                "listChanged": false
+            },
+            "resources": {
+                "listChanged": false,
+                "subscribe": false
+            },
+            "tools": {
+                "listChanged": false
+            }
+        },
+        "instructions": "Live and historical Iranian market prices published by TGJU (tgju.org): open-market and official exchange rates, gold by gram and mesghal, Emami and Bahar Azadi coins, world commodities (gold ounce, silver, Brent) and crypto.\n\nWhich operation to use:\n- A quick snapshot of the headline rates with no input: get_market_overview.\n- Prices for codes you already know (price_dollar_rl, geram18, sekee, ons, crypto-tether-irr ...): get_quotes.\n- You do not know the code: find_instruments with a query (Persian or English). The same operation walks TGJU's market tree when you give it a folder_id, or shows the top level when you give it nothing.\n- Every price in one group, e.g. all coins or all free-market currencies: get_group_prices.\n- A trend or the price on a past day: get_price_history (one row per trading day; date range in Jalali YYYY/MM/DD).\n\nReading the numbers: each result names its unit. Domestic prices come in Rial with a Toman copy alongside (10 Rial = 1 Toman; people in Iran usually talk in Toman, so state which you quote). World prices are mostly US dollars. A unit of 'unknown' means TGJU does not say: never invent one.\nFreshness: honour is_stale, since plenty of TGJU instruments stopped updating long ago. Daily history stops at the last closed trading day.\nThese are published market figures, not investment advice.",
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+            "name": "tgju",
+            "title": "TGJU Iranian market prices and rate history",
+            "version": "0.2.0"
+        }
+    }
+}

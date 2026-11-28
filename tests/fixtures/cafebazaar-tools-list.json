@@ -1,0 +1,1719 @@
+{
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+        "tools": [
+            {
+                "annotations": {
+                    "destructiveHint": false,
+                    "idempotentHint": true,
+                    "openWorldHint": true,
+                    "readOnlyHint": true,
+                    "title": "Look up TGJU price codes by name or tree folder"
+                },
+                "description": "Two ways to discover TGJU instrument codes. With `query` (Persian or English, e.g. 'سکه امامی', 'brent', 'tether'): a name search in one market family, 'iran' (default), 'world' or 'crypto'; the same item often appears several times for different exchange houses (صرافی). With `folder_id`: the folders and instruments inside that market-tree folder (both given: the folder's items filtered by the query). With neither: the top of the tree, whose main folders are 28064 gold, 28066 coins, 28069 currencies, 28426 crypto, 28048 precious metals, 28047 base metals, 28049 oil and energy, 28042 commodities. Returned codes feed get_quotes and get_price_history; numeric folder ids feed get_group_prices.",
+                "inputSchema": {
+                    "properties": {
+                        "query": {
+                            "anyOf": [
+                                {
+                                    "maxLength": 100,
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "default": null,
+                            "description": "Words to look for in instrument names or codes, Persian or English, 2+ characters (e.g. 'سکه امامی', 'brent', 'tether'). With folder_id as well, it filters that folder's items instead of searching TGJU.",
+                            "title": "Query"
+                        },
+                        "folder_id": {
+                            "anyOf": [
+                                {
+                                    "type": "integer"
+                                },
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "default": null,
+                            "description": "Market-tree folder to open: a number (e.g. 28066) or a text id (e.g. 'exchanges'). Leave both query and folder_id empty to open the top level of the tree.",
+                            "title": "Folder Id"
+                        },
+                        "market": {
+                            "default": "iran",
+                            "description": "Text search only: TGJU market family to search, 'iran' (domestic gold, coins, currencies, exchange houses), 'world' (commodities, energy, metals, world funds) or 'crypto'.",
+                            "enum": [
+                                "iran",
+                                "world",
+                                "crypto"
+                            ],
+                            "title": "Market",
+                            "type": "string"
+                        },
+                        "limit": {
+                            "anyOf": [
+                                {
+                                    "maximum": 80,
+                                    "minimum": 1,
+                                    "type": "integer"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "default": null,
+                            "description": "Most entries to return (1-80). Default 8 for a text search (TGJU itself returns about ten hits per market family) and 40 for a folder.",
+                            "title": "Limit"
+                        },
+                        "offset": {
+                            "default": 0,
+                            "description": "Folder items to skip, for paging (folders only).",
+                            "maximum": 200000,
+                            "minimum": 0,
+                            "title": "Offset",
+                            "type": "integer"
+                        }
+                    },
+                    "type": "object",
+                    "title": "find_instrumentsArguments",
+                    "additionalProperties": false
+                },
+                "name": "find_instruments",
+                "outputSchema": {
+                    "properties": {
+                        "mode": {
+                            "description": "'search' for a text search, 'folder' for a tree folder.",
+                            "enum": [
+                                "search",
+                                "folder"
+                            ],
+                            "title": "Mode",
+                            "type": "string"
+                        },
+                        "search": {
+                            "anyOf": [
+                                {
+                                    "$ref": "#/$defs/SearchSection"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "default": null
+                        },
+                        "folder": {
+                            "anyOf": [
+                                {
+                                    "$ref": "#/$defs/FolderSection"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "default": null
+                        },
+                        "note": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "default": null,
+                            "title": "Note"
+                        }
+                    },
+                    "required": [
+                        "mode"
+                    ],
+                    "type": "object",
+                    "$defs": {
+                        "FolderSection": {
+                            "description": "Contents of one market-tree folder.",
+                            "properties": {
+                                "folder_id": {
+                                    "anyOf": [
+                                        {
+                                            "type": "string"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "description": "The folder that was opened; null for the top level.",
+                                    "title": "Folder Id"
+                                },
+                                "filter": {
+                                    "anyOf": [
+                                        {
+                                            "type": "string"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "The query used to filter the folder's items, if any.",
+                                    "title": "Filter"
+                                },
+                                "total": {
+                                    "description": "Items in the folder (after the filter).",
+                                    "title": "Total",
+                                    "type": "integer"
+                                },
+                                "offset": {
+                                    "title": "Offset",
+                                    "type": "integer"
+                                },
+                                "items": {
+                                    "items": {
+                                        "$ref": "#/$defs/TreeItem"
+                                    },
+                                    "title": "Items",
+                                    "type": "array"
+                                }
+                            },
+                            "required": [
+                                "folder_id",
+                                "total",
+                                "offset",
+                                "items"
+                            ],
+                            "title": "FolderSection",
+                            "type": "object"
+                        },
+                        "Instrument": {
+                            "properties": {
+                                "symbol": {
+                                    "description": "Code to pass to get_quotes or get_price_history.",
+                                    "title": "Symbol",
+                                    "type": "string"
+                                },
+                                "title_fa": {
+                                    "description": "Persian title.",
+                                    "title": "Title Fa",
+                                    "type": "string"
+                                },
+                                "title_en": {
+                                    "anyOf": [
+                                        {
+                                            "type": "string"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "English title, when TGJU has one.",
+                                    "title": "Title En"
+                                },
+                                "group": {
+                                    "anyOf": [
+                                        {
+                                            "type": "string"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "TGJU group the instrument belongs to (Persian).",
+                                    "title": "Group"
+                                },
+                                "group_id": {
+                                    "anyOf": [
+                                        {
+                                            "type": "string"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "TGJU folder id of that group.",
+                                    "title": "Group Id"
+                                },
+                                "profile_code": {
+                                    "anyOf": [
+                                        {
+                                            "type": "string"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "TGJU's long profile code; always accepted by get_price_history.",
+                                    "title": "Profile Code"
+                                },
+                                "quote_currency": {
+                                    "anyOf": [
+                                        {
+                                            "type": "string"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Currency the instrument is quoted in, e.g. IRR, USD.",
+                                    "title": "Quote Currency"
+                                }
+                            },
+                            "required": [
+                                "symbol",
+                                "title_fa"
+                            ],
+                            "title": "Instrument",
+                            "type": "object"
+                        },
+                        "SearchSection": {
+                            "description": "Result of a text search in one market family.",
+                            "properties": {
+                                "query": {
+                                    "title": "Query",
+                                    "type": "string"
+                                },
+                                "market": {
+                                    "title": "Market",
+                                    "type": "string"
+                                },
+                                "total": {
+                                    "description": "Number of matches TGJU reports for this market family.",
+                                    "title": "Total",
+                                    "type": "integer"
+                                },
+                                "total_is_lower_bound": {
+                                    "description": "True when TGJU only says 'at least this many'.",
+                                    "title": "Total Is Lower Bound",
+                                    "type": "boolean"
+                                },
+                                "matches": {
+                                    "items": {
+                                        "$ref": "#/$defs/Instrument"
+                                    },
+                                    "title": "Matches",
+                                    "type": "array"
+                                }
+                            },
+                            "required": [
+                                "query",
+                                "market",
+                                "total",
+                                "total_is_lower_bound",
+                                "matches"
+                            ],
+                            "title": "SearchSection",
+                            "type": "object"
+                        },
+                        "TreeItem": {
+                            "properties": {
+                                "id": {
+                                    "description": "Item id. For folders: pass it back as folder_id, or (numeric) to get_group_prices.",
+                                    "title": "Id",
+                                    "type": "string"
+                                },
+                                "label": {
+                                    "description": "Persian label.",
+                                    "title": "Label",
+                                    "type": "string"
+                                },
+                                "kind": {
+                                    "enum": [
+                                        "folder",
+                                        "instrument",
+                                        "other"
+                                    ],
+                                    "title": "Kind",
+                                    "type": "string"
+                                },
+                                "symbol": {
+                                    "anyOf": [
+                                        {
+                                            "type": "string"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "For instruments: the code for get_quotes / get_price_history.",
+                                    "title": "Symbol"
+                                }
+                            },
+                            "required": [
+                                "id",
+                                "label",
+                                "kind"
+                            ],
+                            "title": "TreeItem",
+                            "type": "object"
+                        }
+                    },
+                    "title": "FinderResult"
+                },
+                "title": "Look up TGJU price codes by name or tree folder"
+            },
+            {
+                "annotations": {
+                    "destructiveHint": false,
+                    "idempotentHint": true,
+                    "openWorldHint": true,
+                    "readOnlyHint": true,
+                    "title": "Full TGJU price table for one group of instruments"
+                },
+                "description": "Every row of one TGJU price table, paged: pick a named group ('gold' gram prices, 'coins' Emami/Bahar Azadi/half/quarter/gram, 'retail_coins', 'free_market_currencies', 'official_currencies', 'sana_currencies', 'nima_currencies', 'crypto_usd') or pass any numeric folder id found with find_instruments. Note that 'crypto_usd' is roughly 28,000 coins in arbitrary order, so ask get_quotes or find_instruments for particular coins. An empty group comes back as an empty table with an explanation.",
+                "inputSchema": {
+                    "properties": {
+                        "group": {
+                            "description": "A group name: 'gold', 'coins', 'retail_coins', 'free_market_currencies', 'official_currencies', 'sana_currencies', 'nima_currencies', 'crypto_usd'; or a numeric TGJU folder id from find_instruments.",
+                            "maxLength": 64,
+                            "minLength": 1,
+                            "title": "Group",
+                            "type": "string"
+                        },
+                        "limit": {
+                            "default": 20,
+                            "description": "Most rows to return (1-40).",
+                            "maximum": 40,
+                            "minimum": 1,
+                            "title": "Limit",
+                            "type": "integer"
+                        },
+                        "offset": {
+                            "default": 0,
+                            "description": "Rows to skip, for paging.",
+                            "maximum": 2000000,
+                            "minimum": 0,
+                            "title": "Offset",
+                            "type": "integer"
+                        }
+                    },
+                    "required": [
+                        "group"
+                    ],
+                    "type": "object",
+                    "title": "get_group_pricesArguments",
+                    "additionalProperties": false
+                },
+                "name": "get_group_prices",
+                "outputSchema": {
+                    "properties": {
+                        "group": {
+                            "title": "Group",
+                            "type": "string"
+                        },
+                        "group_id": {
+                            "title": "Group Id",
+                            "type": "string"
+                        },
+                        "unit": {
+                            "description": "Unit shared by all rows, or 'mixed'.",
+                            "enum": [
+                                "IRR",
+                                "USD",
+                                "unknown",
+                                "mixed"
+                            ],
+                            "title": "Unit",
+                            "type": "string"
+                        },
+                        "total": {
+                            "description": "Total rows TGJU reports for the group.",
+                            "title": "Total",
+                            "type": "integer"
+                        },
+                        "offset": {
+                            "title": "Offset",
+                            "type": "integer"
+                        },
+                        "rows": {
+                            "items": {
+                                "$ref": "#/$defs/GroupRow"
+                            },
+                            "title": "Rows",
+                            "type": "array"
+                        },
+                        "note": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "default": null,
+                            "title": "Note"
+                        }
+                    },
+                    "required": [
+                        "group",
+                        "group_id",
+                        "unit",
+                        "total",
+                        "offset",
+                        "rows"
+                    ],
+                    "type": "object",
+                    "$defs": {
+                        "GroupRow": {
+                            "properties": {
+                                "symbol": {
+                                    "title": "Symbol",
+                                    "type": "string"
+                                },
+                                "title_fa": {
+                                    "title": "Title Fa",
+                                    "type": "string"
+                                },
+                                "unit": {
+                                    "description": "Unit of the money values: 'IRR' (Iranian Rial; Toman equivalents are given separately), 'USD' (US dollar), or 'unknown' when TGJU does not say and it could not be established (ratios, bubbles, indices, most world instruments).",
+                                    "enum": [
+                                        "IRR",
+                                        "USD",
+                                        "unknown"
+                                    ],
+                                    "title": "Unit",
+                                    "type": "string"
+                                },
+                                "price": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "title": "Price"
+                                },
+                                "change": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Signed change since the previous close (negative = fell).",
+                                    "title": "Change"
+                                },
+                                "change_percent": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Signed percent change.",
+                                    "title": "Change Percent"
+                                },
+                                "high": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Day high.",
+                                    "title": "High"
+                                },
+                                "low": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Day low.",
+                                    "title": "Low"
+                                },
+                                "open": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Day open.",
+                                    "title": "Open"
+                                },
+                                "updated": {
+                                    "description": "Last update as TGJU shows it (a time today, or day and Persian month).",
+                                    "title": "Updated",
+                                    "type": "string"
+                                },
+                                "updated_at": {
+                                    "anyOf": [
+                                        {
+                                            "type": "string"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Last update as an ISO date or date-time (Tehran time).",
+                                    "title": "Updated At"
+                                },
+                                "is_stale": {
+                                    "description": "True when the last update is more than 3 days old: treat the value as outdated, not as today's.",
+                                    "title": "Is Stale",
+                                    "type": "boolean"
+                                },
+                                "toman": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/$defs/Toman"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null
+                                }
+                            },
+                            "required": [
+                                "symbol",
+                                "title_fa",
+                                "unit",
+                                "price",
+                                "updated",
+                                "is_stale"
+                            ],
+                            "title": "GroupRow",
+                            "type": "object"
+                        },
+                        "Toman": {
+                            "description": "Toman equivalents (1 Toman = 10 Rial). Present only when the unit is IRR.",
+                            "properties": {
+                                "price": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Price in Toman.",
+                                    "title": "Price"
+                                },
+                                "change": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Signed change in Toman.",
+                                    "title": "Change"
+                                },
+                                "high": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Day high in Toman.",
+                                    "title": "High"
+                                },
+                                "low": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Day low in Toman.",
+                                    "title": "Low"
+                                },
+                                "open": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Day open in Toman.",
+                                    "title": "Open"
+                                }
+                            },
+                            "title": "Toman",
+                            "type": "object"
+                        }
+                    },
+                    "title": "GroupResult"
+                },
+                "title": "Full TGJU price table for one group of instruments"
+            },
+            {
+                "annotations": {
+                    "destructiveHint": false,
+                    "idempotentHint": true,
+                    "openWorldHint": true,
+                    "readOnlyHint": true,
+                    "title": "Latest TGJU prices for up to 25 instrument codes"
+                },
+                "description": "Look up the latest price of 1-25 TGJU codes at once (price_dollar_rl US dollar, geram18 18k gold per gram, sekee Emami coin, ons gold ounce, crypto-bitcoin ...). Every quote carries its unit, signed change, day high and low, update time and is_stale. A code absent from TGJU's live feed is answered with its most recent daily close (source 'daily_history'); codes TGJU does not know end up in not_found.",
+                "inputSchema": {
+                    "properties": {
+                        "symbols": {
+                            "description": "1-25 TGJU codes, e.g. ['price_dollar_rl', 'geram18', 'sekee'].",
+                            "items": {
+                                "type": "string"
+                            },
+                            "maxItems": 25,
+                            "minItems": 1,
+                            "title": "Symbols",
+                            "type": "array"
+                        },
+                        "limit": {
+                            "default": 25,
+                            "description": "Most quotes to return (1-25); codes past this are skipped.",
+                            "maximum": 25,
+                            "minimum": 1,
+                            "title": "Limit",
+                            "type": "integer"
+                        }
+                    },
+                    "required": [
+                        "symbols"
+                    ],
+                    "type": "object",
+                    "title": "get_quotesArguments",
+                    "additionalProperties": false
+                },
+                "name": "get_quotes",
+                "outputSchema": {
+                    "properties": {
+                        "quotes": {
+                            "items": {
+                                "$ref": "#/$defs/Quote"
+                            },
+                            "title": "Quotes",
+                            "type": "array"
+                        },
+                        "not_found": {
+                            "description": "Codes TGJU does not know.",
+                            "items": {
+                                "type": "string"
+                            },
+                            "title": "Not Found",
+                            "type": "array"
+                        },
+                        "note": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "default": null,
+                            "title": "Note"
+                        }
+                    },
+                    "required": [
+                        "quotes",
+                        "not_found"
+                    ],
+                    "type": "object",
+                    "$defs": {
+                        "Quote": {
+                            "properties": {
+                                "symbol": {
+                                    "title": "Symbol",
+                                    "type": "string"
+                                },
+                                "name": {
+                                    "anyOf": [
+                                        {
+                                            "type": "string"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Short English name (overview only).",
+                                    "title": "Name"
+                                },
+                                "name_fa": {
+                                    "anyOf": [
+                                        {
+                                            "type": "string"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Short Persian name (overview only).",
+                                    "title": "Name Fa"
+                                },
+                                "unit": {
+                                    "description": "Unit of the money values: 'IRR' (Iranian Rial; Toman equivalents are given separately), 'USD' (US dollar), or 'unknown' when TGJU does not say and it could not be established (ratios, bubbles, indices, most world instruments).",
+                                    "enum": [
+                                        "IRR",
+                                        "USD",
+                                        "unknown"
+                                    ],
+                                    "title": "Unit",
+                                    "type": "string"
+                                },
+                                "price": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "title": "Price"
+                                },
+                                "change": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Signed change since the previous close (negative = fell).",
+                                    "title": "Change"
+                                },
+                                "change_percent": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Signed percent change.",
+                                    "title": "Change Percent"
+                                },
+                                "high": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Day high.",
+                                    "title": "High"
+                                },
+                                "low": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Day low.",
+                                    "title": "Low"
+                                },
+                                "updated_at": {
+                                    "anyOf": [
+                                        {
+                                            "type": "string"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Last update, ISO date-time (Tehran time) or date.",
+                                    "title": "Updated At"
+                                },
+                                "is_stale": {
+                                    "description": "True when the last update is more than 3 days old: treat the value as outdated, not as today's.",
+                                    "title": "Is Stale",
+                                    "type": "boolean"
+                                },
+                                "source": {
+                                    "description": "'live': TGJU's live feed. 'daily_history': not in the live feed, so this is the latest closed trading day (close as price).",
+                                    "enum": [
+                                        "live",
+                                        "daily_history"
+                                    ],
+                                    "title": "Source",
+                                    "type": "string"
+                                },
+                                "toman": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/$defs/Toman"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null
+                                }
+                            },
+                            "required": [
+                                "symbol",
+                                "unit",
+                                "price",
+                                "is_stale",
+                                "source"
+                            ],
+                            "title": "Quote",
+                            "type": "object"
+                        },
+                        "Toman": {
+                            "description": "Toman equivalents (1 Toman = 10 Rial). Present only when the unit is IRR.",
+                            "properties": {
+                                "price": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Price in Toman.",
+                                    "title": "Price"
+                                },
+                                "change": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Signed change in Toman.",
+                                    "title": "Change"
+                                },
+                                "high": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Day high in Toman.",
+                                    "title": "High"
+                                },
+                                "low": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Day low in Toman.",
+                                    "title": "Low"
+                                },
+                                "open": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Day open in Toman.",
+                                    "title": "Open"
+                                }
+                            },
+                            "title": "Toman",
+                            "type": "object"
+                        }
+                    },
+                    "title": "QuotesResult"
+                },
+                "title": "Latest TGJU prices for up to 25 instrument codes"
+            },
+            {
+                "annotations": {
+                    "destructiveHint": false,
+                    "idempotentHint": true,
+                    "openWorldHint": true,
+                    "readOnlyHint": true,
+                    "title": "Headline Tehran rates: dollar, gold, coins, oil and crypto"
+                },
+                "description": "A ready-made board of 22 headline rates, no input required: open-market dollar, euro, dirham, pound and lira; 18k (also at 740 assay) and 24k gold per gram and the mesghal; Emami (also single-piece retail), Bahar Azadi, half, quarter and gram coins; gold ounce, silver and Brent; Bitcoin in dollars and Rial, Ethereum and Tether in Rial. Each entry has the same fields as get_quotes.",
+                "inputSchema": {
+                    "properties": {
+                        "limit": {
+                            "default": 22,
+                            "description": "Most rates to return, in the fixed order (1-22).",
+                            "maximum": 22,
+                            "minimum": 1,
+                            "title": "Limit",
+                            "type": "integer"
+                        }
+                    },
+                    "type": "object",
+                    "title": "get_market_overviewArguments",
+                    "additionalProperties": false
+                },
+                "name": "get_market_overview",
+                "outputSchema": {
+                    "properties": {
+                        "quotes": {
+                            "items": {
+                                "$ref": "#/$defs/Quote"
+                            },
+                            "title": "Quotes",
+                            "type": "array"
+                        },
+                        "note": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "default": null,
+                            "title": "Note"
+                        }
+                    },
+                    "required": [
+                        "quotes"
+                    ],
+                    "type": "object",
+                    "$defs": {
+                        "Quote": {
+                            "properties": {
+                                "symbol": {
+                                    "title": "Symbol",
+                                    "type": "string"
+                                },
+                                "name": {
+                                    "anyOf": [
+                                        {
+                                            "type": "string"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Short English name (overview only).",
+                                    "title": "Name"
+                                },
+                                "name_fa": {
+                                    "anyOf": [
+                                        {
+                                            "type": "string"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Short Persian name (overview only).",
+                                    "title": "Name Fa"
+                                },
+                                "unit": {
+                                    "description": "Unit of the money values: 'IRR' (Iranian Rial; Toman equivalents are given separately), 'USD' (US dollar), or 'unknown' when TGJU does not say and it could not be established (ratios, bubbles, indices, most world instruments).",
+                                    "enum": [
+                                        "IRR",
+                                        "USD",
+                                        "unknown"
+                                    ],
+                                    "title": "Unit",
+                                    "type": "string"
+                                },
+                                "price": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "title": "Price"
+                                },
+                                "change": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Signed change since the previous close (negative = fell).",
+                                    "title": "Change"
+                                },
+                                "change_percent": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Signed percent change.",
+                                    "title": "Change Percent"
+                                },
+                                "high": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Day high.",
+                                    "title": "High"
+                                },
+                                "low": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Day low.",
+                                    "title": "Low"
+                                },
+                                "updated_at": {
+                                    "anyOf": [
+                                        {
+                                            "type": "string"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Last update, ISO date-time (Tehran time) or date.",
+                                    "title": "Updated At"
+                                },
+                                "is_stale": {
+                                    "description": "True when the last update is more than 3 days old: treat the value as outdated, not as today's.",
+                                    "title": "Is Stale",
+                                    "type": "boolean"
+                                },
+                                "source": {
+                                    "description": "'live': TGJU's live feed. 'daily_history': not in the live feed, so this is the latest closed trading day (close as price).",
+                                    "enum": [
+                                        "live",
+                                        "daily_history"
+                                    ],
+                                    "title": "Source",
+                                    "type": "string"
+                                },
+                                "toman": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/$defs/Toman"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null
+                                }
+                            },
+                            "required": [
+                                "symbol",
+                                "unit",
+                                "price",
+                                "is_stale",
+                                "source"
+                            ],
+                            "title": "Quote",
+                            "type": "object"
+                        },
+                        "Toman": {
+                            "description": "Toman equivalents (1 Toman = 10 Rial). Present only when the unit is IRR.",
+                            "properties": {
+                                "price": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Price in Toman.",
+                                    "title": "Price"
+                                },
+                                "change": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Signed change in Toman.",
+                                    "title": "Change"
+                                },
+                                "high": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Day high in Toman.",
+                                    "title": "High"
+                                },
+                                "low": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Day low in Toman.",
+                                    "title": "Low"
+                                },
+                                "open": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null,
+                                    "description": "Day open in Toman.",
+                                    "title": "Open"
+                                }
+                            },
+                            "title": "Toman",
+                            "type": "object"
+                        }
+                    },
+                    "title": "OverviewResult"
+                },
+                "title": "Headline Tehran rates: dollar, gold, coins, oil and crypto"
+            },
+            {
+                "annotations": {
+                    "destructiveHint": false,
+                    "idempotentHint": true,
+                    "openWorldHint": true,
+                    "readOnlyHint": true,
+                    "title": "TGJU day-by-day open, high, low and close for one code"
+                },
+                "description": "Per-trading-day open, low, high and close of a single TGJU code, plus the signed change against the trading day before; newest first unless order is 'oldest_first'. Narrow it with a Jalali range (start_date and/or end_date, YYYY/MM/DD). Days without trading are absent and today only shows up once it has closed, so ask get_quotes for the price right now. Long Persian profile codes work too.",
+                "inputSchema": {
+                    "properties": {
+                        "symbol": {
+                            "description": "A TGJU code, including long profile codes (which may be Persian).",
+                            "maxLength": 120,
+                            "minLength": 1,
+                            "title": "Symbol",
+                            "type": "string"
+                        },
+                        "limit": {
+                            "default": 25,
+                            "description": "Most daily rows to return (1-60).",
+                            "maximum": 60,
+                            "minimum": 1,
+                            "title": "Limit",
+                            "type": "integer"
+                        },
+                        "offset": {
+                            "default": 0,
+                            "description": "Rows to skip, counted in the chosen order.",
+                            "maximum": 120000,
+                            "minimum": 0,
+                            "title": "Offset",
+                            "type": "integer"
+                        },
+                        "start_date": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "default": null,
+                            "description": "Earliest Jalali date, YYYY/MM/DD (e.g. 1405/08/01).",
+                            "title": "Start Date"
+                        },
+                        "end_date": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "default": null,
+                            "description": "Latest Jalali date, YYYY/MM/DD.",
+                            "title": "End Date"
+                        },
+                        "order": {
+                            "default": "newest_first",
+                            "description": "Row order.",
+                            "enum": [
+                                "newest_first",
+                                "oldest_first"
+                            ],
+                            "title": "Order",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "symbol"
+                    ],
+                    "type": "object",
+                    "title": "get_price_historyArguments",
+                    "additionalProperties": false
+                },
+                "name": "get_price_history",
+                "outputSchema": {
+                    "properties": {
+                        "symbol": {
+                            "title": "Symbol",
+                            "type": "string"
+                        },
+                        "unit": {
+                            "description": "Unit of the money values: 'IRR' (Iranian Rial; Toman equivalents are given separately), 'USD' (US dollar), or 'unknown' when TGJU does not say and it could not be established (ratios, bubbles, indices, most world instruments).",
+                            "enum": [
+                                "IRR",
+                                "USD",
+                                "unknown"
+                            ],
+                            "title": "Unit",
+                            "type": "string"
+                        },
+                        "order": {
+                            "title": "Order",
+                            "type": "string"
+                        },
+                        "total": {
+                            "description": "Daily rows in the selected date range.",
+                            "title": "Total",
+                            "type": "integer"
+                        },
+                        "offset": {
+                            "title": "Offset",
+                            "type": "integer"
+                        },
+                        "rows": {
+                            "items": {
+                                "$ref": "#/$defs/HistoryRow"
+                            },
+                            "title": "Rows",
+                            "type": "array"
+                        },
+                        "note": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "default": null,
+                            "title": "Note"
+                        }
+                    },
+                    "required": [
+                        "symbol",
+                        "unit",
+                        "order",
+                        "total",
+                        "offset",
+                        "rows"
+                    ],
+                    "type": "object",
+                    "$defs": {
+                        "HistoryRow": {
+                            "properties": {
+                                "date": {
+                                    "description": "Gregorian date, YYYY-MM-DD.",
+                                    "title": "Date",
+                                    "type": "string"
+                                },
+                                "jalali_date": {
+                                    "description": "Jalali date, YYYY/MM/DD.",
+                                    "title": "Jalali Date",
+                                    "type": "string"
+                                },
+                                "open": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "title": "Open"
+                                },
+                                "low": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "title": "Low"
+                                },
+                                "high": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "title": "High"
+                                },
+                                "close": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "title": "Close"
+                                },
+                                "change": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "description": "Signed change of the close versus the previous trading day.",
+                                    "title": "Change"
+                                },
+                                "change_percent": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "description": "Signed percent change versus the previous trading day.",
+                                    "title": "Change Percent"
+                                },
+                                "toman": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/$defs/HistoryToman"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "default": null
+                                }
+                            },
+                            "required": [
+                                "date",
+                                "jalali_date",
+                                "open",
+                                "low",
+                                "high",
+                                "close",
+                                "change",
+                                "change_percent"
+                            ],
+                            "title": "HistoryRow",
+                            "type": "object"
+                        },
+                        "HistoryToman": {
+                            "description": "Toman equivalents of a daily row (1 Toman = 10 Rial). Present only when the unit is IRR.",
+                            "properties": {
+                                "open": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "title": "Open"
+                                },
+                                "low": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "title": "Low"
+                                },
+                                "high": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "title": "High"
+                                },
+                                "close": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "title": "Close"
+                                },
+                                "change": {
+                                    "anyOf": [
+                                        {
+                                            "type": "integer"
+                                        },
+                                        {
+                                            "type": "number"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ],
+                                    "title": "Change"
+                                }
+                            },
+                            "required": [
+                                "open",
+                                "low",
+                                "high",
+                                "close",
+                                "change"
+                            ],
+                            "title": "HistoryToman",
+                            "type": "object"
+                        }
+                    },
+                    "title": "HistoryResult"
+                },
+                "title": "TGJU day-by-day open, high, low and close for one code"
+            }
+        ]
+    }
+}

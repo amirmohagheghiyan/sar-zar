@@ -1,0 +1,145 @@
+{
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result": {
+        "content": [
+            {
+                "text": "{\"quotes\":[{\"symbol\":\"geram18\",\"unit\":\"IRR\",\"price\":263766000,\"change\":5788000,\"change_percent\":2.24,\"high\":263989000,\"low\":257967000,\"updated_at\":\"2026-11-28T13:07:54+03:30\",\"is_stale\":false,\"source\":\"live\",\"toman\":{\"price\":26376600,\"change\":578800,\"high\":26398900,\"low\":25796700}},{\"symbol\":\"geram24\",\"unit\":\"IRR\",\"price\":351684000,\"change\":7717000,\"change_percent\":2.24,\"high\":351982000,\"low\":343952000,\"updated_at\":\"2026-11-28T13:07:54+03:30\",\"is_stale\":false,\"source\":\"live\",\"toman\":{\"price\":35168400,\"change\":771700,\"high\":35198200,\"low\":34395200}},{\"symbol\":\"mesghal\",\"unit\":\"IRR\",\"price\":1142630000,\"change\":25170000,\"change_percent\":2.25,\"high\":1143550000,\"low\":1124950000,\"updated_at\":\"2026-11-28T13:07:56+03:30\",\"is_stale\":false,\"source\":\"live\",\"toman\":{\"price\":114263000,\"change\":2517000,\"high\":114355000,\"low\":112495000}},{\"symbol\":\"sekee\",\"unit\":\"IRR\",\"price\":2685450000,\"change\":38100000,\"change_percent\":1.44,\"high\":2685500000,\"low\":2668100000,\"updated_at\":\"2026-11-28T13:07:56+03:30\",\"is_stale\":false,\"source\":\"live\",\"toman\":{\"price\":268545000,\"change\":3810000,\"high\":268550000,\"low\":266810000}},{\"symbol\":\"sekeb\",\"unit\":\"IRR\",\"price\":2582050000,\"change\":26450000,\"change_percent\":1.03,\"high\":2582400000,\"low\":2565400000,\"updated_at\":\"2026-11-28T13:07:57+03:30\",\"is_stale\":false,\"source\":\"live\",\"toman\":{\"price\":258205000,\"change\":2645000,\"high\":258240000,\"low\":256540000}},{\"symbol\":\"price_dollar_rl\",\"unit\":\"IRR\",\"price\":2967000,\"change\":38100,\"change_percent\":1.3,\"high\":2983050,\"low\":2930000,\"updated_at\":\"2026-11-28T13:07:57+03:30\",\"is_stale\":false,\"source\":\"live\",\"toman\":{\"price\":296700,\"change\":3810,\"high\":298305,\"low\":293000}}],\"not_found\":[]}",
+                "type": "text"
+            }
+        ],
+        "isError": false,
+        "structuredContent": {
+            "quotes": [
+                {
+                    "symbol": "geram18",
+                    "name": null,
+                    "name_fa": null,
+                    "unit": "IRR",
+                    "price": 263766000,
+                    "change": 5788000,
+                    "change_percent": 2.24,
+                    "high": 263989000,
+                    "low": 257967000,
+                    "updated_at": "2026-11-28T13:07:54+03:30",
+                    "is_stale": false,
+                    "source": "live",
+                    "toman": {
+                        "price": 26376600,
+                        "change": 578800,
+                        "high": 26398900,
+                        "low": 25796700,
+                        "open": null
+                    }
+                },
+                {
+                    "symbol": "geram24",
+                    "name": null,
+                    "name_fa": null,
+                    "unit": "IRR",
+                    "price": 351684000,
+                    "change": 7717000,
+                    "change_percent": 2.24,
+                    "high": 351982000,
+                    "low": 343952000,
+                    "updated_at": "2026-11-28T13:07:54+03:30",
+                    "is_stale": false,
+                    "source": "live",
+                    "toman": {
+                        "price": 35168400,
+                        "change": 771700,
+                        "high": 35198200,
+                        "low": 34395200,
+                        "open": null
+                    }
+                },
+                {
+                    "symbol": "mesghal",
+                    "name": null,
+                    "name_fa": null,
+                    "unit": "IRR",
+                    "price": 1142630000,
+                    "change": 25170000,
+                    "change_percent": 2.25,
+                    "high": 1143550000,
+                    "low": 1124950000,
+                    "updated_at": "2026-11-28T13:07:56+03:30",
+                    "is_stale": false,
+                    "source": "live",
+                    "toman": {
+                        "price": 114263000,
+                        "change": 2517000,
+                        "high": 114355000,
+                        "low": 112495000,
+                        "open": null
+                    }
+                },
+                {
+                    "symbol": "sekee",
+                    "name": null,
+                    "name_fa": null,
+                    "unit": "IRR",
+                    "price": 2685450000,
+                    "change": 38100000,
+                    "change_percent": 1.44,
+                    "high": 2685500000,
+                    "low": 2668100000,
+                    "updated_at": "2026-11-28T13:07:56+03:30",
+                    "is_stale": false,
+                    "source": "live",
+                    "toman": {
+                        "price": 268545000,
+                        "change": 3810000,
+                        "high": 268550000,
+                        "low": 266810000,
+                        "open": null
+                    }
+                },
+                {
+                    "symbol": "sekeb",
+                    "name": null,
+                    "name_fa": null,
+                    "unit": "IRR",
+                    "price": 2582050000,
+                    "change": 26450000,
+                    "change_percent": 1.03,
+                    "high": 2582400000,
+                    "low": 2565400000,
+                    "updated_at": "2026-11-28T13:07:57+03:30",
+                    "is_stale": false,
+                    "source": "live",
+                    "toman": {
+                        "price": 258205000,
+                        "change": 2645000,
+                        "high": 258240000,
+                        "low": 256540000,
+                        "open": null
+                    }
+                },
+                {
+                    "symbol": "price_dollar_rl",
+                    "name": null,
+                    "name_fa": null,
+                    "unit": "IRR",
+                    "price": 2967000,
+                    "change": 38100,
+                    "change_percent": 1.3,
+                    "high": 2983050,
+                    "low": 2930000,
+                    "updated_at": "2026-11-28T13:07:57+03:30",
+                    "is_stale": false,
+                    "source": "live",
+                    "toman": {
+                        "price": 296700,
+                        "change": 3810,
+                        "high": 298305,
+                        "low": 293000,
+                        "open": null
+                    }
+                }
+            ],
+            "not_found": [],
+            "note": null
+        }
+    }
+}
