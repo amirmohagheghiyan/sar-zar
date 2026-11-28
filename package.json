@@ -1,6 +1,6 @@
 {
 	"name": "sar-zar",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"description": "Sar-Zar: live Iranian gold, coin and currency prices for WordPress and WooCommerce, fetched from MCP servers.",
 	"private": true,
 	"license": "GPL-2.0-or-later",

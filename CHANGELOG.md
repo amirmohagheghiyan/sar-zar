@@ -4,6 +4,19 @@ All notable changes to Sar-Zar are documented here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-28
+
+### Added
+- Gutenberg blocks "Sar-Zar Price" and "Sar-Zar Table".
+- An Elementor widget and a dynamic tag (only when Elementor is active).
+- A classic widget.
+- WP-CLI commands `wp sar-zar status|fetch|test|tools|call|recalc`.
+- Site Health tests: prices are fresh, connections are reachable, cron is running.
+- Settings export and import as JSON (no secrets).
+
+### Removed
+- The planned importer for a third-party price plugin was dropped from the scope.
+
 ## [0.2.0] - 2026-11-28
 
 ### Added
@@ -29,6 +42,7 @@ All notable changes to Sar-Zar are documented here. The format follows [Keep a C
 - Persian digits, Persian thousands separator and a pure-PHP/JS Jalali calendar.
 - Complete fa_IR translation.
 
-[Unreleased]: https://github.com/amirmohagheghiyan/sar-zar/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/amirmohagheghiyan/sar-zar/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/amirmohagheghiyan/sar-zar/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/amirmohagheghiyan/sar-zar/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/amirmohagheghiyan/sar-zar/releases/tag/v0.1.0
