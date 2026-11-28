@@ -50,7 +50,7 @@
 .sar-chip-manual { background: #eaf2fb; color: #13457c; }
 .sar-chip-off { background: #f0f0f1; color: #50575e; }
 
-.sar-onboarding { border-inline-start: 4px solid #2271b1; max-inline-size: 760px; }
+.sar-onboarding { border-color: #c5d9ed; background: #f6f9fc; max-inline-size: 760px; }
 
 .sar-presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1em; }
 .sar-preset p { margin: 0.4em 0; }
