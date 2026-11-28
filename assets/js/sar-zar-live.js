@@ -1,8 +1,10 @@
 /**
  * Sar-Zar live price updater.
  *
- * Fills every [data-sar-price][data-sar-field] element from one REST request,
- * refreshes on the feed interval while the tab is visible and highlights changes.
+ * Fills every [data-sar-price][data-sar-field] element. Reads the static snapshot
+ * (uploads/sar-zar/prices.json) first and falls back to the REST route when it is
+ * missing or outdated. Polls only while the tab is visible and the visitor is active,
+ * backs off after errors and highlights changes.
  *
  * @package SarZar
  */
@@ -14,20 +16,27 @@
 		return;
 	}
 
-	var i18n = window.wp && window.wp.i18n;
-	var __ = i18n ? i18n.__ : function ( s ) {
-		return s;
-	};
-	var _n = i18n ? i18n._n : function ( s, p, n ) {
-		return 1 === n ? s : p;
-	};
-	var sprintf = i18n ? i18n.sprintf : function ( s, n ) {
-		return s.replace( '%d', n );
-	};
+	// wp.i18n is resolved at call time: optimisation plugins may load it late.
+	function i18n() {
+		return window.wp && window.wp.i18n;
+	}
+	function __( s ) {
+		return i18n() ? i18n().__( s, 'sar-zar' ) : s;
+	}
+	function _n( s, p, n ) {
+		return i18n() ? i18n()._n( s, p, n, 'sar-zar' ) : 1 === n ? s : p;
+	}
+	function sprintf( s, n ) {
+		return i18n() ? i18n().sprintf( s, n ) : s.replace( '%d', n );
+	}
 	var FA = '۰۱۲۳۴۵۶۷۸۹';
 	var timer = 0;
 	var last = 0;
+	var active = Date.now();
+	var fails = 0;
+	var stopped = false;
 	var interval = 60;
+	var IDLE = 18e5; // Stop after 30 minutes without activity.
 
 	function digits( text, d ) {
 		return 'fa' === d
@@ -221,39 +230,78 @@
 		return Object.keys( keys ).sort();
 	}
 
+	// Next poll in ms: visitor interval, doubled per failure after 3 failures, max 10 minutes.
+	function delay() {
+		var base = Math.max( 30, C.poll || interval ) * 1000;
+		return fails < 3 ? base : Math.min( 6e5, base * Math.pow( 2, fails - 2 ) );
+	}
+
 	function schedule() {
 		clearTimeout( timer );
-		timer = setTimeout( load, Math.max( 30, interval ) * 1000 );
+		timer = setTimeout( load, delay() );
+	}
+
+	function get( url ) {
+		return fetch( url, { credentials: 'same-origin' } ).then( function ( res ) {
+			if ( ! res.ok ) {
+				throw res.status;
+			}
+			return res.json();
+		} );
+	}
+
+	// Static snapshot first; REST when it is missing or older than 3 intervals.
+	function source( list ) {
+		var rest = function () {
+			return get( C.url + ( C.url.indexOf( '?' ) < 0 ? '?' : '&' ) + 'feeds=' + encodeURIComponent( list.join( ',' ) ) );
+		};
+		if ( ! C.file ) {
+			return rest();
+		}
+		return get( C.file + '?v=' + Math.floor( Date.now() / 6e4 ) )
+			.then( function ( data ) {
+				if ( ! data.prices || Date.now() / 1e3 - data.generated > 3 * ( data.interval || 60 ) ) {
+					throw 0;
+				}
+				return data;
+			} )
+			.catch( rest );
 	}
 
 	function load() {
 		var list = feeds();
+		stopped = Date.now() - active > IDLE;
+		if ( document.hidden || stopped ) {
+			return; // Resumed by visibility or activity.
+		}
 		if ( ! list.length ) {
+			schedule(); // Markup may be injected later; check again without a request.
 			return;
 		}
-		if ( document.hidden ) {
-			return; // Resumed by visibilitychange.
-		}
 		last = Date.now();
-		var url = C.url + ( C.url.indexOf( '?' ) < 0 ? '?' : '&' ) + 'feeds=' + encodeURIComponent( list.join( ',' ) );
-		fetch( url, { credentials: 'same-origin' } )
-			.then( function ( res ) {
-				return res.ok ? res.json() : null;
-			} )
+		source( list )
 			.then( function ( data ) {
-				if ( data ) {
-					interval = data.interval || interval;
-					apply( data );
-				}
+				fails = 0;
+				interval = data.interval || interval;
+				apply( data );
 			} )
-			.catch( function () {} )
+			.catch( function () {
+				fails++;
+			} )
 			.then( schedule );
 	}
 
-	document.addEventListener( 'visibilitychange', function () {
-		if ( ! document.hidden && Date.now() - last > interval * 1000 ) {
+	function wake() {
+		active = Date.now();
+		if ( stopped || ( ! document.hidden && Date.now() - last > delay() ) ) {
+			stopped = false;
 			load();
 		}
+	}
+
+	document.addEventListener( 'visibilitychange', wake );
+	[ 'focus', 'scroll', 'pointerdown', 'keydown', 'touchstart' ].forEach( function ( e ) {
+		window.addEventListener( e, wake, { passive: true } );
 	} );
 
 	if ( 'loading' === document.readyState ) {
