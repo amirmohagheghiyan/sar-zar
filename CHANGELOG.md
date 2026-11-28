@@ -4,6 +4,24 @@ All notable changes to Sar-Zar are documented here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-28
+
+### Added
+- Static price snapshot: the public price payload is written atomically to `wp-content/uploads/sar-zar/prices.json` after every fetch, manual refresh and settings save (per site on multisite; REST fallback plus a Site Health test and a dashboard notice on read-only filesystems).
+- Display settings "Data source for live updates" (static file or REST API) and "Refresh interval in the visitor's browser".
+- Cache-plugin opt-out attributes on the live script (`data-no-defer`, `data-no-optimize`, `data-cfasync="false"`, `nowprocket`) and the `sar_zar/live_script_attributes` filter.
+- Page-cache purge after recalculation (LiteSpeed Cache, WP Rocket, W3 Total Cache, WP Super Cache, `clean_post_cache`).
+- WooCommerce: minimum gap between recalculations, quiet hours, and run duration in the status.
+- Hooks `sar_zar/fetch_completed`, `sar_zar/purge_post_ids`, `sar_zar/posts_purged`.
+- Help and README sections on performance and cache plugins; JS behaviour tests; e2e checks with a headless browser.
+
+### Changed
+- The live script reads the static snapshot first and falls back to REST only when the file is missing, unreadable or older than 3 × the interval.
+- Live polling runs only while the tab is visible, backs off ×2 after 3 consecutive failures (max 10 min), stops after 30 min without activity, and never runs on pages without price markup.
+- The REST route returns 304 for proxy-modified ETags (`"…-gzip"`, `W/"…"`) and sends `Cache-Control: public, max-age=<min(interval,60)>, stale-while-revalidate=<interval>`.
+- The default recalculation threshold is 0.5 % (previous 0.2 % defaults are migrated).
+- Products are written with `set_props()` and one `save()`, only when the final price changed.
+
 ## [1.0.0] - 2026-11-28
 
 ### Changed
@@ -55,7 +73,8 @@ All notable changes to Sar-Zar are documented here. The format follows [Keep a C
 - Persian digits, Persian thousands separator and a pure-PHP/JS Jalali calendar.
 - Complete fa_IR translation.
 
-[Unreleased]: https://github.com/amirmohagheghiyan/sar-zar/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/amirmohagheghiyan/sar-zar/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/amirmohagheghiyan/sar-zar/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/amirmohagheghiyan/sar-zar/compare/v0.3.0...v1.0.0
 [0.3.0]: https://github.com/amirmohagheghiyan/sar-zar/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/amirmohagheghiyan/sar-zar/compare/v0.1.0...v0.2.0

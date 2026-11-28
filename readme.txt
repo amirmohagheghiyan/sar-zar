@@ -5,7 +5,7 @@ Tags: gold price, woocommerce, mcp, toman, iran
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -119,6 +119,13 @@ It is encrypted with libsodium using a key derived from your WordPress salts, sh
 
 == Changelog ==
 
+= 1.1.0 – 2026-11-28 =
+* Performance: live prices are served from a static JSON snapshot instead of starting WordPress; REST fallback.
+* Lighter polling (visible tab only, back-off, idle stop) and a separate visitor refresh interval.
+* REST 304 also for proxy-modified ETags; stale-while-revalidate.
+* Cache-plugin friendly script tags and page-cache purge after recalculation.
+* WooCommerce: 0.5 % default threshold, minimum gap, quiet hours, writes only changed products.
+
 = 1.0.0 – 2026-11-28 =
 * First stable release: Persian name زرینا, mcpfarsi API key message, all tests green, Plugin Check clean.
 
@@ -132,6 +139,9 @@ It is encrypted with libsodium using a key derived from your WordPress salts, sh
 * First release: Streamable HTTP MCP client, connections with presets, price feeds with mapping and fallbacks, fetching with freshness and sanity checks, shortcodes, REST API, live updater, Persian translation.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Performance release: live prices no longer start WordPress on every refresh. Recommended for all sites.
 
 = 1.0.0 =
 First stable release. Recommended for all sites.

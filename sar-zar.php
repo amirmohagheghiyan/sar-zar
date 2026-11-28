@@ -3,7 +3,7 @@
  * Plugin Name:          Sar-Zar – Live Gold Prices via MCP for WooCommerce
  * Plugin URI:           https://github.com/amirmohagheghiyan/sar-zar
  * Description:          Fetches live gold, coin and currency prices from MCP servers (Cafe Bazaar MCP Hub, mcpfarsi router, Arzbin and iran-mcp), shows them on your site and updates WooCommerce product prices by weight, karat, wage and profit.
- * Version:              1.0.0
+ * Version:              1.1.0
  * Requires at least:    6.4
  * Requires PHP:         7.4
  * Author:               sardinaweb
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SAR_ZAR_VERSION', '1.0.0' );
+define( 'SAR_ZAR_VERSION', '1.1.0' );
 define( 'SAR_ZAR_FILE', __FILE__ );
 define( 'SAR_ZAR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SAR_ZAR_URL', plugin_dir_url( __FILE__ ) );
