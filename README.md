@@ -15,6 +15,12 @@ Sar-Zar (زرینا) fetches live Iranian market prices from **MCP servers** (Mo
 
 ![Dashboard](.github/assets/dashboard.png)
 
+| Connections and tool explorer | Price feed with fallback sources | Front end (shortcodes, table, chart, calculator) |
+| --- | --- | --- |
+| ![Connections](.github/assets/connections.png) | ![Feed editor](.github/assets/feed-editor.png) | ![Front end](.github/assets/frontend.png) |
+
+Screenshots were taken on WordPress Playground (site language fa_IR), with live data from the Cafe Bazaar MCP Hub.
+
 ## Why MCP?
 
 Most price plugins are tied to one REST API. When that API changes, raises prices or goes offline, your shop stops updating.

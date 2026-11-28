@@ -506,7 +506,7 @@ class Sar_Render {
 	 * @param string                          $digits Digits.
 	 * @return string
 	 */
-	public static function svg_chart( array $points, $title, $height = 160, $unit = 'toman', $digits = 'en' ) {
+	public static function svg_chart( array $points, $title, $height = 160, $unit = 'toman', $digits = '' ) {
 		$width  = 600;
 		$height = max( 40, min( 600, (int) $height ) );
 		$pad    = 6;

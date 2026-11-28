@@ -236,7 +236,7 @@
 		}
 		last = Date.now();
 		var url = C.url + ( C.url.indexOf( '?' ) < 0 ? '?' : '&' ) + 'feeds=' + encodeURIComponent( list.join( ',' ) );
-		fetch( url, { credentials: 'omit' } )
+		fetch( url, { credentials: 'same-origin' } )
 			.then( function ( res ) {
 				return res.ok ? res.json() : null;
 			} )
