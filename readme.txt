@@ -32,6 +32,7 @@ Sar-Zar reads live market prices (18k and 24k gold per gram, mesghal, Emami and 
 * Default feeds: gold18, gold24, mesghal, coin_emami, coin_bahar, usd – pre-mapped for Cafe Bazaar with Arzbin as fallback.
 * Batching: feeds that call the same tool are merged into one request.
 * Freshness and safety: maximum age (with market holiday tolerance), stale flags, a sanity check against sudden jumps, a fetch lock, last-good-value fallback, admin notice and Site Health warnings.
+* Fast: live prices come from a static JSON file, not from WordPress; cache-plugin friendly.
 * Persian-first: fully translated admin (fa_IR), RTL layout, Persian digits and Jalali dates.
 * WooCommerce: stored mode (background batches with Action Scheduler) or live mode, simple and variable products, per-product overrides, category profit, cart price lock, breakdown saved on every order item, HPOS compatible.
 * WP-CLI: `wp sar-zar status|fetch|test|tools|call|recalc`.
@@ -79,6 +80,10 @@ The bundled presets use these services:
 For exact intervals add a real cron job (`wp cron event run --due-now` every minute); the dashboard shows the exact command.
 
 == Frequently Asked Questions ==
+
+= Does Sar-Zar slow my site down? =
+
+No. Live prices are read from a static file (uploads/sar-zar/prices.json) that is rewritten after every fetch, so visitors do not start WordPress. The browser polls only while the tab is visible and the visitor is active. Front-end prices are filled by JavaScript, so page caches stay correct. Exclude /wp-json/sar-zar/ from REST caching and, if your cache plugin delays JavaScript, exclude "sar-zar-live".
 
 = Do I need a token? =
 

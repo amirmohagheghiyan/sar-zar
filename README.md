@@ -185,6 +185,36 @@ Both modes support simple and variable products.
 - Store currency awareness: IRT, IRR, thousand Toman and thousand Rial.
 - HPOS compatible.
 
+## Performance
+
+On a typical host, any request that starts WordPress takes 1–2 s of server time, while a static file takes a few milliseconds. Sar-Zar keeps visitor traffic away from WordPress:
+
+- **Static price snapshot.** After every fetch (and on manual refresh or settings save), Sar-Zar writes the public price payload atomically to `wp-content/uploads/sar-zar/prices.json`. It writes a temp file, then renames it. The file has no secrets and no connection URLs, and it works on multisite (per-site uploads).
+- **Static-first live updates.** The live script reads `prices.json?v=<minute>` first. It uses the REST route only when the file is missing, unreadable or older than 3 × the feed interval. You can switch the source under **Display → Data source for live updates**.
+- **Lighter polling.**
+  - The browser polls only while the tab is visible and never on pages without price markup.
+  - After 3 failures it backs off ×2 per failure, up to 10 minutes.
+  - It stops after 30 minutes without activity and resumes on scroll, focus or a key press.
+  - The browser interval is a separate setting (1, 2 or 5 minutes, or the feed interval).
+- **Cache-friendly REST.**
+  - `Cache-Control: public, max-age=<min(interval,60)>, stale-while-revalidate=<interval>`.
+  - `If-None-Match` is normalised, so ETags that proxies rewrite (nginx `"…-gzip"`, `W/"…"`) still get **304**.
+- **WooCommerce.**
+  - Recalculation starts only when the rate moves ≥ 0.5 %, at most once every 10 minutes by default, and optionally never during quiet hours.
+  - Only products whose price actually changed are saved.
+  - Their cached pages are purged in LiteSpeed Cache, WP Rocket, W3 Total Cache and WP Super Cache.
+- If the uploads folder is read-only, Sar-Zar silently uses REST and warns in Site Health and on the dashboard.
+
+### Cache plugins
+
+Front-end prices are always filled by JavaScript, so cached HTML pages stay correct. Recommended settings:
+
+- Exclude `/wp-json/sar-zar/` from page/REST caching, or give it a TTL of 60 s or less.
+- If your plugin "delays JavaScript until user interaction" (WP Rocket, LiteSpeed, FlyingPress, Perfmatters …), exclude `sar-zar-live`.
+  - Sar-Zar already adds `data-no-defer="1"`, `data-no-optimize="1"`, `data-cfasync="false"` and `nowprocket` to its script tags.
+  - Change these attributes with the `sar_zar/live_script_attributes` filter.
+- Use a **real cron job** so prices are fetched on time even without visitors: `* * * * * wp cron event run --due-now`.
+
 ## REST API (`sar-zar/v1`)
 
 Public routes:
@@ -234,6 +264,10 @@ wp sar-zar recalc [--dry-run]
 | `sar_zar/product_price` | filter | `$breakdown, $product` |
 | `sar_zar/format_number` | filter | `$formatted, $value, $args` |
 | `sar_zar/mcp_request_args` | filter | `$http_args, $url` |
+| `sar_zar/fetch_completed` | action | `$report` |
+| `sar_zar/live_script_attributes` | filter | `$attributes` |
+| `sar_zar/purge_post_ids` | filter | `$post_ids` |
+| `sar_zar/posts_purged` | action | `$post_ids` |
 
 ## Scheduling
 
@@ -274,7 +308,7 @@ composer install && npm ci
 vendor/bin/phpcs            # WordPress Coding Standards + PHP 7.4 compatibility
 vendor/bin/phpstan analyse  # level 5
 vendor/bin/phpunit          # unit + live (live tests are skipped without tokens)
-npm run lint:js && npm run build
+npm run lint:js && npm test && npm run build
 bash bin/i18n.sh            # .pot, .mo and script JSON
 node tests/e2e/run.mjs      # WordPress Playground end-to-end test (no Docker)
 php bin/build-dist.php      # build/sar-zar and dist/sar-zar-x.y.z.zip
@@ -417,6 +451,35 @@ MCP یک **پروتکل مشترک** برای سرورهای داده است. ز
 
 - `GET /wp-json/sar-zar/v1/prices?feeds=gold18,usd`
 - `wp sar-zar status`، `wp sar-zar fetch`، `wp sar-zar test`، `wp sar-zar tools`، `wp sar-zar call`، `wp sar-zar recalc`
+
+### کارایی
+
+روی هاست معمولی، هر درخواستی که وردپرس را اجرا کند ۱ تا ۲ ثانیه زمان سرور می‌گیرد؛ یک فایل ثابت فقط چند میلی‌ثانیه. زرینا ترافیک بازدیدکنندگان را از وردپرس دور نگه می‌دارد:
+
+- **فایل ثابت قیمت‌ها.**
+  - پس از هر دریافت قیمت، قیمت‌های عمومی در `wp-content/uploads/sar-zar/prices.json` نوشته می‌شوند.
+  - نوشتن اتمی است: اول یک فایل موقت نوشته و بعد جایگزین می‌شود.
+  - فایل هیچ توکن یا نشانی اتصالی ندارد.
+- **به‌روزرسانی زنده از فایل ثابت.**
+  - اسکریپت سایت اول همین فایل را می‌خواند.
+  - فقط اگر فایل نباشد یا قدیمی باشد، از REST API استفاده می‌کند.
+  - تنظیم مربوط: «نمایش ← منبع داده برای به‌روزرسانی زنده».
+- **درخواست‌های کمتر از مرورگر.**
+  - فقط وقتی زبانه‌ی مرورگر دیده می‌شود.
+  - پس از خطا، فاصله‌ی درخواست‌ها بیشتر می‌شود (تا ۱۰ دقیقه).
+  - پس از ۳۰ دقیقه بی‌فعالیتی متوقف می‌شود و با اسکرول یا کلیک ادامه پیدا می‌کند.
+  - تنظیم «فاصله‌ی به‌روزرسانی در مرورگر بازدیدکننده» جدا از بازه‌ی دریافت قیمت در سرور است.
+- **REST سازگار با کش.** حتی وقتی nginx به ETag پسوند `-gzip` اضافه می‌کند، پاسخ ۳۰۴ برمی‌گردد.
+- **ووکامرس.**
+  - محاسبه‌ی دوباره فقط با تغییر نرخ از ۰٫۵٪ به بالا انجام می‌شود.
+  - حداقل ۱۰ دقیقه بین دو محاسبه فاصله است، و می‌توانید «ساعات سکوت» هم تعیین کنید.
+  - فقط محصولاتی ذخیره می‌شوند که قیمتشان واقعاً تغییر کرده، و کش صفحه‌ی همان محصولات پاک می‌شود.
+
+**افزونه‌های کش:**
+
+- مسیر `/wp-json/sar-zar/` را از کش مستثنا کنید، یا عمر کش آن را حداکثر ۶۰ ثانیه بگذارید.
+- اگر افزونه‌ی کش اجرای جاوااسکریپت را تا تعامل کاربر به تأخیر می‌اندازد، `sar-zar-live` را مستثنا کنید.
+- از کران واقعی استفاده کنید.
 
 ### حریم خصوصی
 
