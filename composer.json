@@ -1,0 +1,45 @@
+{
+	"name": "sardinaweb/sar-zar",
+	"description": "Sar-Zar: live Iranian gold, coin and currency prices for WordPress and WooCommerce, fetched from MCP (Model Context Protocol) servers.",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"homepage": "https://github.com/amirmohagheghiyan/sar-zar",
+	"authors": [
+		{
+			"name": "sardinaweb",
+			"homepage": "https://sardinaweb.com/"
+		}
+	],
+	"support": {
+		"issues": "https://github.com/amirmohagheghiyan/sar-zar/issues",
+		"source": "https://github.com/amirmohagheghiyan/sar-zar"
+	},
+	"require": {
+		"php": ">=7.4"
+	},
+	"require-dev": {
+		"phpunit/phpunit": "^9.6",
+		"brain/monkey": "^2.6",
+		"wp-coding-standards/wpcs": "^3.1",
+		"phpcompatibility/phpcompatibility-wp": "^2.1",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+		"phpstan/phpstan": "^2.1",
+		"szepeviktor/phpstan-wordpress": "^2.0",
+		"php-stubs/woocommerce-stubs": "^9.0",
+		"php-stubs/wp-cli-stubs": "^2.11",
+		"wp-cli/i18n-command": "^2.6"
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		},
+		"sort-packages": true
+	},
+	"scripts": {
+		"lint": "phpcs",
+		"lint:fix": "phpcbf",
+		"analyse": "phpstan analyse --memory-limit=1G",
+		"test": "phpunit",
+		"make-pot": "wp i18n make-pot . languages/sar-zar.pot --exclude=vendor,node_modules,tests,build,dist,assets/js/src --headers='{\"Report-Msgid-Bugs-To\":\"https://github.com/amirmohagheghiyan/sar-zar/issues\"}'"
+	}
+}
